@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>ButtonGadget</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">ButtonGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> ButtonGadget(ByVal gadget As Long, ByVal x As Long, ByVal y As Long, ByVal w As Long, ByVal h As Long, ByRef s As String="", ByVal Style As Long=0) As HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">The Button with text description.</span></p>
+<p class="rvps5"><span class="rvts6">You can Set the text in the gadget with the SetGadgetText function.</span></p>
+<p class="rvps5"><span class="rvts6">You can use the GetGadgetText function to Get the text from the gadget.</span></p>
+<p class="rvps5"><span class="rvts6">You can Set the font in the gadget by SetGadgetFont function.</span></p>
+<p class="rvps5"><span class="rvts6">In Linux, you can change the color of the button text by using SetGadgetColor</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget&nbsp;</span><span class="rvts6">- ID &nbsp;Number (any natural number greater than zero, can be 1, 2, 3, 4, etc.).</span></p>
+<p class="rvps5"><span class="rvts21">x,y,w,h</span><span class="rvts6">&nbsp;- Location and Dimensions</span></p>
+<p class="rvps5"><span class="rvts21">s</span><span class="rvts6">&nbsp;- Button text</span></p>
+<p class="rvps5"><span class="rvts21">Style</span><span class="rvts6">&nbsp;- You can set the FB_BS_PUSHLIKE style To the Toggle button. &nbsp;Styles that can only be installed in Windows read below</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Integer event</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">OpenWindow("1",300,10,100,100)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ButtonGadget(1,10,10,60,30,"button")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventClose Then End</span><br/><span class="rvts18">&nbsp; &nbsp;If event=eventgadget Then MessBox("Message: ","This is a Button")</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="132" height="100" alt="" style="vertical-align: text-bottom;" src="lib/libliblib12_18_52.jpeg"></p>
+<p class="rvps5"><span class="rvts41">Possible Style Options:</span></p>
+<ul style="text-indent: 0px; padding: 0; margin: 0 0 0 48px; list-style-position: outside; list-style-type: disc;">
+ <li class="rvps2"><span class="rvts6">BS_3STATE-Creates A button that is the same as the check box, except that the window field may become inaccessible in the same way that it is done by checking the ( "check-in") check (checked) or canceling it. Use the unavailable state to indicate that the check box status is undefined.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_AUTO3STATE-Creates A button that is the same three-state switch, except that the window field changes its status when the user selects it. The Status cycles through the check, unavailability, and cancel check box.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_AUTOCHECKBOX - Creates a button, which is also a check box, except that the Check check box state automatically switches between the setting and the option that is not set, each time the user selects this button.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_AUTORADIOBUTTON - Creates a button that is the same as the "radio button", except that when the user chooses it, Windows automatically sets the state of the button to the check box control mode, marking it with &nbsp;"tick " and automatically sets the check State for all other buttons in the same group without checking the check box.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_CHECKBOX - Creates a small, empty window for a check box with text. By default, the text is displayed to the right of the window. To display the text to the left of the window, combine the check box with the BS_LEFTTEXT style (or the equivalent BS_RIGHTBUTTON style).</span></li>
+ <li class="rvps2"><span class="rvts6">BS_DEFPUSHBUTTON - Creates a command button that behaves like a BS_PUSHBUTTON style button and also has a bold black frame. If the button is in a dialog box, the user can select the button by pressing ENTER, even when the button has no input focus. This style is useful to enable the user to quickly select the most appropriate (default) option.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_GROUPBOX - Creates a rectangle in which other controls can be grouped. Any text associated with this style is displayed in the upper left corner of the rectangle.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_LEFTTEXT - Places the text to the left of the &nbsp;"Radio " button or the switch window when combined with the switch style or the radio button. Same as BS_RIGHTBUTTON style.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_OWNERDRAW - Creates a button represented by the owner. The owner Window accepts the WM_MEASUREITEM message when the button is created and the WM_DRAWITEM message when the appearance of the button has changed. Do not combine the BS_OWNERDRAW style with any other button styles.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_PUSHBUTTON - Creates a command button that sends a WM_COMMAND message to the owner window when the user selects this button.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_RADIOBUTTON - Creates a small circle with text. By default, the text is displayed to the right of the mug. To display the text to the left of the mug, combine the check box with the BS_LEFTTEXT style (or its equivalent-BS_RIGHTBUTTON style). Use the &nbsp;"Radio " buttons for groups of related but mutually exclusive selections.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_USERBUTTON - Outdated, but compatible with 16-bit versions of Windows. WIN32-based applications should use BS_OWNERDRAW instead of this parameter.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_BITMAP - Specifies that the button displays a bitmap.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_BOTTOM - Places text at the bottom of the button rectangle.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_CENTER - Aligns text horizontally in the center of a button rectangle.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_ICON - Specifies that the button is displayed as an icon.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_LEFT - Aligns the text in the button rectangle to the left. However, if the button-window-switch or &nbsp;"Radio " button that does not have the BS_RIGHTBUTTON style, the text remains aligned to the right of the switch or the &nbsp;"Radio " button.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_MULTILINE - Wraps the text of a button into additional rows, if a text string is too long to fit in a single row in a button rectangle.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_NOTIFY - Allows the button to send notification messages BN_DBLCLK, BN_KILLFOCUS and BN_SETFOCUS to its parent window. Note that the buttons send a BN_CLICKED notification message regardless of whether it has this style.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_PUSHLIKE - Creates a button (such as a switch, a three-state switch, or a radio button) that looks and operates like a command button. The Convex appearance of the button when it is not pressed or selected and is tapped when it is pressed or selected.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_RIGHT - The right-Aligned text in the button rectangle. However, if the button is a check box or a radio button that does not have a BS_RIGHTBUTTON style, the text is aligned to the right side of the window for the check box or the radio button.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_RIGHTBUTTON - Sets the radio Circle of the button or square box for the checkbox to the right of the button rectangle. Same style as BS_LEFTTEXT.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_TEXT - Specifies that the button displays the text.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_TOP - Places text at the top of the button rectangle.</span></li>
+ <li class="rvps2"><span class="rvts6">BS_VCENTER - Places text in the middle (vertically) of a button rectangle.</span></li>
+</ul>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

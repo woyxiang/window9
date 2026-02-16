@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>TextDrawA</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">TextDrawA</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> TextDrawA(ByRef text As String,ByVal x As Integer, ByVal y As Integer, ByVal GpFont As Any Ptr=0, ByVal color As Integer=&amp;hFFFFFFFF,ByVal brush As Any Ptr=0,ByVal mode As Integer=0)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Used to draw text.&nbsp;</span></p>
+<p class="rvps5"><span class="rvts6">Text output at X, Y coordinates may not match on Windows and Linux due to the fact that different text output subsystems are used (in Windows GDI +, in Linux Pango Cairo). These subsystems use different algorithms for different fonts and sizes. Unfortunately I have not managed to achieve the same work This should be taken into account!&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">text</span><span class="rvts6"> - any drawable text</span></p>
+<p class="rvps5"><span class="rvts21">x, y</span><span class="rvts6"> - the initial coordinates of the text output (upper left corner)</span></p>
+<p class="rvps5"><span class="rvts21">GpFont</span><span class="rvts6"> - Gdi + font on Windows, Pango on Linux (default on Windows Arial 12, on Linux Sans 12)</span></p>
+<p class="rvps5"><span class="rvts21">color</span><span class="rvts6"> - text color. The parameter is ignored if the Brush parameter is used</span></p>
+<p class="rvps5"><span class="rvts21">brush</span><span class="rvts6"> - a brush for filling text (can be created with the CreateBrushA function (gradient or texture))</span></p>
+<p class="rvps5"><span class="rvts21">mode</span><span class="rvts6"> - (the parameter is ignored on Linux, since text is always anti-aliased on Linux). Possible text anti-aliasing modes in Windows:</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; &nbsp; TextRenderingHintSystemDefault = 0</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; &nbsp; TextRenderingHintSingleBitPerPixelGridFit = 1</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; &nbsp; TextRenderingHintSingleBitPerPixel = 2</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; &nbsp; TextRenderingHintAntiAliasGridFit = 3</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; &nbsp; TextRenderingHintAntiAlias ​​= 4</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; &nbsp; TextRenderingHintClearTypeGridFit = 5&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Any Ptr Gpbitmap=Create_ImageA(250,270)</span><br/><span class="rvts18">Dim As Hbitmap bmp</span><br/><span class="rvts18">Dim As HWND hw</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ImageStartDrawA(Gpbitmap)</span><br/><span class="rvts18">&nbsp; &nbsp;ModeDrawA(ANTIALIAS_GOOD)</span><br/><span class="rvts18">&nbsp; &nbsp;TextDrawA("FreeBasic",10,100,,&amp;h8000FF00,,4)</span><br/><span class="rvts18">&nbsp; &nbsp;CircleDrawA(125,125,50,&amp;h700000FF,,&amp;h700000FF)</span><br/><span class="rvts18">StopDrawA</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hw=OpenWindow("GDI+",100,100,250,270)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(hw)</span><br/><span class="rvts18">bmp=CreateHBitmapFromGpBitmap(GpBitmap,&amp;hf0f0F0)</span><br/><span class="rvts18">ImageGadget(1, 0,0,300,300, bmp)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do:Loop Until WaitEvent()= eventclose</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Free_ImageA(Gpbitmap):Free_Image(bmp)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="232" height="230" alt="" style="vertical-align: text-bottom;" src="lib/libliblib24.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>HWNDPrinter</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">HWNDPrinter</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> HWNDPrinter(byval hWin As HWND, byval Xpr As Integer=0, byval Ypr As Integer=0, byval X As Integer=0, byval Y As Integer=0, byval X1 As Integer=0, byval Y1 As Integer=0) As integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Used to print the contents of the client area of the window.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">hWin</span><span class="rvts6">&nbsp;- window handle. In Linux, you can transfer the Handle Gtkwidget (top-level window) or GDKWindow (Handle Desktop). Handle windows X11 is not supported.</span></p>
+<p class="rvps5"><span class="rvts21">Xpr</span><span class="rvts6">&nbsp;- X coordinate in the print area. If equal to -1, then it is printed in the middle of the sheet</span></p>
+<p class="rvps5"><span class="rvts21">Ypr</span><span class="rvts6">&nbsp;- Y coordinate in the print area. If equal to -1, then it is printed in the middle of the sheet</span></p>
+<p class="rvps5"><span class="rvts21">X</span><span class="rvts6">&nbsp;- starting point of the client area of the window along the x axis</span></p>
+<p class="rvps5"><span class="rvts21">Y</span><span class="rvts6">&nbsp;- starting point of the client area of the window along the y axis</span></p>
+<p class="rvps5"><span class="rvts21">X1</span><span class="rvts6">&nbsp;- endpoint of the client area of the window along the X axis. &nbsp;If 0, then the entire client area</span></p>
+<p class="rvps5"><span class="rvts21">Y1</span><span class="rvts6">&nbsp;- endpoint of the client area of the window along the y axis. &nbsp;If 0, then the entire client area</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts59">Example 1</span></span></h3>
+<p class="rvps5"><span class="rvts18">#include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As HWND hwnd=GetDesktopWindow()</span><br/><span class="rvts18">HWNDPrinter(hwnd,,,,,600,600)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts59">Example 2 (only for Windows)</span></span></h3>
+<p class="rvps5"><span class="rvts18">#include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Screen 13</span><br/><span class="rvts18">Line (0, 0)-(320, 200), 5, bf</span><br/><span class="rvts18">Draw String (130,100),"FreeBasic",15</span><br/><span class="rvts18">Dim As HWND hwnd</span><br/><span class="rvts18">ScreenControl(2,CInt(hwnd))</span><br/><span class="rvts18">HWNDPrinter(hwnd)</span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

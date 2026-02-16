@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>SetTimer</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">SetTimer</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">function</span><span class="rvts6"> SetTimer(hwnd as HWND, idEvent as Uinteger, uElapse as Uinteger, lpTimerFunc as any ptr) as Uinteger</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">The function creates a timer with the specified time-out value. &nbsp;Disable &nbsp;Remove timer can be using KillTimer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">hwnd</span><span class="rvts6">&nbsp;- Window handle, which will be fixed by the timer</span></p>
+<p class="rvps5"><span class="rvts21">idEvent</span><span class="rvts6">&nbsp;- Number &nbsp;ID</span></p>
+<p class="rvps5"><span class="rvts21">uElapse</span><span class="rvts6">&nbsp;- The number of milliseconds to trigger the timer. On Linux do not advise to install less than 5</span></p>
+<p class="rvps5"><span class="rvts21">lpTimerFunc</span><span class="rvts6">&nbsp;- A pointer to a function that handles the timer's firing. &nbsp;If 0, messages will come to the main event loop and be caught by WaitEvent, WindowEvent functions. &nbsp;You are advised to use only a pointer to the procedure in this parameter.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Integer event</span><br/><span class="rvts18">Dim Shared As HWND hwnd</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Function setText() As Integer</span><br/><span class="rvts18">&nbsp; &nbsp;Dim As String sz = "CAPTION"</span><br/><span class="rvts18">&nbsp; &nbsp;Static As Long i , j</span><br/><span class="rvts18">&nbsp; &nbsp;If i = 6 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; j = 1</span><br/><span class="rvts18">&nbsp; &nbsp;ElseIf i = 0 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; j = 0</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;If j = 0 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; i+=1</span><br/><span class="rvts18">&nbsp; &nbsp;Else</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; i-=1</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;SetWindowText(hwnd,Left(sz,i+1))</span><br/><span class="rvts18">&nbsp; &nbsp;Return TRUE</span><br/><span class="rvts18">End Function</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hwnd = OpenWindow("",300,10,250,100)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ButtonGadget(1,10,10,150,30,"Disable timer ")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">SetTimer(hwnd,1,100,Cast(Any Ptr,@setText))</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventClose Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End</span><br/><span class="rvts18">&nbsp; &nbsp;ElseIf event = eventgadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; KillTimer(hwnd,1)</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="250" height="100" alt="" style="vertical-align: text-bottom;" src="lib/libliblib04_04_2019_2.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>ToolBar</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">ToolBar</span></span></h1>
+<p class="rvps5"><span class="rvts6">Since the ToolBar itself is not the easiest element, I decided to write more examples for it. &nbsp;All these examples have been tested in Windows 7. P erhaps some example will not work correctly due to the absence of any icons in the system files on older systems</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example1 (for windows + linux, toolbar with lines below)</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Integer hwToolBar</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">var hwnd=OpenWindow("",10,10,100,100)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(hwnd)</span><br/><span class="rvts18">hwToolBar=CreateToolBar()</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,1,STD_FILEOPEN,"Open")</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,2,STD_CUT, "Cut")</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,3,STD_COPY, "Copy")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var ev=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;If ev=EventClose Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End</span><br/><span class="rvts18">&nbsp; &nbsp;ElseIf ev=EventGadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Select Case EventNumberToolBar</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 1 To 3</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; MessBox("","Toolbar Number &nbsp;" &nbsp;&amp; EventNumberToolBar)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End Select</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="132" height="100" alt="" style="vertical-align: text-bottom;" src="lib/libliblib11_02_26.jpeg"></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example2 (for windows, a toolbar with lines on the side):</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Integer hwToolBar</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">var hwnd=OpenWindow("",10,10,185,100)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(hwnd)</span><br/><span class="rvts18">hwToolBar=CreateToolBar(,TBSTYLE_LIST)</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,1,STD_FILEOPEN,"Open")</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,2,STD_CUT, "Cut")</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,3,STD_COPY, "Copy")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var ev=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;If ev=EventClose Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End</span><br/><span class="rvts18">&nbsp; &nbsp;ElseIf ev=EventGadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Select Case EventNumberToolBar</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 1 To 3</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; MessBox("","Button Number &nbsp;" &amp; EventNumberToolBar)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End Select</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="184" height="100" alt="" style="vertical-align: text-bottom;" src="lib/libliblib1436.png"></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example 3 (for windows + linux, a toolbar with ToolTip (tooltips) and a flat panel) :)</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Integer hwToolBar</span><br/><span class="rvts18">Dim As String szTS(...) = {"Open","Cut","Copy"}</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">#Ifdef __FB_WIN32__</span><br/><span class="rvts18">&nbsp; Var style = TBSTYLE_FLAT Or 256</span><br/><span class="rvts18">#Else</span><br/><span class="rvts18">&nbsp; Var style = 256</span><br/><span class="rvts18">#EndIf</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var hwnd=OpenWindow("",10,10,185,100)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(hwnd)</span><br/><span class="rvts18">hwToolBar=CreateToolBar(,style)</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,1,STD_FILEOPEN)</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,2,STD_CUT)</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,3,STD_COPY)</span><br/><span class="rvts18">ToolBarToolTip(hwnd,1,szTS(0))</span><br/><span class="rvts18">ToolBarToolTip(hwnd,2,szTS(1))</span><br/><span class="rvts18">ToolBarToolTip(hwnd,3,szTS(2))</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var ev=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;If ev=EventClose Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End</span><br/><span class="rvts18">&nbsp; &nbsp;ElseIf ev=EventGadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Select Case EventNumberToolBar</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 1 To 3</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; MessBox("","Button Number &nbsp;" &amp; EventNumberToolBar)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End Select</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="113" height="98" alt="" style="vertical-align: text-bottom;" src="lib/libliblib1437.png"></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example4 (for windows, vertical toolbar)</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Integer hwToolBar</span><br/><span class="rvts18">Dim As String szTS(...) = {"Open","Cut","Copy"}</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">var hwnd=OpenWindow("",10,10,185,100)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(hwnd)</span><br/><span class="rvts18">hwToolBar=CreateToolBar(,256)</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,1,STD_FILEOPEN,,,TBSTATE_WRAP Or TBSTATE_ENABLED)</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,2,STD_CUT,,,TBSTATE_WRAP Or TBSTATE_ENABLED)</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,3,STD_COPY,,,TBSTATE_WRAP Or TBSTATE_ENABLED)</span><br/><span class="rvts18">ToolBarToolTip(hwnd,1,szTS(0))</span><br/><span class="rvts18">ToolBarToolTip(hwnd,2,szTS(1))</span><br/><span class="rvts18">ToolBarToolTip(hwnd,3,szTS(2))</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var ev=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;If ev=EventClose Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End</span><br/><span class="rvts18">&nbsp; &nbsp;ElseIf ev=EventGadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Select Case EventNumberToolBar</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 1 To 3</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; MessBox("","Button Number &nbsp;" &amp; EventNumberToolBar)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End Select</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="116" height="95" alt="" style="vertical-align: text-bottom;" src="lib/libliblib1438.png"></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example5 (for windows, a toolbar at the bottom of the window with a different button style and tooltips)</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Integer hwToolBar</span><br/><span class="rvts18">Dim As String sArray(11)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">var hwnd=OpenWindow("",10,10,400,100)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(hwnd)</span><br/><span class="rvts18">hwToolBar=CreateToolBar(IDB_VIEW_LARGE_COLOR,256 Or TBSTYLE_FLAT Or CCS_BOTTOM)</span><br/><span class="rvts18">For m As Integer=0 To 11</span><br/><span class="rvts18">&nbsp; &nbsp;ToolBarStandardButton(hwToolBar,m+1,m)</span><br/><span class="rvts18">&nbsp; &nbsp;sArray(m) = "button " &amp; Str(m+1)</span><br/><span class="rvts18">&nbsp; &nbsp;ToolBarToolTip(hwnd,m+1,sArray(m))</span><br/><span class="rvts18">Next</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var ev=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;If ev=EventClose Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End</span><br/><span class="rvts18">&nbsp; &nbsp;ElseIf ev=EventGadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Select Case EventNumberToolBar</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 1 To 12</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; MessBox("","Button Number &nbsp;" &amp; EventNumberToolBar)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End Select</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="399" height="111" alt="" style="vertical-align: text-bottom;" src="lib/libliblib1439.png"></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example 6 (for windows + linux, a toolbar with buttons on which you can display your bitmaps)</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Integer hwToolBar</span><br/><span class="rvts18">Dim As String sArray(10)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">var hwnd=OpenWindow("",10,10,400,300)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(hwnd)</span><br/><span class="rvts18">hwToolBar=CreateToolBar(, 256)</span><br/><span class="rvts18">For m As Integer=0 To 2</span><br/><span class="rvts18">&nbsp; &nbsp;ToolBarImageButton(hwToolBar,m+1,Cast(Integer,resize_image(Load_image(m+1 &amp; ".png"),16,16)))</span><br/><span class="rvts18">&nbsp; &nbsp;sArray(m) = "button " &amp; Str(m+1)</span><br/><span class="rvts18">&nbsp; &nbsp;ToolBarToolTip(hwnd,m+1,sArray(m))</span><br/><span class="rvts18">Next</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var ev=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;If ev=EventClose Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End</span><br/><span class="rvts18">&nbsp; &nbsp;ElseIf ev=EventGadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Select Case EventNumberToolBar</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 1 To 12</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; MessBox("","Button Number &nbsp; " &amp; EventNumberToolBar)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End Select</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="144" height="100" alt="" style="vertical-align: text-bottom;" src="lib/libliblib1440.png"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example 7 (for windows, a toolbar with buttons on which you can display your bitmaps. In this example, we extract the icons from the </span></span><span class="rvts0"><a class="rvts61" href="https://ssl.microsofttranslator.com/bv.aspx?ref=TVert&from=&to=en&a=SetupAPI.dll">SetupAPI.dll</a></span><span class="rvts0"><span class="rvts20">&nbsp;file and, at the end of the line, the automatic button wrapping, as well as the use of separators (separators))</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"><br/></span></p>
+<p class="rvps5"><span class="rvts18">Dim As Integer hwToolBar</span><br/><span class="rvts18">Dim sArray(42) As String</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var hwnd=OpenWindow("",10,10,406,400)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(hwnd)</span><br/><span class="rvts18">hwToolBar=CreateToolBar(,TBSTYLE_WRAPABLE Or TBSTYLE_FLAT Or 256)</span><br/><span class="rvts18">For m As Integer=0 To 42</span><br/><span class="rvts18">&nbsp; &nbsp;If m=10 Or m=21 Or m=32 Or m=34 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; ToolBarSeparator(hwToolBar,-1)</span><br/><span class="rvts18">&nbsp; &nbsp;Else</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; ToolBarImageButton(hwToolBar,m+1,CInt(Extract_Icon(GetSystemDir &amp; "\SetupAPI.dll",m+1,&amp;hf0f0f0)),,,,6,32)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; sArray(m) = "button " &amp; Str(m+1)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; ToolBarToolTip(hwnd,m+1,sArray(m))</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Next</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var ev=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;If ev=EventClose Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End</span><br/><span class="rvts18">&nbsp; &nbsp;ElseIf ev=EventGadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Select Case EventNumberToolBar</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 1 To 46</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; MessBox("","Button Number &nbsp;" &amp; EventNumberToolBar)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End Select</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="405" height="247" alt="" style="vertical-align: text-bottom;" src="lib/libliblib1441.png"></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20"><br/></span></span></h3>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example 8 (for windows, using other gadgets in the toolbar. Perhaps there are other options, but so far I have only come up with the idea of placement. Principle: allocating space using dividers and setting the required gadgets to the required size)</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Integer hwToolBar</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var hwnd=OpenWindow("",10,10,200,200)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(hwnd)</span><br/><span class="rvts18">hwToolBar=CreateToolBar(,TBSTYLE_FLAT)</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,1,STD_FILEOPEN)</span><br/><span class="rvts18">ToolBarSeparator(hwToolBar)</span><br/><span class="rvts18">ToolBarSeparator(hwToolBar)</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,2,STD_CUT)</span><br/><span class="rvts18">ToolBarSeparator(hwToolBar,-1)</span><br/><span class="rvts18">SetParent(CheckBoxGadget(10,26,2,20,20),Cast(hwnd,hwToolBar))</span><br/><span class="rvts18">SetParent(ComboBoxGadget(11,62,0,50,100),Cast(hwnd,hwToolBar))</span><br/><span class="rvts18">For a As Integer=1 To 5</span><br/><span class="rvts18">&nbsp; &nbsp;ToolBarSeparator(hwToolBar)</span><br/><span class="rvts18">&nbsp; &nbsp;AddComboBoxItem(11,Str(a),-1)</span><br/><span class="rvts18">Next</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,3,STD_COPY)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var ev=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;If ev=EventClose Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End</span><br/><span class="rvts18">&nbsp; &nbsp;ElseIf ev=EventGadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Select Case EventNumberToolBar</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 1 To 3</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; MessBox("","Toolbar Number &nbsp;" &nbsp;&amp; EventNumberToolBar)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End Select</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If EventNumber=10 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;MessBox("CheckBox","CheckBox")</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="199" height="204" alt="" style="vertical-align: text-bottom;" src="lib/libliblib1442.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

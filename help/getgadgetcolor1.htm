@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>GetGadgetColor</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">GetGadgetColor</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> GetGadgetColor(byval gadget as Long ,ByVal flag as Long ) As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Gets the color value of the specified gadget.</span><br/><span class="rvts6"></span><br/><span class="rvts15">Supported Gadgets:</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts15">Buttongadget</span><span class="rvts6"> - (limitation: only for Linux; only text color is returned)</span></p>
+<p class="rvps5"><span class="rvts15">TextGadget</span></p>
+<p class="rvps5"><span class="rvts15">StringGadget</span><span class="rvts6"> - (In Linux, when you use GTK3, it returns the color of the text and the color of the mouse selection)</span></p>
+<p class="rvps5"><span class="rvts15">EditorGadget</span></p>
+<p class="rvps5"><span class="rvts15">CheckBoxGadget</span><span class="rvts6"> - (in Linux when using GTK2, only text color)</span></p>
+<p class="rvps5"><span class="rvts15">ComboBoxGadget</span><span class="rvts6"> - (Limitation: Windows only)</span></p>
+<p class="rvps5"><span class="rvts15">ListBoxGadget</span></p>
+<p class="rvps5"><span class="rvts15">ListViewGadget</span></p>
+<p class="rvps5"><span class="rvts15">GadgetToolTip</span><span class="rvts6"> - (Limitation: Windows only)</span></p>
+<p class="rvps5"><span class="rvts15">OptionGadget</span><span class="rvts6"> - (in Linux when using GTK2, only text color)</span></p>
+<p class="rvps5"><span class="rvts15">TrackBarGadget</span><span class="rvts6"> - (limitation: only for Windows and Linux using GTK3)</span></p>
+<p class="rvps5"><span class="rvts15">SpinGadget</span><span class="rvts6"> - (In Linux, when you use GTK3, it returns the color of the text and the color of the mouse selection)</span></p>
+<p class="rvps5"><span class="rvts15">GroupGadget</span><span class="rvts6"> - (In Linux when using GTK2, only text color is returned)</span></p>
+<p class="rvps5"><span class="rvts15">ScrollBarGadget</span><span class="rvts6"> - (Limitation: Windows only)</span></p>
+<p class="rvps5"><span class="rvts15">ProgressBarGadget</span><span class="rvts6"> - (limitation: only for Windows and Linux using GTK2)</span></p>
+<p class="rvps5"><span class="rvts15">ExplorerListGadget</span><span class="rvts6"> - (Limitation: Windows only)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- Gadget number</span></p>
+<p class="rvps5"><span class="rvts21">flag</span><span class="rvts6">&nbsp;- A flag that specifies what should be returned;&nbsp;</span></p>
+<p class="rvps5"><span class="rvts6">Could be:</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp;&nbsp;&nbsp; 1 - Background Color</span><br/><span class="rvts6">&nbsp;&nbsp;&nbsp; 2 - Text Color</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">OpenWindow("",10,10,240,150)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">EditorGadget(1,20,20,100,40,"Editor")</span><br/><span class="rvts18">SetGadgetColor(1,50000,0,1)</span><br/><span class="rvts18">ButtonGadget(2,10,70,150,30,"Get Color Editor")</span><br/><span class="rvts18">TextGadget(3,150,20,45,17,"",SS_CENTER)</span><br/><span class="rvts18">SetGadgetColor(3,255,16777215,3)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;var event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventGadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Select case EventNumber</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 2</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; SetGadgetText(3,Str(GetGadgetColor(1,1)))</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End Select</span><br/><span class="rvts18">&nbsp; &nbsp;ElseIf &nbsp;event=Eventclose Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="240" height="150" alt="" style="vertical-align: text-bottom;" src="lib/libliblib08_33_5354.jpeg"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

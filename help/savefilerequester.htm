@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>SaveFileRequester</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">SaveFileRequester</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> SaveFileRequester(ByRef Title As String, ByRef Curentdir As String, ByRef Pattern As String = "All files(*.*)"+Chr(0)+"*.*"+Chr(0), ByVal Defaultsetpattern As bool=0, ByRef TemplateName As String = "", ByVal hParentWin as HWND = 0) As String</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Opens a dialog box for saving a file. Attention: for the UNICODE version of the library, instead of CHR (0), you must use the |&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">Title</span><span class="rvts6"> - the name of the dialog in the title</span></p>
+<p class="rvps5"><span class="rvts21">Curentdir</span><span class="rvts6"> - save directory</span></p>
+<p class="rvps5"><span class="rvts21">Pattern</span><span class="rvts6"> - mask for saved files</span></p>
+<p class="rvps5"><span class="rvts21">Defaultsetpattern</span><span class="rvts6"> - (windows only) flag, can be:</span></p>
+<p class="rvps8"><span class="rvts6">0 - do not add default extension when user selects save file</span></p>
+<p class="rvps8"><span class="rvts6">1 - add (if not installed) default extension when user selects save file</span></p>
+<p class="rvps5"><span class="rvts21">TemplateName</span><span class="rvts6"> - the default file name displayed in the dialog, which can then be assigned to the result of the function</span></p>
+<p class="rvps5"><span class="rvts21">hParentWin</span><span class="rvts6"> - parent window handle&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">? SaveFileRequester("","C:\","Text files (*.txt, *.ini, *.doc)"_</span><br/><span class="rvts18">+Chr(0)+"*.txt;*.ini;*.doc"+Chr(0))</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Sleep</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="383" height="321" alt="" style="vertical-align: text-bottom;" src="lib/libliblib09_53_39.jpeg"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

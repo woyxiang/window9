@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>Close_Window</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">Close_Window</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub </span><span class="rvts6">Close_Window(ByVal hWin As HWND)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Closes (destroys) the window. &nbsp;You must understand that in addition to the window, gadgets are destroyed, but the resources allocated for gadgets, menus, etc. are not cleared. &nbsp;These resources take up little memory, but nevertheless, with the active creation and removal of gadgets and menus, memory leaks can grow to noticeable values. &nbsp;Therefore, before deleting a window, you should delete the gadgets and menus placed in this window using FreeGadget, Delete_Menu.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">hWin</span><span class="rvts6">&nbsp;- window to be removed</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Enum</span><br/><span class="rvts18">&nbsp; &nbsp;BUTTON &nbsp;= 1</span><br/><span class="rvts18">&nbsp; &nbsp;TEXT</span><br/><span class="rvts18">&nbsp; &nbsp;EDITOR</span><br/><span class="rvts18">End Enum</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Sub FreeGadgets()</span><br/><span class="rvts18">&nbsp; &nbsp;For i As Long = BUTTON To EDITOR</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; FreeGadget(i)</span><br/><span class="rvts18">&nbsp; &nbsp;Next</span><br/><span class="rvts18">End Sub</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Long event</span><br/><span class="rvts18">Dim As HWND hwnd</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hwnd=OpenWindow("Hello",10,10,150,250)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">EditorGadget(EDITOR,10,10,100,100)</span><br/><span class="rvts18">TextGadget(TEXT,10,120,100,30,"textstring")</span><br/><span class="rvts18">ButtonGadget(BUTTON,10,160,70,30,"button")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If Event=EventClose Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If EventHwnd()=hwnd Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;FreeGadgets()</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Close_Window(hwnd)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Exit Do</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>Delete_Menu</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">Delete_Menu</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">sub</span><span class="rvts6"> Delete_Menu(ByVal menu As HMENU)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Deletes the menu and frees all resources associated with it.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">menu</span><span class="rvts6">&nbsp;- menu handle</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As HMENU menu,MenName,MenName1,MenName2</span><br/><span class="rvts18">Dim As Long event, y</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">OpenWindow("",10,10,400,400)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">menu=Create_Menu()</span><br/><span class="rvts18">MenName=MenuTitle(menu,"File")</span><br/><span class="rvts18">MenName1=MenuTitle(menu,"Help")</span><br/><span class="rvts18">MenuItem(1001,MenName,"1 Menu")</span><br/><span class="rvts18">#Ifdef __FB_WIN32__</span><br/><span class="rvts18">#Else</span><br/><span class="rvts18">Function getMenu_height_Size() As Long</span><br/><span class="rvts18">&nbsp; &nbsp;dim as any ptr pMenu = g_object_get_data(cast(any ptr, pGlobalTypeWindow9-&gt;CurentHwnd) , "main_menu")</span><br/><span class="rvts18">&nbsp; &nbsp;if pMenu Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; for i as integer = 0 to 1000 ' wait set setting x-server</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;sendnullevent</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;WindowEvent</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Next</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; dim as GdkRectangle rect</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; gtk_widget_get_allocation(pMenu , @rect)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; return rect.height</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">End Function</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">y = getMenu_height_Size()</span><br/><span class="rvts18">#EndIf</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ButtonGadget(1,10,10+y,100,30,"Delete menu")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventGadget then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Select case EventNumber</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 1</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Delete_Menu(menu)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End Select</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

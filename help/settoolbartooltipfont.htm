@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>SetToolBarToolTipFont</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">SetToolBarToolTipFont</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">sub</span><span class="rvts6"> SetToolBarToolTipFont(ByVal HwndToolBar As integer, ByVal Font As integer)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Sets tooltip font for toolbar buttons</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">HwndToolBar</span><span class="rvts6">&nbsp;- toolbar ID</span></p>
+<p class="rvps5"><span class="rvts21">Font</span><span class="rvts6">&nbsp;- font handle, can be obtained using LoadFont, FontRequester</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Integer hwToolBar</span><br/><span class="rvts18">Dim As String a="open",b="Delete",c="Copy"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">#Define TBSTYLE_TOOLTIP 256</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">var hwnd=OpenWindow("",10,10,406,400)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(hwnd)</span><br/><span class="rvts18">hwToolBar=CreateToolBar(,TBSTYLE_FLAT Or TBSTYLE_TOOLTIP)</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,1,STD_FILEOPEN,a): ToolBarToolTip(hwnd,1,a)</span><br/><span class="rvts18">ToolBarSeparator(hwToolBar)</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,2,STD_DELETE,b): ToolBarToolTip(hwnd,2,b)</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,3,STD_COPY,c) : ToolBarToolTip(hwnd,3,c)</span><br/><span class="rvts18">SetToolBarToolTipFont(hwToolBar,LoadFont("Arial",22,,,1))</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var ev=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;If ev=EventClose Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End</span><br/><span class="rvts18">&nbsp; &nbsp;ElseIf ev=EventGadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Select Case EventNumberToolBar</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 1 To 3</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; MessBox("","Button Number &nbsp;" &amp; EventNumberToolBar)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End Select</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="161" height="133" alt="" style="vertical-align: text-bottom;" src="lib/libliblib1449.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>ResizeWindow</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">ResizeWindow</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> ResizeWindow(ByVal hWin As HWND, ByVal x As Long=FB_ignore, ByVal y As Long=FB_ignore, ByVal w As Long=FB_ignore, ByVal h As Long=FB_ignore)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">The function changes the position and size of the specified window. &nbsp;By default, parameters are set to FB_IGNORE (that is, do not change the parameter). &nbsp;This was done in order to be able to change not all parameters at once, but selectively. &nbsp;The example below will show this useful option.&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">hWin</span><span class="rvts6">&nbsp;- window handle</span></p>
+<p class="rvps5"><span class="rvts21">x,y,w,h&nbsp;</span><span class="rvts6">- new location and size options</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As HWND hwnd,hwnd1</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hwnd=OpenWindow("Window 1",10,10,500,500)</span><br/><span class="rvts18">hwnd1=OpenWindow("Window 2",10,10,500,500)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">UpdateInfoXServer(20000) ' to make sure we put this one here so that the size changes will pass 100%</span><br/><span class="rvts18">ResizeWindow(hwnd,,,,10) 'We change the last parameter (height)</span><br/><span class="rvts18">ResizeWindow(hwnd1,100,200,300,300) 'Changing all window settings</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;var event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If Event=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<p class="rvps5"><span class="rvts18"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

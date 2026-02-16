@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>ScrollBarGadget</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">ScrollBarGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> ScrollBarGadget(ByVal gadget As Long,ByVal x As Long, ByVal y As Long, ByVal w As Long, ByVal h As Long, ByVal MINRange As Long, ByVal MAXRange As Long, ByVal Style As Long = SB_HORZ, ByVal PageLength As Long = 10) As HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Gadget-Scrolling</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- ID &nbsp;Number (any natural number greater than zero, can be 1, 2, 3, 4, etc.)</span></p>
+<p class="rvps5"><span class="rvts21">x,y,w,h</span><span class="rvts6">&nbsp;- Gadget Location and sizes</span></p>
+<p class="rvps5"><span class="rvts21">MINRange , MAXRange</span><span class="rvts6">&nbsp;- Start and end points of the scrolling range</span></p>
+<p class="rvps5"><span class="rvts21">Style</span><span class="rvts6">&nbsp;- Gadget style can be:</span></p>
+<p class="rvps8"><span class="rvts15">For Windows and Linux:</span></p>
+<p class="rvps17"><span class="rvts6">SBS_HORZ - Indicates the horizontal scroll bar. If neither SBS_BOTTOMALIGN nor SBS_TOPALIGN styles are defined, the scroll bar has the height, width, and position defined by x, y, nWidth, and nHeight.</span></p>
+<p class="rvps17"><span class="rvts6">SBS_VERT - Indicates a vertical scroll bar. If you do not define either the SBS_RIGHTALIGN or the SBS_LEFTALIGN style, the scroll bar has the height, width, and position defined by the x, y, nWidth, and nHeight parameters.</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts15">For Windows only:</span></p>
+<p class="rvps17"><span class="rvts6">SBS_BOTTOMALIGN Aligns the bottom edge of the scroll bar with the bottom edge of the rectangle defined by the x, y, nWidth, and nHeight parameters. The scroll bar has a default height for system scroll bars. Use this style with the SBS_HORZ style.</span></p>
+<p class="rvps17"><span class="rvts6">SBS_LEFTALIGN Aligns the left edge of the scroll bar with the left edge of the rectangle defined by the x, y, nWidth, and nHeight parameters. The scroll bar has a default width for system scroll bars. Use this style with the SBS_VERT style.</span></p>
+<p class="rvps17"><span class="rvts6">SBS_RIGHTALIGN Aligns the right edge of the scroll bar with the right edge of the rectangle defined by the x, y, nWidth, and nHeight parameters. The scroll bar has a default width for system scroll bars. Use this style with the SBS_VERT style.</span></p>
+<p class="rvps17"><span class="rvts6">SBS_SIZEBOX - Indicates the window size. If you do not define either the SBS_SIZEBOXBOTTOMRIGHTALIGN or the SBS_SIZEBOXTOPLEFTALIGN style, the window size has a height, width and position defined by the x, y, nWidth and nHeight parameters.</span></p>
+<p class="rvps17"><span class="rvts6">SBS_SIZEBOXBOTTOMRIGHTALIGN Aligns the size of the lower right corner of the window with the lower right corner of the rectangle defined by the parameters x, y, nWidth, and nHeight. The window size is the default size for the system window size. Use this style with the SBS_SIZEBOX style.</span></p>
+<p class="rvps17"><span class="rvts6">SBS_SIZEBOXTOPLEFTALIGN Aligns the size of the upper left corner of the window with the upper left corner of the rectangle defined by the parameters x, y, nWidth, and nHeight. The window size is the default size for the system window size. Use this style with the SBS_SIZEBOX style.</span></p>
+<p class="rvps17"><span class="rvts6">SBS_SIZEGRIP - Similar to the SBS_SIZEBOX style, but with a convex border.</span></p>
+<p class="rvps17"><span class="rvts6">SBS_TOPALIGN Aligns the top edge of the scroll bar with the top edge of the rectangle defined by the x, y, nWidth, and nHeight parameters. The scroll bar has a default height for the system of scroll bars. Use this style with the SBS_HORZ style.</span></p>
+<p class="rvps5"><span class="rvts21">PageLength</span><span class="rvts6">&nbsp;- Length of scrolling step when paging</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim Shared As HWND hw</span><br/><span class="rvts18">Dim As Integer ev</span></p>
+<p class="rvps5"><span class="rvts18">hw=OpenWindow("",10,10,300,240): WindowColor(hw,&amp;hff0000)</span><br/><span class="rvts18">UpdateInfoXserver()</span><br/><span class="rvts18">ScrollBarGadget(2,0,0,20,WindowClientHeight(hw),0,470,SBS_VERT)</span><br/><span class="rvts18">SetGadgetColor(2,&amp;hff,1,3)</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;ev=WaitEvent</span><br/><span class="rvts18">Loop Until ev=EventClose</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="300" height="240" alt="" style="vertical-align: text-bottom;" src="lib/libliblib14_01_51.jpeg"></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example 2</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim Shared As HWND hw</span><br/><span class="rvts18">Dim As Integer ev</span></p>
+<p class="rvps5"><span class="rvts18">hw=OpenWindow("TESTCOLOR",10,10,370,140): CenterWindow(hw)</span><br/><span class="rvts18">ScrollBarGadget(1,10,10,200,20,0,255):SetGadgetColor(1,&amp;hff,1,3) 'R</span><br/><span class="rvts18">ScrollBarGadget(2,10,40,200,20,0,255):SetGadgetColor(2,&amp;hff00,1,3) 'G</span><br/><span class="rvts18">ScrollBarGadget(3,10,70,200,20,0,255):SetGadgetColor(3,&amp;hff0000,1,3)'B</span><br/><span class="rvts18">TextGadget(4,220,10,30,20,Str(GetScrollGadgetPos(1)),SS_CENTER):SetGadgetColor(4,0,&amp;hff,2) 'R</span><br/><span class="rvts18">TextGadget(5,220,40,30,20,Str(GetScrollGadgetPos(2)),SS_CENTER):SetGadgetColor(5,0,&amp;hff00,2) 'G</span><br/><span class="rvts18">TextGadget(6,220,70,30,20,Str(GetScrollGadgetPos(3)),SS_CENTER):SetGadgetColor(6,0,&amp;hff0000,2) 'B</span><br/><span class="rvts18">TextGadget(7,260,10,80,80):SetGadgetColor(7,0,0,1)</span></p>
+<p class="rvps5"><span class="rvts18">function size() As Integer</span><br/><span class="rvts18">&nbsp; &nbsp;Static As Integer r,g,b</span><br/><span class="rvts18">&nbsp; &nbsp;Dim As Integer selR=GetScrollGadgetPos(1),selG=GetScrollGadgetPos(2),selB=GetScrollGadgetPos(3)</span><br/><span class="rvts18">&nbsp; &nbsp;If r&lt;&gt;selR Or g&lt;&gt;selG Or b&lt;&gt;selB Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; r=selR : g=selG : b=selB</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; SetGadgetText(4,Str(r)):SetGadgetText(5,Str(g)):SetGadgetText(6,Str(b))</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; SetGadgetColor(7,BGR(r,g,b),0,1)</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;Return TRUE</span><br/><span class="rvts18">End Function</span></p>
+<p class="rvps5"><span class="rvts18">SetTimer(hw,1,20,Cast(Any Ptr,@size))</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;ev=WaitEvent</span><br/><span class="rvts18">Loop Until ev=EventClose</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="370" height="140" alt="" style="vertical-align: text-bottom;" src="lib/libliblib14_02_58.jpeg"></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example 3</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim Shared As HWND hw</span><br/><span class="rvts18">Dim As Integer ev</span></p>
+<p class="rvps5"><span class="rvts18">hw=OpenWindow("",10,10,300,240): WindowColor(hw,&amp;hff0000)</span><br/><span class="rvts18">UpdateInfoXserver()</span><br/><span class="rvts18">ScrollBarGadget(2,0,0,20,WindowClientHeight(hw),0,470,SBS_VERT,10)</span><br/><span class="rvts18">SetGadgetColor(2,&amp;hff0000,1,3)</span></p>
+<p class="rvps5"><span class="rvts18">Function size() As Integer</span><br/><span class="rvts18">&nbsp; &nbsp;Static As Integer width_scroll , height_scroll , sizewinX , sizewinY</span><br/><span class="rvts18">&nbsp; &nbsp;If WindowClientHeight(hw)&lt;&gt;sizewinY Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; sizewinY=WindowClientHeight(hw)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; ResizeGadget(2,,,,sizewinY)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If sizewinY&lt;GetScrollGadgetRange(2,1) Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;HideGadget(2,0)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;SetScrollGadgetPage(2,sizewinY)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Else</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;HideGadget(2,1)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf&nbsp; &nbsp;If &nbsp; height_scroll&lt;&gt;GetScrollGadgetPos(2) &nbsp;Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; height_scroll=GetScrollGadgetPos(2)</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;Return TRUE</span><br/><span class="rvts18">End Function</span></p>
+<p class="rvps5"><span class="rvts18">Function draw_ () As Integer</span><br/><span class="rvts18">&nbsp; &nbsp;WindowStartDraw(hw,30,0,300,440)</span><br/><span class="rvts18">&nbsp; &nbsp;FillRectDraw(100,100,&amp;HFF0000)</span><br/><span class="rvts18">&nbsp; &nbsp;CircleDraw(100,190-GetScrollGadgetPos(2),50,,255)</span><br/><span class="rvts18">&nbsp; &nbsp;BoxDraw(50,300-GetScrollGadgetPos(2),100,100,,&amp;hff00)</span><br/><span class="rvts18">&nbsp; &nbsp;StopDraw</span><br/><span class="rvts18">&nbsp; &nbsp;Return TRUE</span><br/><span class="rvts18">End Function</span></p>
+<p class="rvps5"><span class="rvts18">SetTimer(hw,2,20,Cast(any ptr,@DRAW_))</span><br/><span class="rvts18">SetTimer(hw,1,20,Cast(any ptr,@size))</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;ev=WaitEvent</span><br/><span class="rvts18">Loop Until ev=EventClose</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="300" height="240" alt="" style="vertical-align: text-bottom;" src="lib/libliblib14_04_09.jpeg"></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example 4 (Windows Only)</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim Shared As HWND hw</span><br/><span class="rvts18">Dim As Integer ev</span><br/><span class="rvts18">Dim Shared As RECT rect</span></p>
+<p class="rvps5"><span class="rvts18">hw=OpenWindow("",10,10,300,240,WS_OVERLAPPEDWINDOW Or WS_VISIBLE Or WS_VSCROLL Or WS_HSCROLL): WindowColor(hw,&amp;hff0000)</span><br/><span class="rvts18">GetClientRect(hw,@rect)</span><br/><span class="rvts18">ButtonGadget(3,100,100,200,200,"Hello")</span><br/><span class="rvts18">SetScrollGadgetRange(hw,0,630,0):SetScrollGadgetRange(hw,0,470,1)</span><br/><span class="rvts18">SetScrollGadgetPage(hw,rect.right-rect.left,0)</span><br/><span class="rvts18">SetScrollGadgetPage(hw,rect.bottom-rect.top,1)</span></p>
+<p class="rvps5"><span class="rvts18">Sub size()</span><br/><span class="rvts18">&nbsp; &nbsp;Static As Integer width_scroll , height_scroll , sizewinX , sizewinY</span><br/><span class="rvts18">&nbsp; &nbsp;GetClientRect(hw,@rect)</span><br/><span class="rvts18">&nbsp; &nbsp;If rect.right-rect.left&lt;&gt;sizewinX Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; sizewinX=rect.right-rect.left</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If sizewinX&lt;=GetScrollGadgetRange(hw,1,0) Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;ShowScrollBar(hw,0,1)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;SetScrollGadgetPage(hw,sizewinX,0)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Else</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;ShowScrollBar(hw,0,0)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;If rect.bottom-rect.top&lt;&gt;sizewinY Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; sizewinY=rect.bottom-rect.top</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If sizewinY&lt;GetScrollGadgetRange(hw,1,1) Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;ShowScrollBar(hw,1,1)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;SetScrollGadgetPage(hw,sizewinY,1)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Else</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;ShowScrollBar(hw,1,0)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;If width_scroll&lt;&gt;GetScrollGadgetPos(hw,0) Or height_scroll&lt;&gt;GetScrollGadgetPos(hw,1) &nbsp;Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; width_scroll=GetScrollGadgetPos(hw,0):height_scroll=GetScrollGadgetPos(hw,1)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; ResizeGadget(3,100-width_scroll,100-height_scroll)</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">End Sub</span></p>
+<p class="rvps5"><span class="rvts18">SetTimer(hw,1,1,Cast(TIMERPROC,@size))</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;ev=WaitEvent</span><br/><span class="rvts18">Loop Until ev=EventClose</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="255" height="264" alt="" style="vertical-align: text-bottom;" src="lib/libliblib14_04_49.jpeg"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

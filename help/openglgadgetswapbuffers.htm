@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>OpenGLGadgetSwapBuffers</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">OpenGLGadgetSwapBuffers</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> OpenGLGadgetSwapBuffers(ByVal gadget As Long)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Changes video pages (double buffering)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts15">&nbsp;</span><span class="rvts6">- Gadget number</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Enum gadgets</span><br/><span class="rvts18">&nbsp; &nbsp;opengl =1</span><br/><span class="rvts18">&nbsp; &nbsp;opengl2</span><br/><span class="rvts18">&nbsp; &nbsp;Butchange</span><br/><span class="rvts18">End enum</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim Shared change As Integer</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">sub SceneDraw()</span><br/><span class="rvts18">&nbsp; &nbsp;var w = GadgetWidth(change)</span><br/><span class="rvts18">&nbsp; &nbsp;var h = GadGetHeight(change)</span><br/><span class="rvts18">&nbsp; &nbsp;glClearColor(0,0,0,0)</span><br/><span class="rvts18">&nbsp; &nbsp;glClear(GL_COLOR_BUFFER_BIT)</span><br/><span class="rvts18">&nbsp; &nbsp;glBegin(GL_POINTS)</span><br/><span class="rvts18">&nbsp; &nbsp;for i as integer = 1 to 5000</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; glColor3f(rnd,rnd,rnd)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; glVertex2i(rnd*w,rnd*h)</span><br/><span class="rvts18">&nbsp; &nbsp;next</span><br/><span class="rvts18">&nbsp; &nbsp;glEnd()</span><br/><span class="rvts18">&nbsp; &nbsp;OpenGLGadgetSwapBuffers(Change)</span><br/><span class="rvts18">end sub</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">var win = OpenWindow("OpenGL Gadget",100,100,510,250)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">#Ifdef __FB_WIN32__</span><br/><span class="rvts18">&nbsp; ButtonGadget(Butchange,420,80,70,70,"Change Gadget" , BS_MULTILINE)</span><br/><span class="rvts18">#Else</span><br/><span class="rvts18">&nbsp; ButtonGadget(Butchange,420,80,70,70,!"Change\nGadget")</span><br/><span class="rvts18">#EndIf</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">OpenGLGadget(opengl,5,5,200,200,,0) </span><span class="rvts19">' 0 = no depth buffer</span><br/><span class="rvts18">OpenGLGadget(opengl2,210,5,200,200,,0) </span><span class="rvts19">' 0 = no depth buffer</span><br/><span class="rvts18">change=opengl</span><br/><span class="rvts18">OpenGLGadgetMakeCurrent(change)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;var event = WindowEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;Select Case event</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Case eventclose</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Exit Do</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Case eventgadget</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;If EventNumber = 3 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Change = ((change-1) Xor 1)+1</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; OpenGLGadgetMakeCurrent(change)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;End Select</span><br/><span class="rvts18">&nbsp; &nbsp;SceneDraw()</span><br/><span class="rvts18">&nbsp; &nbsp;sleep(1)</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="508" height="251" alt="" style="vertical-align: text-bottom;" src="lib/libliblib89.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

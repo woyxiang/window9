@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>StopDraw</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">StopDraw</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> StopDraw() As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Used to finish drawing. &nbsp;Frees Resources. &nbsp;Works paired with ImageStartDraw or WindowStartDraw</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts6">None</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var hbitmap=Create_Image(320,240)</span><span class="rvts19"> 'create an image</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ImageStartDraw(hbitmap) </span><span class="rvts19">' Start drawing</span><br/><span class="rvts18">&nbsp; CircleDraw(150,100,50,255,255)</span><span class="rvts19"> ' draw a circle</span><br/><span class="rvts18">StopDraw 'Stop drawing</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(OpenWindow("Draw",100,100,320,240)) </span><span class="rvts19">' create a window in the center of the screen</span><br/><span class="rvts18">ImageGadget(1,0,0,320,240,hbitmap) </span><span class="rvts19">'create a gadget and add an image there&nbsp;</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do : Loop until WaitEvent=EventClose</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="320" height="240" alt="" style="vertical-align: text-bottom;" src="lib/libliblib08_18_1213.jpeg"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

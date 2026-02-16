@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>FrontQueue</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h3 class="rvps7"><span class="rvts0"><span class="rvts31">FrontQueue</span></span></h3>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> FrontQueue(p As Any Ptr) As Any Ptr</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Returns the value from the head of the queue without removing it from the queue.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts32">p</span><span class="rvts6"> - queue handle created with CreateQueue</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps2"><span class="rvts18">#include "window9.bi"</span><br/><span class="rvts18">Dim as Any Ptr p = CreateQueue()</span><br/><span class="rvts18">PushQueue(p , cast(Any Ptr , cint(1)))</span><br/><span class="rvts18">PushQueue(p , cast(Any Ptr , cint(2)))</span><br/><span class="rvts18">PushQueue(p , cast(Any Ptr , cint(3)))</span><br/><span class="rvts18">? cint(FrontQueue(p))</span><br/><span class="rvts18">? cint(BackQueue(p))</span><br/><span class="rvts18">DeleteQueue(p)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps12"><span class="rvts33">1</span><br/><span class="rvts33">3</span></p>
+<p class="rvps12"><span class="rvts33"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>SetScrollGadgetPos</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">SetScrollGadgetPos</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> SetScrollGadgetPos OverLoad(ByVal gadget As Long,ByVal POSITION As Integer)</span><br/><span class="rvts6"></span><br/><span class="rvts15">Windows only:&nbsp;</span></p>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> SetScrollGadgetPos OverLoad(ByVal hWin As HWND,ByVal POSITION As Integer, ByVal style As integer)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">This is an overloaded function to set the current ScrollBar position. &nbsp;The first function is used for its created gadget using ScrollBarGadget. &nbsp;The second function is used for the standard ScrollBar, which is specified when creating a window with WS_HSCROLL and WS_VSCROLL parameters</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- Gadget number</span></p>
+<p class="rvps5"><span class="rvts21">hWin</span><span class="rvts6">&nbsp;- window that has ScrollBar</span></p>
+<p class="rvps5"><span class="rvts21">POSITION</span><span class="rvts6">&nbsp;- New position</span></p>
+<p class="rvps5"><span class="rvts21">style</span><span class="rvts6">&nbsp;- Style can be:</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; &nbsp;SBS_HORZ - horizontal ScrollBar position</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; &nbsp;SBS_VERT - vertical ScrollBar position</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim Shared As HWND hw</span><br/><span class="rvts18">Dim As Integer ev</span></p>
+<p class="rvps5"><span class="rvts18">hw=OpenWindow("",10,10,300,240)</span><br/><span class="rvts18">updateinfoxserver</span><br/><span class="rvts18">ScrollBarGadget(2,0,0,20,WindowClientHeight(hw),0,470,SBS_VERT)</span><br/><span class="rvts18">SetScrollGadgetPos(2,50)</span><br/><span class="rvts18">? "Position=" &amp; GetScrollGadgetPos(2)</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;ev=WaitEvent</span><br/><span class="rvts18">Loop Until ev=EventClose</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="255" height="131" alt="" style="vertical-align: text-bottom;" src="lib/libliblib13341335.png"></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example 2 (Windows Only)</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim Shared As HWND hw</span><br/><span class="rvts18">Dim As Integer ev</span></p>
+<p class="rvps5"><span class="rvts18">hw=OpenWindow("",10,10,300,240,WS_VSCROLL Or WS_VISIBLE Or WS_OVERLAPPEDWINDOW)</span><br/><span class="rvts18">SetScrollGadgetRange(hw,0,500,1)</span><br/><span class="rvts18">SetScrollGadgetPos(hw,50,SBS_VERT)</span><br/><span class="rvts18">? "Position=" &amp; GetScrollGadgetPos(hw,SBS_VERT)</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp;ev=WaitEvent</span><br/><span class="rvts18">Loop Until ev=EventClose</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

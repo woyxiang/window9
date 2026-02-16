@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>PieDrawA</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">PieDrawA</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> PieDrawA(ByVal x As single,ByVal y As single,ByVal width As single,ByVal height As single,ByVal startAngle As Single,ByVal sweepAngle As Single,ByVal ColorPen As integer=&amp;hff000000,ByVal flagcolorBK As Integer=1,ByVal ColorBk As integer=&amp;hff000000,ByVal brushPen as Any Ptr=0,byval brushBk as Any Ptr=0,ByVal widthPen As Single=1)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Used to draw a closed segment of the ellipse. In order to better understand, see the picture below.</span><br/><span class="rvts6"><br/></span></p>
+<p class="rvps5"><img width="333" height="281" alt="" style="vertical-align: text-bottom;" src="lib/libliblibarc1.gif"></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">x, y, width, height</span><span class="rvts6"> - location and dimensions of the closed ellipse segment</span></p>
+<p class="rvps5"><span class="rvts21">startAngle</span><span class="rvts6"> - the starting angle to start drawing. Countdown goes counterclockwise</span></p>
+<p class="rvps5"><span class="rvts21">sweepAngle</span><span class="rvts6"> - Angle of the end of drawing. Counts down from startAngle counterclockwise</span></p>
+<p class="rvps5"><span class="rvts21">ColorPen</span><span class="rvts6"> - the color for filling the line of the closed segment of the ellipse</span></p>
+<p class="rvps5"><span class="rvts21">flagcolorBK</span><span class="rvts6"> - the flag responsible for filling with color, can be:</span></p>
+<p class="rvps8"><span class="rvts6">0 - do not fill with color</span></p>
+<p class="rvps8"><span class="rvts6">1 - fill with the color specified in the ColorBk parameter</span></p>
+<p class="rvps8"><span class="rvts6">2 - fill with the brush specified in the brush parameter</span></p>
+<p class="rvps5"><span class="rvts21">ColorBk</span><span class="rvts6"> - the fill color of the closed segment of the ellipse</span></p>
+<p class="rvps5"><span class="rvts21">brushPen</span><span class="rvts6"> - a brush for filling the line of a closed segment of an ellipse (can be created with the CreateBrushA function (gradient or texture)). If the parameter is 0, then ColorPen is used</span></p>
+<p class="rvps5"><span class="rvts21">brushBk</span><span class="rvts6"> - a brush for filling a closed segment of an ellipse (can be created with the CreateBrushA function (gradient or texture))</span></p>
+<p class="rvps5"><span class="rvts21">widthPen</span><span class="rvts6"> - the width of the frame of the closed segment of the ellipse&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Any Ptr Gpbitmap=Create_ImageA(250,270)</span><br/><span class="rvts18">Dim As Hbitmap bmp</span><br/><span class="rvts18">Dim As HWND hw</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ImageStartDrawA(Gpbitmap)</span><br/><span class="rvts18">&nbsp; &nbsp;ModeDrawA(ANTIALIAS_GOOD)</span><br/><span class="rvts18">&nbsp; &nbsp;PieDrawA(75,50,100,100,40,280,&amp;hFFA000AA,1,&amp;hFFA000AA)</span><br/><span class="rvts18">StopDrawA</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hw=OpenWindow("GDI+",100,100,250,270)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(hw)</span><br/><span class="rvts18">bmp=CreateHBitmapFromGpBitmap(GpBitmap,&amp;hf0f0F0)</span><br/><span class="rvts18">ImageGadget(1, 0,0,300,300, bmp)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do:Loop Until WaitEvent()= eventclose</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Free_ImageA(Gpbitmap):Free_Image(bmp)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="125" height="132" alt="" style="vertical-align: text-bottom;" src="lib/libliblib19.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

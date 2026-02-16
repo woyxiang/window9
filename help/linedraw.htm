@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>LineDraw</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">LineDraw</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> LineDraw(ByVal x As Long,ByVal y As Long,ByVal x1 As Long,ByVal y1 As Long,ByVal width As Long=0,ByVal color As Long=0,ByVal style As Long=PS_SOLID) As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Used to draw a line</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">x</span><span class="rvts6">&nbsp;- X-Axis Initial location</span></p>
+<p class="rvps5"><span class="rvts21">y&nbsp;</span><span class="rvts6">- Y-Axis Initial location</span></p>
+<p class="rvps5"><span class="rvts21">x1</span><span class="rvts6">&nbsp;- X-Axis Final location</span></p>
+<p class="rvps5"><span class="rvts21">y1</span><span class="rvts6">&nbsp;- Y-Axis Final location</span></p>
+<p class="rvps5"><span class="rvts21">width</span><span class="rvts6">&nbsp;- Line width</span></p>
+<p class="rvps5"><span class="rvts21">color</span><span class="rvts6">&nbsp;- Line Color</span></p>
+<p class="rvps5"><span class="rvts21">style</span><span class="rvts6">&nbsp;- Style can be:</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; &nbsp; PS_SOLID-Solid line.</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; &nbsp; PS_DASH-Dashed line. This style is valid only when the line's pen width equals or less than one, in device units (pixels).</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; &nbsp; PS_DOT-Dotted line. This style is valid only if the width of the border pen is equal to or less than one, in device units (pixels).</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; &nbsp; PS_DASHDOT-Style has alternating strokes and dots. This style is valid only when the line's pen width equals or less than one, in device units (pixels).</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; &nbsp; PS_DASHDOTDOT-Style has alternating strokes and double dots. This style is valid only when the line's pen width equals or less than one, in device units (pixels).</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; &nbsp; PS_NULL-the line is invisible.</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; &nbsp; PS_INSIDEFRAME-Windows Only. Solid line. When This style is used in any GDI drawing function, the dimensions of the shape are compressed so that it and underlined completely in the bounding rectangle, taking into account the thickness of the pen. This applies only to geometric feathers.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Var hwnd=OpenWindow("",100,100,300,300)</span></p>
+<p class="rvps5"><span class="rvts18">UpdateInfoXserver()</span></p>
+<p class="rvps5"><span class="rvts18">WindowStartDraw(hwnd)</span><span class="rvts19"> ' Start drawing</span><br/><span class="rvts18">&nbsp; &nbsp;boxdraw(0,0,300,300,0,0)</span><br/><span class="rvts18">&nbsp; &nbsp;LineDraw(65,65,200,200,10,&amp;hff0000) </span><span class="rvts19">' Draw a line</span><br/><span class="rvts18">StopDraw </span><span class="rvts19">'Stop drawing</span></p>
+<p class="rvps5"><span class="rvts18">Do : Loop until WaitEvent= EventClose</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="300" height="300" alt="" style="vertical-align: text-bottom;" src="lib/libliblib08_18_46.jpeg"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>GetExplorerListGadgetHwnd</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">GetExplorerListGadgetHwnd</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> GetExplorerListGadgetHwnd(byval gadget As long) As HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Gets the handle of the ListView ExplorerListGadget gadget window. &nbsp;</span></p>
+<p class="rvps5"><span class="rvts6">This Can be useful for example when selecting an item, because when you select an item you want to make it active, the SetFocus function will need a ListView handle. &nbsp;</span></p>
+<p class="rvps5"><span class="rvts6">The ExplorerListGadget Gadget consists of two windows.&nbsp;</span></p>
+<p class="rvps5"><span class="rvts6">The ExplorerListGadget Function returns the handle of the ListView owner window. If You use the GadgetID function, you will also return the handle of the ListView owner window to the gadget number. &nbsp;The ListView handle can be obtained using the GetExplorerListGadgetHwnd function described above.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- Gadget number</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As HWND LWHwnd</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(OpenWindow("",10,10,440,400))</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ExplorerListGadget(1,10,10)</span><br/><span class="rvts18">LWHwnd &nbsp;= GetExplorerListGadgetHwnd(1)</span><br/><span class="rvts18">SetGadgetColor(1,&amp;h0,&amp;hC553B1,3)</span><br/><span class="rvts18">SetGadgetFont(1, LoadFont("Courier New",10))</span><br/><span class="rvts18">SendMessage(LWHwnd,LVM_SETBKCOLOR ,0,&amp;hFFFF00)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do:Loop Until EventClose = WaitEvent()</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="438" height="397" alt="" style="vertical-align: text-bottom;" src="lib/libliblibExplorerListGadget12.png"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

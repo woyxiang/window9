@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>ShellFolder</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<p class="rvps2"><span class="rvts42">ShellFolder</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps2"><span class="rvts15">Function</span><span class="rvts6"> ShellFolder(byRef NameDialog as string, ByRef DefaultFolder as String, ByVal FlagOption As Integer=BIF_RETURNONLYFSDIRS Or BIF_USENEWUI, ByVal hParentWin as HWND = 0) as String</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps2"><span class="rvts6">A dialog window that displays all directories (discs, folders) of the computer. Take almost ready from examples to Freebasic</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps2"><span class="rvts21">NameDialog</span><span class="rvts6"> - message in the window frame</span></p>
+<p class="rvps2"><span class="rvts21">DefaultFolder</span><span class="rvts6"> - default directory</span></p>
+<p class="rvps2"><span class="rvts21">FlagOption</span><span class="rvts6"> - flag can be (only basic, rest</span><a class="rvts24" href="http://msdn.microsoft.com/en-us/library/bb773205(VS.85).aspx"> [Here]</a><span class="rvts6">):</span></p>
+<p class="rvps15"><span class="rvts6">BIF_BROWSEFORCOMPUTER (4096) - allows the user to select only computers in the network environment.</span><br/><span class="rvts6">BIF_BROWSEFORPRINTER (8192) - the same with printers</span><br/><span class="rvts6">BIF_DONTGOBELOWDOMAIN (2) - do not leave the network domain</span><br/><span class="rvts6">BIF_RETURNFSANCESTORS (8) - return only system subfolders</span><br/><span class="rvts6">BIF_RETURNONLYFSDIRS (1) - return only system folders</span><br/><span class="rvts6">BIF_BROWSEINCLUDEFILES (16384) - includes files for viewing</span><br/><span class="rvts6">BIF_USENEWUI (80) - New User Interface</span></p>
+<p class="rvps2"><span class="rvts21">hParentWin</span><span class="rvts6"> - parent window handle</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps2"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps2"><span class="rvts18">#Include "Window9.bi"</span></p>
+<p class="rvps2"><span class="rvts18"></span><br/><span class="rvts18">? ShellFolder( "Select Folder", "C:\")</span></p>
+<p class="rvps2"><span class="rvts18"></span><br/><span class="rvts18">sleep</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps2"><span class="rvts15"><br/></span></p>
+<p class="rvps5"><img width="301" height="277" alt="" style="vertical-align: text-bottom;" src="lib/libliblib09_47_4041.jpeg"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

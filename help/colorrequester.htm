@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>ColorRequester</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">ColorRequester</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> ColorRequester(ByVal rgbCurrentUSER As Integer=0, ByVal flag As Integer=2, ByVal hwnd As HWND=0) As COLORREF</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Allows you to select a color from the dialog box.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">rgbCurrentUSER</span><span class="rvts6">&nbsp;- If the CC_RGBINIT flag is set, the rgbResult member determines the initially selected color when the dialog box is created. If there is no specified color value among the available colors, the system selects the closest available pure color. If rgbResult is zero or CC_RGBINIT is not set, the initially selected color is black. If the user clicks the OK button, the rgbResult member sets the color selected by the user.</span></p>
+<p class="rvps5"><span class="rvts21">flag</span><span class="rvts6">&nbsp;- Setting checkbox bits that you can use to initialize the Color dialog box. When the dialog box returns a value, it sets these flags to indicate user input. This member can be a combination of the following flags (For Linux, only CC_RGBINIT can be used):</span></p>
+<p class="rvps8"><span class="rvts6">CC_ANYCOLOR Causes the dialog box to display all available colors in the primary color set.</span><br/><span class="rvts6">CC_ENABLEHOOK Attaches a filter (hook) - a procedure that is defined in the lpfnHook member of this structure. This flag is used only to initialize the dialog box.</span><br/><span class="rvts6">CC_ENABLETEMPLATE Indicates that the hInstance and lpTemplateName members define a dialog box template that is used instead of the default template. This flag is used only to initialize the dialog box.</span><br/><span class="rvts6">CC_ENABLETEMPLATEHANDLE Indicates that the hInstance member identifies a data block that contains a preloaded dialog box template. The system ignores the lpTemplateName member if this check box is selected. This flag is used only to initialize the dialog box.</span><br/><span class="rvts6">CC_FULLOPEN Forces the dialog box to show additional controls that allow the user to create custom colors. If this check box is not selected, the user must click the Define Custom Color button to display the controls for the additional color.</span><br/><span class="rvts6">CC_PREVENTFULLOPEN Disables the Define Custom Colors button.</span><br/><span class="rvts6">CC_RGBINIT Forces the dialog to use the color specified in the rgbResult member as the original selected color.</span><br/><span class="rvts6">CC_SHOWHELP Causes the dialog box to display the Help button. The hwndOwner member must define a window that will receive registered HELPMSGSTRING messages sent by the dialog box when the user clicks the Help button.</span><br/><span class="rvts6">CC_SOLIDCOLOR Causes the dialog box to display only clear flowers in the primary color set.</span></p>
+<p class="rvps5"><span class="rvts21">hwnd</span><span class="rvts6">&nbsp;- Specifies the parent window for the dialog box.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As long event</span><br/><span class="rvts18">Dim As hwnd hwnd=OpenWindow("1",30,30,500,500)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">WindowColor(hwnd, ColorRequester() )</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="300" height="301" alt="" style="vertical-align: text-bottom;" src="lib/libliblib08_31_33.jpeg"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>ListViewGadget</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">ListViewGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> ListViewGadget(ByVal gadget As Long, ByVal x As Long, ByVal y As Long, ByVal w As Long, ByVal h As Long, ByVal ExStyle As Long = 0, ByVal Style As Long = LVS_ICON Or LVS_REPORT,ByVal Style2 As Long = 0,ByVal SizeIcon As Long = 16, ByVal StyleIcon As Long = LVSIL_SMALL) As HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Creates a ListView gadget (a list of images). &nbsp;In Linux, the list only works in the LVS_REPORT detail view mode.</span></p>
+<p class="rvps5"><span class="rvts6">Set the color in the gadget using function SetGadgetColor</span></p>
+<p class="rvps5"><span class="rvts6">Get the color from the gadget using function GetGadgetColor</span></p>
+<p class="rvps5"><span class="rvts6">You can Set the font in the gadget by SetGadgetFont function. &nbsp;In Linux with the GTK2 subsystem, the font changes only for strings, changing the font of the column text is not supported.</span></p>
+<p class="rvps5"><span class="rvts6">You can Get the handle of the list of images by the function GetHimageCombo_ (example: List = GetHimageCombo_ (gadget)) (for Windows only)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- ID &nbsp;Number (any natural number greater than zero, can be 1, 2, 3, 4, etc.)</span></p>
+<p class="rvps5"><span class="rvts21">x,y,w,h</span><span class="rvts6">&nbsp;- Location and Dimensions</span></p>
+<p class="rvps5"><span class="rvts21">ExStyle</span><span class="rvts6">&nbsp;- Extended Styles:</span><br/><span class="rvts6"></span><br/><span class="rvts15">For Linux and Windows:</span></p>
+<p class="rvps8"><span class="rvts6">LVS_EX_GRIDLINES - Displays the grid for points and sub-items. &nbsp;This style is only available in combination with the LVS_REPORT style.</span></p>
+<p class="rvps8"><span class="rvts6">LVS_EX_SUBITEMIMAGES - (on Linux is always enabled). &nbsp;Allows images to be displayed for subsections. &nbsp;This style is only available in combination with the LVS_REPORT style.</span></p>
+<p class="rvps8"><span class="rvts6">LVS_EX_FULLROWSELECT - (always enabled on Linux). When an item is selected, the item and all of its sub-items are highlighted. This style is only available in combination with the LVS_REPORT style. When using this style, in events, you can get indices from the main (items) and child items (subitems). Without using this style in events, you cannot get the index for the main items (the very first column) by clicking on its subitems.</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts15">Windows Only:</span></p>
+<p class="rvps8"><span class="rvts6">LVS_EX_AUTOAUTOARRANGE - Automatic ordering of icons, (Like LVS_AUTOARRANGE).</span></p>
+<p class="rvps8"><span class="rvts6">LVS_EX_AUTOCHECKSELECT - Automatic selection of check boxes in one click.</span></p>
+<p class="rvps8"><span class="rvts6">LVS_EX_AUTOSIZECOLUMNS - Automatically size the columns of the ListView.</span></p>
+<p class="rvps8"><span class="rvts6">LVS_EX_BORDERSELECT - Change the color of the border when the item is selected instead of highlighting the item.</span></p>
+<p class="rvps8"><span class="rvts6">LVS_EX_CHECKBOXES - Enable CheckBox in the list.</span></p>
+<p class="rvps8"><span class="rvts6">LVS_EX_COLUMNSNAPPOINTS - Snaps to the minimum width of the column when the user resizes the column.</span></p>
+<p class="rvps8"><span class="rvts6">LVS_EX_HEADERDRAGDROP - Allows you to drag and drop columns that are only available with the LVS_REPORT style.</span></p>
+<p class="rvps8"><span class="rvts6">LVS_EX_HIDELABELS - Hides labels in icons and small icons.</span></p>
+<p class="rvps8"><span class="rvts6">LVS_EX_SNAPTOGRID - In pictograms, icons are automatically attached to the grid.</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">All styles can be found </span><a class="rvts24" href="http://msdn.microsoft.com/en-us/library/bb774732(VS.85).aspx">Here</a></p>
+<p class="rvps5"><span class="rvts21">Style</span><span class="rvts6">&nbsp;- Gadget styles:</span><br/><span class="rvts6"></span><br/><span class="rvts15">For Windows and Linux:</span></p>
+<p class="rvps8"><span class="rvts6">LVS_NOCOLUMNHEADER - If the LVS_NOCOLUMNHEADER style is specified, the column header that is used to sort and resize the columns is not displayed in the Detail view mode</span></p>
+<p class="rvps8"><span class="rvts6">LVS_SINGLESEL - The User can select only one item in the list (by default you can select multiple items at once)</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts15">Windows Only:</span></p>
+<p class="rvps8"><span class="rvts6">LVS_REPORT - The List is displayed as a detailed report consisting of several columns</span></p>
+<p class="rvps8"><span class="rvts6">LVS_ICON - The List is displayed as a window with standard size icons</span></p>
+<p class="rvps8"><span class="rvts6">LVS_SMALLICON - The List is displayed as a window with thumbnails of smaller size</span></p>
+<p class="rvps8"><span class="rvts6">LVS_LIST - Simple list with thumbnails of reduced size</span></p>
+<p class="rvps8"><span class="rvts6">LVS_ALIGNLEFT - Used together with LVS_ICON and LVS_SMALLICON. &nbsp;If This style is specified, the icons will be aligned to the left border</span></p>
+<p class="rvps8"><span class="rvts6">LVS_ALIGNTOP - Used together with LVS_ICON and LVS_SMALLICON. &nbsp;If This style is specified, the icons will be aligned to the top border. &nbsp;The LVS_ALIGNTOP Style is used by default</span></p>
+<p class="rvps8"><span class="rvts6">LVS_AUTOARRANGE - Used together with LVS_ICON and LVS_SMALLICON to perform automatic placement of pictograms inside the List View control window</span></p>
+<p class="rvps8"><span class="rvts6">LVS_NOSCROLL - Disable the ability to fold the contents of the List View control window</span></p>
+<p class="rvps8"><span class="rvts6">LVS_EDITLABELS - This style allows the user to edit the name of a list item. &nbsp;If the LVS_EDITLABELS style is specified, the application must process the LVN_ENDLABELEDIT notification</span></p>
+<p class="rvps8"><span class="rvts6">LVS_NOLABELWRAP - The Caption under pictograms is displayed in one line</span></p>
+<p class="rvps8"><span class="rvts6">LVS_NOSORTHEADER - If you specify this style, you cannot sort the columns in detail view using the window title</span></p>
+<p class="rvps8"><span class="rvts6">LVS_OWNERDRAWFIXED - Style allows the parent window to draw the contents of the list. To do this, the parent window must process the WM_DRAWITEM message</span></p>
+<p class="rvps8"><span class="rvts6">LVS_SHAREIMAGELIST - This style is used to organize the sharing of image lists by multiple List View controls</span></p>
+<p class="rvps8"><span class="rvts6">LVS_SHOWSELALWAYS - Selected list items are displayed with a selection even if the List View control is not active</span></p>
+<p class="rvps8"><span class="rvts6">LVS_SORTASCENDING - Sort text strings of elements in a direct order</span></p>
+<p class="rvps8"><span class="rvts6">LVS_SORTDESCENDING - Same but in reverse order</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts15">Style2&nbsp;- (Windows only)</span><span class="rvts6"> Additional style (common for all windows, but not enough for the gadget):</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_ACCEPTFILES - Specifies that the window created with this style accepts files using drag-and-drop information technology.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_APPWINDOW - Activates the top-level window on the taskbar when the window is minimized.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_CLIENTEDGE - Specifies that the window has a frame with a recessed edge.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_CONTEXTHELP - Includes a question mark in the title bar of the window. &nbsp;When the user clicks the question mark, the cursor changes to a question mark with a pointer. &nbsp;If the user then clicks the child window, the child accepts the WM_HELP message. &nbsp;The child window should pass the message to the parent window procedure, which should be called by the WinHelp function using the HELP_WM_HELP command. &nbsp;The Help application shows a pop-up window, which usually contains help for the child window. WS_EX_CONTEXTHELP cannot be used with WS_MAXIMIZEBOX or WS_MINIMIZEBOX styles.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_CONTROLPARENT - Allows the user to move among the child windows of the main window using the tab key (TAB).</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_DLGMODALFRAME - Creates a window that has a double border; A window can be created (optionally) with a title bar that is defined by the WS_CAPTION style in the dwStyle parameter.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_LEFT - The window has the commonly used "left-justify" properties. &nbsp;This is the default.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_LEFTSCROLLBAR - If the shell language is Hebrew, Arabic, or another language that adheres to a different reading order, the vertical scroll bar (if it appears) is to the left of the work area. &nbsp;For other languages, this style is ignored and not treated as an error.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_LTRREADING - Window text is displayed using the reading order property. &nbsp;Left - Right. This is the default.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_MDICHILD - Creates an MDI child window.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_NOPARENTNOTIFY - Determines that the child window created with this style does not send the WM_PARENTNOTIFY message to the parent window when it is created or destroyed.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_OVERLAPPEDWINDOW — Combines the WS_EX_CLIENTEDGE and WS_EX_WINDOWEDGE styles.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_PALETTEWINDOW — Combines the WS_EX_WINDOWEDGE, WS_EX_TOOLWINDOW, and WS_EX_TOPMOST styles.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_RIGHT - The window has the commonly used right-justified properties. &nbsp;It depends on the class of the window. &nbsp;This style has an effect only if the shell language is Hebrew, Arabic, or another language that supports a different alignment order for reading; otherwise, the style is ignored and not treated as an error.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_RIGHTSCROLLBAR - Vertical scroll bar (if it appears) - to the right of the workspace. This is the default.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_RTLREADING - If the shell language is Hebrew, Arabic, or another language that adheres to a different alignment order for reading, the text in the window is displayed using the properties of the reading order, Right - Left. &nbsp;For other languages, the style is ignored and not treated as an error.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_STATICEDGE - Creates a window with a three-dimensional frame style. &nbsp;It is supposed to be used for elements that do not accept the entered information from the user.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_TOOLWINDOW - Creates a tool window; that is, the window is supposed to be used as a floating toolbar. &nbsp;The tool window has a title bar that is shorter than the normal title bar, and the window title is displayed using a smaller font. &nbsp;The tool window does not appear in the taskbar or in the dialog box that appears when the user presses ALT + TAB.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_TOPMOST - Determines that the window created with this style should be placed above all, not the topmost windows and should stand above them, even when the window is deactivated. To add or remove this style, use the SetWindowPos function.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_TRANSPARENT - Specifies that the window created with this style should be transparent. &nbsp;That is, any windows that appear from under the window are not obscured by them. &nbsp;The window created with this style accepts WM_PAINT messages only after all the sister windows under it have been modified.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_WINDOWEDGE - Specifies that the window has a frame with a convex edge.</span></p>
+<p class="rvps17"><span class="rvts6">SizeIcon&nbsp;-&nbsp;(only for Windows, in Linux size depends on the size of icons &nbsp;Images); &nbsp;The size of the icons for the list.</span></p>
+<p class="rvps17"><span class="rvts6">StyleIcon&nbsp;-&nbsp;(only for Windows, in Linux size depends on the size of icons &nbsp;Images); Icon Style:</span></p>
+<p class="rvps8"><span class="rvts6">LVSIL_NORMAL Large Icons</span></p>
+<p class="rvps8"><span class="rvts6">LVSIL_SMALL Small Icons</span></p>
+<p class="rvps8"><span class="rvts6">LVSIL_STATE list with images to display states</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">#Ifdef __FB_WIN32__</span><br/><span class="rvts18">Var Style = LVS_EX_FULLROWSELECT &nbsp;Or LVS_EX_GRIDLINES Or LVS_EX_SUBITEMIMAGES</span><br/><span class="rvts18">#Else</span><br/><span class="rvts18">Var Style = 0</span><br/><span class="rvts18">#EndIf</span></p>
+<p class="rvps5"><span class="rvts18">OpenWindow("Hello",10,10,350,360)</span></p>
+<p class="rvps5"><span class="rvts18">Var bmp1 = Load_image("1.png")</span><br/><span class="rvts18">Var bmp2 = Load_image("2.png")</span><br/><span class="rvts18">Var bmp3 = Load_image("3.png")</span><br/><span class="rvts18">ListViewGadget(1,10,10,310,300,Style,,,32)</span><br/><span class="rvts18">AddListViewColumn(1, "1 Column",0,0,100)</span><br/><span class="rvts18">AddListViewColumn(1, "2 Column",1,1,100)</span><br/><span class="rvts18">AddListViewColumn(1, "3 столбец",2,2,100)</span></p>
+<p class="rvps5"><span class="rvts18">For aa As Integer=0 To 15</span><br/><span class="rvts18">&nbsp; &nbsp;AddListViewItem(1,"item №"+Str(aa),bmp1,aa,0)</span><br/><span class="rvts18">&nbsp; &nbsp;AddListViewItem(1,"item №"+Str(aa+18),bmp2,aa,1)</span><br/><span class="rvts18">&nbsp; &nbsp;AddListViewItem(1,"item №"+Str(aa+36),bmp3,aa,2)</span><br/><span class="rvts18">Next</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If Event=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="350" height="360" alt="" style="vertical-align: text-bottom;" src="lib/libliblib23_03_2019.png"></p>
+<h4 class="rvps9"><span class="rvts0"><span class="rvts15">Example (Windows only)</span></span></h4>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">OpenWindow("",10,10,350,350)</span></p>
+<p class="rvps5"><span class="rvts18">ListViewGadget(1,10,10,310,300,0, LVS_ICON ,,32,LVSIL_NORMAL )</span></p>
+<p class="rvps5"><span class="rvts18">For aa As Integer=0 To 15</span><br/><span class="rvts18">&nbsp; &nbsp;AddListViewItem(1,"item ?"+Str(aa),Extract_Icon(GetSystemDir &amp; "\SetupAPI.dll",aa),aa,0)</span><br/><span class="rvts18">Next</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If Event=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="350" height="350" alt="" style="vertical-align: text-bottom;" src="lib/libliblib13_01_03.jpeg"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

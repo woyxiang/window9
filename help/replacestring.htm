@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>ReplaceString</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">ReplaceString</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> ReplaceString(ByRef String As string, ByRef SearchString As String, ByRef ReplaceString As String, ByVal Position As Long=1,ByVal SearchParam As Long=0, ByVal RegisterParam As Long=0) As String</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">A feature to find and replace one or all parts of a line</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">String</span><span class="rvts6">&nbsp;- line in which to search</span></p>
+<p class="rvps5"><span class="rvts21">SearchString</span><span class="rvts6">&nbsp;- search string</span></p>
+<p class="rvps5"><span class="rvts21">ReplaceString</span><span class="rvts6">&nbsp;- string to replace the search string</span></p>
+<p class="rvps5"><span class="rvts21">Position</span><span class="rvts6">&nbsp;- Starting position to search and rewrite</span></p>
+<p class="rvps5"><span class="rvts21">SearchParam</span><span class="rvts6">&nbsp;- search parameter can be:</span></p>
+<p class="rvps8"><span class="rvts6">0 - replace only one section in a row</span><br/><span class="rvts6">1 - replace all available sections in the line</span></p>
+<p class="rvps5"><span class="rvts21">RegisterParam</span><span class="rvts6">&nbsp;- string register parameter:</span></p>
+<p class="rvps8"><span class="rvts6">0 - do not pay attention to string case</span><br/><span class="rvts6">1 - pay attention to the register of lines</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As String ss= "Freepascal a good programming language"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">? ss</span><br/><span class="rvts18">? ReplaceString(ss,"pascal","basic")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Sleep</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><span class="rvts6">Freepascal a good programming language</span><br/><span class="rvts6">Freebasic a good programming language</span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

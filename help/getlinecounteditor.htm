@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>GetLineCountEditor</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">GetLineCountEditor</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> GetLineCountEditor(ByVal gadget As Long) As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Returns the number of rows in the EditorGadget</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- Gadget number</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As integer event</span><br/><span class="rvts18">dim as HWND hwnd</span><br/><span class="rvts18">Dim As String drawst</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hwnd=OpenWindow("1",300,10,460,400)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">EditorGadget(1,10,10,300,300,"EditorGadget")</span><br/><span class="rvts18">ButtonGadget(2,320,10,100,30,"GetCountLine")</span><br/><span class="rvts18">Var font=loadfont("Arial",36)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp;event=WaitEvent()</span><br/><span class="rvts18">&nbsp;If event=EventClose Then End</span><br/><span class="rvts18">&nbsp;If event=EventGadget &nbsp;Then</span><br/><span class="rvts18">&nbsp; If EventNumber=2 Then</span><br/><span class="rvts18">&nbsp; &nbsp;WindowStartDraw(hwnd,320,50,100,60)</span><br/><span class="rvts18">&nbsp; &nbsp; FillRectDraw(10,10,&amp;hf0f0f0)</span><br/><span class="rvts18">&nbsp; &nbsp; RoundDraw(0,0,100,55,,&amp;hfff000)</span><br/><span class="rvts18">&nbsp; &nbsp; FontDraw(font)</span><br/><span class="rvts18">&nbsp; &nbsp; Var tt=GetLineCountEditor(1)</span><br/><span class="rvts18">&nbsp; &nbsp; If tt &lt; 10 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp;drawst="00"&amp;tt</span><br/><span class="rvts18">&nbsp; &nbsp; ElseIf tt &lt; 100 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp;drawst= "0"&amp;tt</span><br/><span class="rvts18">&nbsp; &nbsp; Else</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp;drawst= ""&amp;tt</span><br/><span class="rvts18">&nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp; TextDraw(10,0,drawst ,-1,&amp;hff)</span><br/><span class="rvts18">&nbsp; &nbsp;StopDraw</span><br/><span class="rvts18">&nbsp; EndIf&nbsp;</span><br/><span class="rvts18">&nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="460" height="400" alt="" style="vertical-align: text-bottom;" src="lib/libliblib13_10_42.jpeg"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

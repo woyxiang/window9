@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>GradientFillDraw</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">GradientFillDraw</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> GradientFillDraw(ByVal x As Long, ByVal y As Long,ByVal w As Long, ByVal h As Long,ByVal Rbegin As Long,ByVal Gbegin As Long,ByVal Bbegin As Long,ByVal REnd As Long,ByVal GEnd As Long,ByVal BEnd As Long, ByVal GOR_VERT As bool=0)As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">This Function allows you to build gradients. &nbsp;To visually build color gradients, below I have specified an example program. &nbsp;That is, you can choose the desired color gradient, and its size, and then simply click on the GetFunction button and the Clipboard will be a ready function with the desired color and size parameters, will only add text to the code of the program. You can also copy the parameters of color or size separately, just click on the text gadget (for those who will use the API function GradientFill instead of library GradientFillDraw)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">x,y,w,h</span><span class="rvts6">&nbsp;- Initial coordinates and gradient dimensions</span></p>
+<p class="rvps5"><span class="rvts21">Rbegin</span><span class="rvts6"> , Gbegin , Bbegin&nbsp;- Saturation of red, green and blue colors from the initial coordinates of the gradient (from 0 to 65535)</span></p>
+<p class="rvps5"><span class="rvts21">REnd , GEnd , BEnd</span><span class="rvts6">&nbsp;- saturation of red, green and blue from the end coordinates of the gradient (from 0 to 65535)</span></p>
+<p class="rvps5"><span class="rvts21">GOR_VERT</span><span class="rvts6">&nbsp;- Flag can be:</span><br/><span class="rvts6">&nbsp;&nbsp;&nbsp; 0 - Horizontal gradient</span><br/><span class="rvts6">&nbsp;&nbsp;&nbsp; 1 - Vertical gradient</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Var hwnd=OpenWindow("",100,100,440,160):CenterWindow(hwnd)</span></p>
+<p class="rvps5"><span class="rvts18">UpdateInfoXserver</span></p>
+<p class="rvps5"><span class="rvts18">WindowStartDraw(hwnd,,,,,1)</span><br/><span class="rvts18">&nbsp; &nbsp;GradientFillDraw(10,10,200,100,&amp;hE7CA,&amp;h4A16,&amp;h63C2,&amp;h489E,&amp;h4727,&amp;hB183,0)</span><br/><span class="rvts18">&nbsp; &nbsp;GradientFillDraw(215,10,200,100,&amp;h0,&amp;hC02E,&amp;hE074,&amp;h0,&amp;hFADD,&amp;h3703,1)</span><br/><span class="rvts18">StopDraw</span></p>
+<p class="rvps5"><span class="rvts18">Do : Loop until WaitEvent= EventClose</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="440" height="160" alt="" style="vertical-align: text-bottom;" src="lib/libliblib08_25_16.jpeg"></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Sample program to visually set the gradient:</span></span></h3>
+<p class="rvps5"><span class="rvts6">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">Dim Shared As HWND hwnd,hwnd1</span><br/><span class="rvts6">Dim Shared As Integer ev,act1,act2,BOOLBOOL,VERT_GOR,b=10</span><br/><span class="rvts6">Dim As String st,func_text</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">hwnd= OpenWindow("Draw",100,100,800,600)</span><br/><span class="rvts6">hwnd1= OpenWindow("Draw",100,100,800,300)</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">ScrollBarGadget(1,10,10,400,20,0,784)</span><br/><span class="rvts6">ScrollBarGadget(2,10,40,400,20,0,562)</span><br/><span class="rvts6">ButtonGadget(25,660,70,100,30,"Get Hex Value")</span><br/><span class="rvts6">ButtonGadget(26,660,30,100,30,"Get Dec Value")</span><br/><span class="rvts6">CheckBoxGadget(27,680,160,100,30,"Vert")</span><br/><span class="rvts6">ButtonGadget(28,660,110,100,30,"Get Function")</span><br/><span class="rvts6">StringGadget(29,660,220,50,20,"X=0",SS_CENTER Or ES_NUMBER)</span><br/><span class="rvts6">StringGadget(30,720,220,50,20,"Y=0",SS_CENTER Or ES_NUMBER)</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">For a As Integer=1 To 8</span><br/><span class="rvts6">&nbsp;If a&gt;2 Then ScrollBarGadget(a,10,b,400,20,0,65535)</span><br/><span class="rvts6">&nbsp;Read st</span><br/><span class="rvts6">&nbsp;TextGadget(a+8,420,b,100,20,st)</span><br/><span class="rvts6">&nbsp;TextGadget(a+16,540,b,100,20)</span><br/><span class="rvts6">&nbsp;b+=30</span><br/><span class="rvts6">Next</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">function Size_() as integer</span><br/><span class="rvts6">&nbsp;Static mm(8) As Integer</span><br/><span class="rvts6">&nbsp;For a As Integer=1 To 8</span><br/><span class="rvts6">&nbsp; If mm(a)&lt;&gt;GetScrollGadgetPos(a) Then</span><br/><span class="rvts6">&nbsp; &nbsp;mm(a)=GetScrollGadgetPos(a)</span><br/><span class="rvts6">&nbsp; &nbsp;If BOOLBOOL=0 Then</span><br/><span class="rvts6">&nbsp; &nbsp; SetGadgetText(a+16,Str(mm(a)))</span><br/><span class="rvts6">&nbsp; &nbsp;Else</span><br/><span class="rvts6">&nbsp; &nbsp; SetGadgetText(a+16,"&amp;h" &amp; Hex(mm(a)))</span><br/><span class="rvts6">&nbsp; &nbsp;EndIf</span><br/><span class="rvts6">&nbsp; EndIf</span><br/><span class="rvts6">&nbsp;Next</span><br/><span class="rvts6">&nbsp;return true</span><br/><span class="rvts6">End function</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">Sub Update()&nbsp;</span><br/><span class="rvts6">&nbsp;#Ifdef __FB_WIN32__</span><br/><span class="rvts6">&nbsp;Dim As RECT re</span><br/><span class="rvts6">&nbsp;re.left=0</span><br/><span class="rvts6">&nbsp;re.top=0</span><br/><span class="rvts6">&nbsp;re.right=Val(GetGadgetText(29))</span><br/><span class="rvts6">&nbsp;re.bottom=600</span><br/><span class="rvts6">&nbsp;InvalidateRect(hwnd,@re,1)</span><br/><span class="rvts6">&nbsp;re.left=0</span><br/><span class="rvts6">&nbsp;re.top=0</span><br/><span class="rvts6">&nbsp;re.right=800</span><br/><span class="rvts6">&nbsp;re.bottom=Val(GetGadgetText(30))</span><br/><span class="rvts6">&nbsp;InvalidateRect(hwnd,@re,1)</span><br/><span class="rvts6">&nbsp;#else</span><br/><span class="rvts6">&nbsp;gtk_widget_queue_draw_area(hwnd , 0,0,Val(GetGadgetText(29)),600)</span><br/><span class="rvts6">&nbsp;gtk_widget_queue_draw_area(hwnd , 0,0,800,Val(GetGadgetText(30)))</span><br/><span class="rvts6">&nbsp;#EndIf &nbsp;</span><br/><span class="rvts6">End Sub</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">function sub() as Integer</span><br/><span class="rvts6">&nbsp;var x = Val(GetGadgetText(29))</span><br/><span class="rvts6">&nbsp;var y = Val(GetGadgetText(30))</span><br/><span class="rvts6">&nbsp;WindowStartDraw(hwnd,x,y,800,600,1)</span><br/><span class="rvts6">&nbsp;boxDraw(0,0,800-x,600-y, &amp;hf0f0f0 , &amp;hf0f0f0 )</span><br/><span class="rvts6">&nbsp;GradientFillDraw(0,0,GetScrollGadgetPos(1),GetScrollGadgetPos(2),GetScrollGadgetPos(3),GetScrollGadgetPos(4),GetScrollGadgetPos(5),GetScrollGadgetPos(6),GetScrollGadgetPos(7),GetScrollGadgetPos(8),VERT_GOR)</span><br/><span class="rvts6">&nbsp;StopDraw</span><br/><span class="rvts6">&nbsp;return true</span><br/><span class="rvts6">End function</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">SetTimer(hwnd1,1,30,Cast(Any Ptr,@sub_))</span><br/><span class="rvts6">SetTimer(hwnd1,2,20,Cast(Any Ptr,@Size_))</span><br/><span class="rvts6">setScrollGadgetPos(1,534)</span><br/><span class="rvts6">setScrollGadgetPos(2,282)</span><br/><span class="rvts6">setScrollGadgetPos(3,38870)</span><br/><span class="rvts6">setScrollGadgetPos(7,38870)</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">Do</span><br/><span class="rvts6">&nbsp;ev=WaitEvent</span><br/><span class="rvts6">&nbsp;If ev=EventGadget Then</span><br/><span class="rvts6">&nbsp; Select Case EventNumber</span><br/><span class="rvts6">&nbsp; &nbsp;Case 17 To 24</span><br/><span class="rvts6">&nbsp; &nbsp; SetClipBoardText(GetGadgetText(EventNumber))</span><br/><span class="rvts6">&nbsp; &nbsp;Case 25</span><br/><span class="rvts6">&nbsp; &nbsp; For a As Integer=1 To 8</span><br/><span class="rvts6">&nbsp; &nbsp; &nbsp;SetGadgetText(a+16,"&amp;h"&amp; Hex (GetScrollGadgetPos(a)))</span><br/><span class="rvts6">&nbsp; &nbsp; &nbsp;BOOLBOOL=1</span><br/><span class="rvts6">&nbsp; &nbsp; Next</span><br/><span class="rvts6">&nbsp; &nbsp;Case 26</span><br/><span class="rvts6">&nbsp; &nbsp; For a As Integer=1 To 8</span><br/><span class="rvts6">&nbsp; &nbsp; &nbsp;SetGadgetText(a+16,""&amp; GetScrollGadgetPos(a))</span><br/><span class="rvts6">&nbsp; &nbsp; &nbsp;BOOLBOOL=0</span><br/><span class="rvts6">&nbsp; &nbsp; Next</span><br/><span class="rvts6">&nbsp; &nbsp;Case 27</span><br/><span class="rvts6">&nbsp; &nbsp; VERT_GOR=GetGadgetState(27)</span><br/><span class="rvts6">&nbsp; &nbsp;Case 28</span><br/><span class="rvts6">&nbsp; &nbsp; func_text=""</span><br/><span class="rvts6">&nbsp; &nbsp; For a As Integer=1 To 8</span><br/><span class="rvts6">&nbsp; &nbsp; &nbsp;if a&lt;3 then</span><br/><span class="rvts6">&nbsp; &nbsp; &nbsp; func_text+= "" &amp; GetScrollGadgetPos(a)&amp;","</span><br/><span class="rvts6">&nbsp; &nbsp; &nbsp;else</span><br/><span class="rvts6">&nbsp; &nbsp; &nbsp; func_text+="&amp;h"&amp; Hex (GetScrollGadgetPos(a))&amp;","</span><br/><span class="rvts6">&nbsp; &nbsp; &nbsp;EndIf</span><br/><span class="rvts6">&nbsp; &nbsp; Next</span><br/><span class="rvts6">&nbsp; &nbsp; SetClipBoardText("GradientFillDraw(" &amp; Val(GetGadgetText(29))&amp;","&amp;Val(GetGadgetText(30))&amp;"," &amp; func_text &amp; GetGadgetState(27) &amp; ")")</span><br/><span class="rvts6">&nbsp; &nbsp;Case 29,30</span><br/><span class="rvts6">&nbsp; &nbsp; Update</span><br/><span class="rvts6">&nbsp; End Select</span><br/><span class="rvts6">&nbsp;EndIf</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">&nbsp;If ev=EventLBDown Then</span><br/><span class="rvts6">&nbsp; If act1=1 And GetGadgetText(29)="" Then</span><br/><span class="rvts6">&nbsp; &nbsp;SetGadgetText(29,"0")</span><br/><span class="rvts6">&nbsp; EndIf</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">&nbsp; If act2=1 And GetGadgetText(30)="" Then</span><br/><span class="rvts6">&nbsp; &nbsp;SetGadgetText(30,"0")</span><br/><span class="rvts6">&nbsp; EndIf</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">&nbsp; If act1=0 Then</span><br/><span class="rvts6">&nbsp; &nbsp;If IsMouseOver(GadgetID(29)) Then</span><br/><span class="rvts6">&nbsp; &nbsp; SetGadgetText(29,"")</span><br/><span class="rvts6">&nbsp; &nbsp; act1=1</span><br/><span class="rvts6">&nbsp; &nbsp;endif</span><br/><span class="rvts6">&nbsp; EndIf</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">&nbsp; If act2=0 Then</span><br/><span class="rvts6">&nbsp; &nbsp;If IsMouseOver(GadgetID(30)) Then</span><br/><span class="rvts6">&nbsp; &nbsp; SetGadgetText(30,"")</span><br/><span class="rvts6">&nbsp; &nbsp; act2=1</span><br/><span class="rvts6">&nbsp; &nbsp;EndIf</span><br/><span class="rvts6">&nbsp; EndIf</span><br/><span class="rvts6">&nbsp;endif</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">Loop until ev=EventClose</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">Data "width","height","Begin_R","Begin_G","Begin_B","End_R","End_G","End_B"</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="300" height="229" alt="" style="vertical-align: text-bottom;" src="lib/libliblib08_26_11.jpeg"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps2"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

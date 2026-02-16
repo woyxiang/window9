@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>SetGadgetColor</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">SetGadgetColor</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> SetGadgetColor(byval gadget As Long, ByVal colorBG as Long, ByVal colorText as Long, ByVal flag as Long)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Sets the color value of the specified gadget. Supported Gadgets:</span><br/><span class="rvts6"></span><br/><span class="rvts6">&nbsp;Buttongadget - (restriction: only for Linux; only text color is set)</span><br/><span class="rvts6">Textgadget</span><br/><span class="rvts6">StringGadget - (On Linux, using gtk3 sets the color of the text and the color of its selection with the mouse)</span><br/><span class="rvts6">EditorGadget</span><br/><span class="rvts6">CheckBoxGadget - (on linux using gtk2, text color only)</span><br/><span class="rvts6">ComboBoxGadget - (restriction: for windows only)</span><br/><span class="rvts6">Listboxoxadget</span><br/><span class="rvts6">ListViewGadget</span><br/><span class="rvts6">GadgetToolTip - (restriction: for windows only)</span><br/><span class="rvts6">OptionGadget - (on linux using gtk2, text color only)</span><br/><span class="rvts6">TrackBarGadget - (restriction: only for Windows and Linux using gtk3)</span><br/><span class="rvts6">SpinGadget - (On Linux, using gtk3 sets the color of the text and the color of its selection with the mouse)</span><br/><span class="rvts6">GroupGadget - (On Linux, when using gtk2, only the text color is set)</span><br/><span class="rvts6">ScrollBarGadget - (restriction: for windows only)</span><br/><span class="rvts6">ProgressBarGadget - (restriction: only for Windows and Linux using gtk2)</span><br/><span class="rvts6">ExplorerListGadget - (restriction: for windows only)</span><br/><span class="rvts6"></span><br/><span class="rvts6">Additional note for windows:</span><br/><span class="rvts6">Color TrackBarGadget and ScrollBarGadget set only the background. For ScrollBarGadget, it is necessary to specify the color value in the second parameter, in the third parameter specify a number greater than 0, and in the fourth parameter 3. If there is 0 in the third parameter, then there will be a default color. The color of the ComboBoxGadget strings is set for all ComboBoxGadget common.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts22">&nbsp;-gadget number</span></p>
+<p class="rvps5"><span class="rvts21">colorBG</span><span class="rvts6">&nbsp;- background color</span></p>
+<p class="rvps5"><span class="rvts21">colorText</span><span class="rvts6">&nbsp;- text color</span></p>
+<p class="rvps5"><span class="rvts21">flag</span><span class="rvts6">&nbsp;-&nbsp;a flag defining what the color may be:</span></p>
+<p class="rvps8"><span class="rvts6">1 - Background color</span><br/><span class="rvts6">2 - Text color</span><br/><span class="rvts6">3 - Background color and Text color</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example 1</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">OpenWindow("",10,10,300,150)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ButtonGadget(1,20,20,60,25,"End")</span><br/><span class="rvts18">TrackBarGadget(2,20,70,100,30,0,10)</span><br/><span class="rvts18">SetGadgetColor(2,50000,0,1)</span><br/><span class="rvts18">TextGadget(3,200,20,50,50)</span><br/><span class="rvts18">SetGadgetFont(3,LoadFont("Arial",34))</span><br/><span class="rvts18">SetGadgetColor(3,0,16777215,3)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;var event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventGadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Select case EventNumber</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 2</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; SetGadgetText(3,Str(GetTrackBarPos(2)))</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 1</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; end</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End Select</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="300" height="150" alt="" style="vertical-align: text-bottom;" src="lib/libliblib08_37_29.jpeg"></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example 2</span></span></h3>
+<p class="rvps5"><span class="rvts6">'Example for Windows, on Linux the ComboBoxGadget color does not change.</span></p>
+<p class="rvps5"><span class="rvts6">'ComboBoxGadget row color is set for all ComboBoxGadget common!&nbsp;</span><br/><span class="rvts6">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">CenterWindow(OpenWindow("",10,10,260,100))</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">ComboBoxGadget(1,10,10,100,80)</span><br/><span class="rvts6">AddComboBoxItem(1,"Hello0",-1)</span><br/><span class="rvts6">AddComboBoxItem(1,"Hello1",-1)</span><br/><span class="rvts6">AddComboBoxItem(1,"Hello2",-1)</span><br/><span class="rvts6">ComboBoxGadget(2,120,10,100,80)</span><br/><span class="rvts6">AddComboBoxItem(2,"Hello0",-1)</span><br/><span class="rvts6">AddComboBoxItem(2,"Hello1",-1)</span><br/><span class="rvts6">AddComboBoxItem(2,"Hello2",-1)</span><br/><span class="rvts6">SetGadgetColor(1,255,16777215,3)</span><br/><span class="rvts6">SetGadgetColor(2,50000,0,1)</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">Do</span><br/><span class="rvts6">&nbsp; &nbsp;var event=WaitEvent()</span><br/><span class="rvts6">&nbsp; &nbsp;If event=eventclose Then End</span><br/><span class="rvts6">Loop</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="260" height="100" alt="" style="vertical-align: text-bottom;" src="lib/libliblib08_38_16.jpeg"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

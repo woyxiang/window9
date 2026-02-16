@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>Free_ImageA</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">Free_ImageA</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> Free_imageA(ByVal GpBitmap As Any Ptr)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Allows you to remove the bitmap handle (in Windows GDI + bitmap, in Linux PixBuf bitmap) from memory and free all resources associated with it&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">GpBitmap</span><span class="rvts6">&nbsp;- image handle</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows, Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">OpenWindow("",100,100,300,320)</span><br/><span class="rvts18">ImageGadget(1,0,0,300,300)</span><br/><span class="rvts18">Var GpBitmap=Create_ImageA(300,300)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ImageStartDrawA(GpBitmap,1,&amp;hF000F0F0)</span><br/><span class="rvts18">&nbsp; &nbsp;BoxDrawA(40,40,200,200,&amp;h80F6C507,1,&amp;hFFFF00F6)</span><br/><span class="rvts18">&nbsp; &nbsp;CircleDrawA(140,140,80,&amp;hF000FFFF,1,&amp;hF000FFFF)</span><br/><span class="rvts18">&nbsp; &nbsp;LineDrawA(80,200,200,80,170,&amp;h80FF0000)</span><br/><span class="rvts18">StopDrawA&nbsp;</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var hbmp=CreateHBitmapFromGpBitmap(GpBitmap)</span><br/><span class="rvts18">SetImageGadget(1,hbmp)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do : Loop until WaitEvent=EventClose</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Free_ImageA(GpBitmap)</span><br/><span class="rvts18">Free_Image(hbmp)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="283" height="282" alt="" style="vertical-align: text-bottom;" src="lib/libliblib110.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

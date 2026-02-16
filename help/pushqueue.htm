@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>PushQueue</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h3 class="rvps7"><span class="rvts0"><span class="rvts31">PushQueue</span></span></h3>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> PushQueue(p As Any Ptr , anyValue As Any Ptr)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Adds (pushes) a value to the queue. Only the pointer is stored in the queue. The pointer data is controlled by the programmer. Instead of a pointer, you can store integers (Long , Integer), but for this you will need to cast using the CAST operator ( 2nd example below). To save strings, it is better to use the PushStrQueue function. It is undesirable to use PushQueue and PushStrQueue together in the same queue.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts32">p</span><span class="rvts6"> - queue handle returned by the CreateQueue function</span></p>
+<p class="rvps5"><span class="rvts32">anyValue</span><span class="rvts6"> - any pointer to any data</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example 1</span></span></h3>
+<p class="rvps2"><span class="rvts18">#include "window9.bi"</span><br/><span class="rvts18">dim as Integer iDim(2) = {1,2,3}</span><br/><span class="rvts18">Dim as Any Ptr p = CreateQueue()</span><br/><span class="rvts18">PushQueue(p , @iDim(0))</span><br/><span class="rvts18">PushQueue(p , @iDim(1))</span><br/><span class="rvts18">PushQueue(p , @iDim(2))</span><br/><span class="rvts18">for i as Long = 0 to GetSizeQueue(p)-1</span><br/><span class="rvts18">&nbsp; &nbsp; ? *cast(integer ptr ,PopQueue(p))</span><br/><span class="rvts18">Next</span><br/><span class="rvts18">DeleteQueue(p)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts37">Result 1</span></span></h3>
+<p class="rvps12"><span class="rvts33">1</span><br/><span class="rvts33">2</span><br/><span class="rvts33">3</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example 2</span></span></h3>
+<p class="rvps2"><span class="rvts18">#include "window9.bi"</span><br/><span class="rvts18">Dim as Any Ptr p = CreateQueue()</span><br/><span class="rvts18">PushQueue(p , cast(any ptr , cint(1)))</span><br/><span class="rvts18">PushQueue(p , cast(any ptr , cint(2)))</span><br/><span class="rvts18">PushQueue(p , cast(any ptr , cint(3)))</span><br/><span class="rvts18">for i as Long = 0 to GetSizeQueue(p)-1</span><br/><span class="rvts18">&nbsp; &nbsp; ? cint(PopQueue(p))</span><br/><span class="rvts18">Next</span><br/><span class="rvts18">DeleteQueue(p)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result 2</span></span></h3>
+<p class="rvps12"><span class="rvts33">1</span><br/><span class="rvts33">2</span><br/><span class="rvts33">3</span></p>
+<p class="rvps12"><span class="rvts33"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

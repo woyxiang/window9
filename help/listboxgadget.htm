@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>ListBoxGadget</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">ListBoxGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">For Windows:&nbsp;</span></p>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> ListBoxGadget(ByVal gadget As long, ByVal x As Long, ByVal y As Long, ByVal w As Long, ByVal h As Long, ByVal iStyle As Long=LBS_SORT Or WS_VSCROLL Or WS_HSCROLL Or LBS_WANTKEYBOARDINPUT Or LBS_NOTIFY, ByVal iStyle2 As Long=0) As HWND</span><br/><span class="rvts6"></span><br/><span class="rvts15">For Linux:&nbsp;</span></p>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> ListBoxGadget( iGadget as Long , x as Long, y as long, w as Long, h as long , iStyle as Long = 0 , iStyle2 as long = 0 ) as Hwnd</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">The Gadget contains a list of items to choose from.</span></p>
+<p class="rvps5"><span class="rvts6">Set the color in the gadget using function SetGadgetColor</span></p>
+<p class="rvps5"><span class="rvts6">Get the color from the gadget using function GetGadgetColor</span></p>
+<p class="rvps5"><span class="rvts6">Install the font in the gadget using function SetGadgetFont</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- ID &nbsp;Number (any natural number greater than zero, can be 1, 2, 3, 4, etc.)</span></p>
+<p class="rvps5"><span class="rvts21">x , y , w , h</span><span class="rvts6">&nbsp;- Gadget Location and sizes</span></p>
+<p class="rvps5"><span class="rvts21">iStyle</span><span class="rvts6">&nbsp;- For Windows look below. &nbsp;For Linux LBS_SORT, LBS_EXTENDEDSEL (description for these styles read below)</span></p>
+<p class="rvps5"><span class="rvts15">iStyle2</span><span class="rvts6">&nbsp;- For Windows look below. &nbsp;For Linux The parameter is not used</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Var hwnd=OpenWindow("",10,10,200,200)</span><br/><span class="rvts18">ListBoxGadget(1,10,10,100,100)</span><br/><span class="rvts18">AddListBoxItem(1,"1 String")</span><br/><span class="rvts18">AddListBoxItem(1,"2 String")</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var event=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;Select Case event</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Case EventClose</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;End</span><br/><span class="rvts18">&nbsp; &nbsp;End Select</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="200" height="200" alt="" style="vertical-align: text-bottom;" src="lib/libliblib18_56_51.jpeg"></p>
+<p class="rvps5"><span class="rvts52">iStyle:</span></p>
+<ol style="text-indent: 0px; padding: 0; margin: 0 0 0 48px; list-style-position: outside;">
+ <li class="rvps2"><span class="rvts6">WS_BORDER - Creates a window that has a thin borderline.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_CAPTION - Creates a window that has a title bar (includes the WS_BORDER style).</span></li>
+ <li class="rvps2"><span class="rvts6">WS_CHILD - Creates a child window. This style cannot be used with the WS_POPUP style.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_CHILDWINDOW - Same as WS_CHILD style.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_CLIPCHILDREN - Excludes the area occupied by child windows when drawing occurs inside the parent window. This style is used when creating the parent window.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_CLIPSIBLINGS - Docks child windows relative to each other, that is, when an individual child window receives a WM_PAINT message, the WS_CLIPSIBLINGS style does anchors all other overlapping child windows outside of the area of the child window to be modified. If the WS_CLIPSIBLINGS style is not defined and the child windows are overlapped, it is possible that when drawing inside the client window's client area, the internal client area of the adjacent child window will be displayed.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_DISABLED - Creates a window that is initially locked. A locked window cannot accept user input.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_DLGFRAME - Creates a window that has a border style commonly used with dialog boxes. A window with this style cannot have a title bar.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_GROUP - Identifies the first control in a group of controls. A group consists of this first control and any defined controls after it, up to the next control with the WS_GROUP style. The first control in each group is usually styled WS_TABSTOP, so that the user can move from group to group. The user can subsequently transfer keyboard focus from one group of controls to the next group of controls using the arrow keys.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_HSCROLL - Creates a window that has a horizontal scroll bar.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_ICONIC - Creates a window that is initially minimized. The same style as WS_MINIMIZE.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_MAXIMIZE - Creates a window that is initially maximized.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_MAXIMIZEBOX - Creates a window that has a Maximize button. Cannot be combined with the WS_EX_CONTEXTHELP style. In addition, the WS_SYSMENU style must be defined.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_MINIMIZE - Creates a window that is initially minimized. The same style as WS_ICONIC.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_MINIMIZEBOX - Creates a window that has a Minimize button. Cannot be combined with the WS_EX_CONTEXTHELP style. In addition, the WS_SYSMENU style must be defined.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_OVERLAPPED - Creates an overlapping window. An overlapping window has a title bar and a border. The same style as WS_TILED.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_OVERLAPPEDWINDOW - Creates an overlapping window with the styles WS_OVERLAPPED, WS_CAPTION, WS_SYSMENU, WS_THICKFRAME, WS_MINIMIZEBOX, and WS_MAXIMIZEBOX. The same as the WS_TILEDWINDOW style.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_POPUP - Creates a pop-up window. This style cannot be used with the WS_CHILD style.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_POPUPWINDOW - Creates a pop-up window with the styles WS_BORDER, WS_POPUP, and WS_SYSMENU. The WS_CAPTION and WS_POPUPWINDOW styles must be combined to make the window menu visible.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_SIZEBOX - Creates a pop-up window with the styles WS_BORDER, WS_POPUP, and WS_SYSMENU. The WS_CAPTION and WS_POPUPWINDOW styles must be combined to make the window menu visible. ...</span></li>
+ <li class="rvps2"><span class="rvts6">WS_SYSMENU - Creates a window that has a window menu (window-menu) on its title bar. In addition, the WS_CAPTION style must be defined.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_TABSTOP - Defines a control that can receive keyboard focus when the user presses the TAB key. Pressing the tab keys transfers the keyboard focus to the next control with the WS_TABSTOP style.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_THICKFRAME - Creates a window that has a sizing window frame. The same as the WS_SIZEBOX style.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_TILED - Creates an overlapping window. An overlapping window has a title bar and a border. Same as WS_ OVERLAPPED style.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_TILEDWINDOW - Creates an overlapping window with the styles WS_OVERLAPPED, WS_CAPTION, WS_SYSMENU, WS_THICKFRAME, WS_MINIMIZEBOX, and WS_MAXIMIZEBOX. Same as WS_ OVERLAPPEDWINDOW style.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_VISIBLE - Creates a window that is initially visible.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_VSCROLL - Creates a window that has a vertical scroll bar.</span></li>
+ <li class="rvps2"><span class="rvts6">LBS_DISABLENOSCROLL - Shows a locked vertical scroll bar in a combo box when the window box does not contain enough items to scroll. If you do not specify this style, the scroll bar is hidden when the combo box does not contain enough items.</span></li>
+ <li class="rvps2"><span class="rvts6">LBS_EXTENDEDSEL - Allows multiple items to be selected using the SHIFT key and mouse or a special key combination.</span></li>
+ <li class="rvps2"><span class="rvts6">LBS_HASSTRINGS - Specifies that the combo box contains items consisting of strings. The combo box stores memory and line addresses so that an application can use the LB_GETTEXT message to restore the text for a single item. By default, all combo boxes except owner-supplied combo boxes have this style. You can create an owner-provided combo box with or without this style.</span></li>
+ <li class="rvps2"><span class="rvts6">LBS_MULTICOLUMN - Defines a multi-column combo box that scrolls horizontally. The LB_SETCOLUMNWIDTH message sets the width of the columns.</span></li>
+ <li class="rvps2"><span class="rvts6">LBS_MULTIPLESEL - Enables or disables selection of a character sequence each time the user activates a character string in the combo box with one or double click. The user can select any number of lines.</span></li>
+ <li class="rvps2"><span class="rvts6">LBS_NODATA - Defines "no data" in the combo box. This style is defined when the number of items in the combo box can exceed one thousand. A combo box with "missing data" must also have the LBS_OWNERDRAWFIXED style, but must not have the LBS_SORT or LBS_HASSTRINGS. A "missing data" combo box is similar to an owner-supplied combo box except that it does not contain any string or raster data for the item. The "add", "insert", or "delete" item commands always ignore any transmitted data items; a query to search for a string inside a window always fails. Windows sends a WM_DRAWITEM message to the owner window when an item should be drawn. The itemID (itemID) member of the DRAWITEMSTRUCT structure passed with the WM_DRAWITEM message specifies the line number of the item to be drawn. A list box with "missing data" does not send a WM_DELETEITEM message.</span></li>
+ <li class="rvps2"><span class="rvts6">LBS_NOINTEGRALHEIGHT - Specifies that the combo box is sized to match the size specified by the application when it created the combo box. Typically, Windows sets the size of the combo box so that it does not partially display items.</span></li>
+ <li class="rvps2"><span class="rvts6">LBS_NOREDRAW - Specifies that the view of the combo box is not modified when changes are made. You can change this style at any time by sending the WM_SETREDRAW message.</span></li>
+ <li class="rvps2"><span class="rvts6">LBS_NOSEL - Specifies that the combo box contains items that can be viewed but not selected.</span></li>
+ <li class="rvps2"><span class="rvts6">LBS_NOTIFY - Tells the parent window of an incoming message whenever the user clicks or double-clicks on a line in the list box.</span></li>
+ <li class="rvps2"><span class="rvts6">LBS_OWNERDRAWFIXED - Specifies that the owner of the combo box is responsible for drawing its contents and that items in the combo box appear at the same height. The owner window receives a WM_MEASUREITEM message when the combo box is created and a WM_DRAWITEM message when the window's appearance has changed.</span></li>
+ <li class="rvps2"><span class="rvts6">LBS_OWNERDRAWVARIABLE - Specifies that the owner of the combo box is responsible for drawing its contents and that items in the combo box appear at the same height. The owner window receives a WM_MEASUREITEM message when the combo box is created and a WM_DRAWITEM message when the window's appearance has changed. ...</span></li>
+ <li class="rvps2"><span class="rvts6">LBS_SORT - Sorts the lines in the combo box alphabetically.</span></li>
+ <li class="rvps2"><span class="rvts6">LBS_STANDARD - Sorts the lines in the combo box alphabetically. The parent window accepts an incoming message whenever the user clicks or double-clicks on the line. The list box has a border on all sides.</span></li>
+ <li class="rvps2"><span class="rvts6">LBS_USETABSTOPS - Enables the list box to recognize and expand table-like characters when drawing its lines. By default, the table occupies 32 units of the dialog box. The unit of measure for the dialog box is horizontal or vertical distance. One horizontal unit for a dialog box equals a quarter of the current unit of measure for the dialog box dimensions. Windows calculates these units based on the font height and width of the existing system. The GetDialogBaseUnits function returns the current base unit of the dialog box, in pixels.</span></li>
+ <li class="rvps2"><span class="rvts6">LBS_WANTKEYBOARDINPUT - Specifies that the owner of the list box receives WM_VKEYTOITEM messages whenever the user presses a key and the list box has input focus. This enables the application program to perform special processing on keyboard input.</span></li>
+</ol>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts52">iStyle2:</span></p>
+<ol style="text-indent: 0px; padding: 0; margin: 0 0 0 48px; list-style-position: outside;">
+ <li class="rvps2"><span class="rvts6">WS_EX_ACCEPTFILES - Specifies that a window created with this style accepts files using a drag and drop information technology.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_APPWINDOW - Activates the top-level window to the taskbar when the window is minimized.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_CLIENTEDGE - Specifies the window has a recessed border.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_CONTEXTHELP -Includes a question mark in the title bar of a window. When the user clicks the question mark, the cursor changes to a question mark with a pointer. If the user then clicks the child window, the child receives a WM_HELP message. The child window must pass a message to the parent window procedure, which must be called by the WinHelp function using the HELP_WM_HELP command. The Help application displays a pop-up window that usually contains help for the child window. WS_EX_CONTEXTHELP cannot be used with the WS_MAXIMIZEBOX or WS_MINIMIZEBOX styles.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_CONTROLPARENT - Allows the user to navigate among the child windows of the main window using the tab key (TAB).</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_DLGMODALFRAME - Creates a window that has a double border; the window can optionally be created with a title bar that specifies the WS_CAPTION style in the dwStyle parameter.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_LEFT - The window has the commonly used "left-align" properties. This is the default.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_LEFTSCROLLBAR - If the shell language is Hebrew, Arabic, or another language that adheres to a different reading order, the vertical scroll bar (if it appears) is to the left of the Stage. For other languages, this style is ignored and is not treated as an error.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_LTRREADING -The window text is displayed using the Left - Right reading order property. This is the default.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_MDICHILD - Creates an MDI child window.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_NOPARENTNOTIFY - Specifies that a child window created with this style does not send a WM_PARENTNOTIFY message to the parent window when it is created or destroyed.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_OVERLAPPEDWINDOW - Combines the WS_EX_CLIENTEDGE and WS_EX_WINDOWEDGE styles.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_PALETTEWINDOW - Combines the WS_EX_WINDOWEDGE, WS_EX_TOOLWINDOW, and WS_EX_TOPMOST styles.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_RIGHT - The window has the commonly used "right-aligned" properties. It depends on the class of the window. This style has an effect only if the shell language is Hebrew, Arabic, or another language that supports a different alignment order for reading; otherwise, the style is ignored and not treated as an error.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_RIGHTSCROLLBAR - The vertical scroll bar (if it appears) is to the right of the work area. This is the default.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_RTLREADING - If the shell language is Hebrew, Arabic, or another language that adheres to a different reading alignment order, the text in the window is displayed using the Right - Left reading order properties. For other languages, the style is ignored and is not treated as an error.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_STATICEDGE - Creates a window with a 3D border style, intended to be used for elements that do not accept user input.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_TOOLWINDOW - Creates a workbench window; that is, the window is supposed to be used as a floating toolbar. The workbench has a title bar that is shorter than the normal title bar, and the window title is displayed using a smaller font. The workbench does not appear in the taskbar or in the dialog box that appears when the user presses ALT + TAB.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_TOPMOST - Specifies that a window created with this style should be positioned above all, not the topmost windows and should be above them, even when the window is deactivated. To add or remove this style, use the SetWindowPos function.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_TRANSPARENT - Specifies that a window created with this style should be transparent. That is, any windows that appear from under the window are not obscured by it. A window created with this style accepts WM_PAINT messages only after all siblings below it have been modified.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_WINDOWEDGE - Specifies that the window has a raised border.</span></li>
+</ol>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

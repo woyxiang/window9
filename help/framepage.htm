@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>FramePage</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">FramePage</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> FramePage(ByRef Left As Integer, ByRef Right As Integer, ByRef Top As Integer, ByRef Bottom As Integer)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Launches the page settings dialog. Used to set and / or indent text prints. &nbsp;To set the indentation, you need to specify Integer buffers with numerical values in the parameters. &nbsp;After the function is executed, the real indent values are returned to the buffers. &nbsp;The function is in the window9 namespace.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">Left</span><span class="rvts6">&nbsp;- Indent to the left in pixels</span></p>
+<p class="rvps5"><span class="rvts21">Right</span><span class="rvts6">&nbsp;- Indent to the right in pixels</span></p>
+<p class="rvps5"><span class="rvts21">Top</span><span class="rvts6">&nbsp;- Top margin</span></p>
+<p class="rvps5"><span class="rvts21">Bottom</span><span class="rvts6">&nbsp;- Bottom margin</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Using window9</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim Po As SinglePoint</span><br/><span class="rvts18">Dim font As FontPrint</span><br/><span class="rvts18">font.Name_="Arial"</span><br/><span class="rvts18">font.size=22</span><br/><span class="rvts18">font.Italic=1</span><br/><span class="rvts18">Dim As Integer X=30,X1=15,Y=30,Y1=10</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">StartPrinter(@po)</span><br/><span class="rvts18">&nbsp; PageStart()</span><br/><span class="rvts18">&nbsp; FramePage(X,X1,Y,Y1)</span><br/><span class="rvts18">&nbsp; FontPrinter(@font)</span><br/><span class="rvts18">&nbsp; PrintText("FreeBasic very good programming language")</span><br/><span class="rvts18">&nbsp; PageEnd()</span><br/><span class="rvts18">StopPrinter()</span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

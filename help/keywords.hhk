@@ -1,0 +1,5799 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+<html>
+
+<head>
+	<meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187">
+</head>
+
+<body>
+
+	<ul>
+
+	
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddComboBoxImageItem">
+				
+							<param name="Local" value="AddComboBoxImageItem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddComboBoxItem">
+				
+							<param name="Local" value="AddComboBoxItem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddElement_B">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddElement_D">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddElement_In">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddElement_L">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddElement_S">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddElement_SH">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddElementHead_B">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddElementHead_D">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddElementHead_In">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddElementHead_L">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddElementHead_S">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddElementHead_SH">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddKeyboardShortcut">
+				
+							<param name="Local" value="AddKeyboardShortcut.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddListBoxItem">
+				
+							<param name="Local" value="AddListBoxItem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddListViewColumn">
+				
+							<param name="Local" value="AddListViewColumn.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddListViewItem">
+				
+							<param name="Local" value="AddListViewItem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddPanelGadgetItem">
+				
+							<param name="Local" value="AddPanelGadgetItem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddRebarTab">
+				
+							<param name="Local" value="AddRebarTab.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddSysTrayIcon">
+				
+							<param name="Local" value="AddSysTrayIcon.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AddTreeViewItem">
+				
+							<param name="Local" value="AddTreeViewItem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AESDecoder">
+				
+							<param name="Local" value="AESDecoder.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="AESEncoder">
+				
+							<param name="Local" value="AESEncoder.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ArcDrawA">
+				
+							<param name="Local" value="ArcDrawA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ASCIITOUTF">
+				
+							<param name="Local" value="ASCIITOUTF.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="BezierDrawA">
+				
+							<param name="Local" value="BezierDrawA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="BGR">
+				
+							<param name="Local" value="BGR.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="BoxDraw">
+				
+							<param name="Local" value="BoxDraw.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="BoxDrawA">
+				
+							<param name="Local" value="BoxDrawA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ButtonGadget">
+				
+							<param name="Local" value="ButtonGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ButtonImageGadget">
+				
+							<param name="Local" value="ButtonImageGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CalendarGadget">
+				
+							<param name="Local" value="CalendarGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CanRedoEditor">
+				
+							<param name="Local" value="CanRedoEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CanUndoEditor">
+				
+							<param name="Local" value="CanUndoEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Catch_Image">
+				
+							<param name="Local" value="Catch_Image.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Catch_ImageA">
+				
+							<param name="Local" value="Catch_ImageA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CenterWindow">
+				
+							<param name="Local" value="CenterWindow.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CheckBoxGadget">
+				
+							<param name="Local" value="CheckBoxGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CircleDraw">
+				
+							<param name="Local" value="CircleDraw.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CircleDrawA">
+				
+							<param name="Local" value="CircleDrawA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ClearClipBoard">
+				
+							<param name="Local" value="ClearClipBoard.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ClearList">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ClearString">
+				
+							<param name="Local" value="ClearString.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ClearString 1">
+				
+							<param name="Local" value="InsertString.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ClientMDIGadget">
+				
+							<param name="Local" value="ClientMDIGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Close_File">
+				
+							<param name="Local" value="Close_File.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Close_Window">
+				
+							<param name="Local" value="Close_Window.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CloseFBini">
+				
+							<param name="Local" value="CloseFBini.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CloseHandle">
+				
+							<param name="Local" value="CloseHandle.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CloseHelp">
+				
+							<param name="Local" value="CloseHelp.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CollapseTreeViewItem">
+				
+							<param name="Local" value="CollapseTreeViewItem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CollapseTreeViewItemALL">
+				
+							<param name="Local" value="CollapseTreeViewItemAll.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ColorPrinter">
+				
+							<param name="Local" value="ColorPrinter.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ColorRequester">
+				
+							<param name="Local" value="ColorRequester.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ComboBoxGadget">
+				
+							<param name="Local" value="ComboBoxGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ComboBoxImageGadget">
+				
+							<param name="Local" value="ComboBoxImageGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Command">
+				
+							<param name="Local" value="Command.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CompressFile">
+				
+							<param name="Local" value="CompressFile.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CompressMem">
+				
+							<param name="Local" value="CompressMem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ContainerGadget">
+				
+							<param name="Local" value="ContainerGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="COPY_image">
+				
+							<param name="Local" value="COPY_image.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Copy_imageA">
+				
+							<param name="Local" value="Copy_ImageA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CopyDir">
+				
+							<param name="Local" value="CopyDir.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CopyFile">
+				
+							<param name="Local" value="CopyFile.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CountButtonToolBar">
+				
+							<param name="Local" value="CountButtonToolBar.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CountItemComboBox">
+				
+							<param name="Local" value="CountItemComboBox.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CountItemListBox">
+				
+							<param name="Local" value="CountItemListBox.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Create_File">
+				
+							<param name="Local" value="Create_File.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Create_Image">
+				
+							<param name="Local" value="Create_Image.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Create_ImageA">
+				
+							<param name="Local" value="Create_ImageA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Create_Menu">
+				
+							<param name="Local" value="Create_Menu.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Create_Process">
+				
+							<param name="Local" value="Create_Process.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CreateBrushA">
+				
+							<param name="Local" value="CreateBrushA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CreateCopyImageDesktop">
+				
+							<param name="Local" value="CreateCopyImageDesktop.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CreateCopyImageRect">
+				
+							<param name="Local" value="CreateCopyImageRect.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CreateCopyImageWindow">
+				
+							<param name="Local" value="CreateCopyImageWindow.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CreateCopyImageWindowClient">
+				
+							<param name="Local" value="CreateCopyImageWindowClient.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CreateDir">
+				
+							<param name="Local" value="CreateDir.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CreateFBini">
+				
+							<param name="Local" value="CreateFBini.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CreateFontDrawA">
+				
+							<param name="Local" value="CreateFontDrawA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CreateGpBitmapFromHBitmap">
+				
+							<param name="Local" value="CreateGpBitmapFromHBitmap.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CreateHBitmapFromGpBitmap">
+				
+							<param name="Local" value="CreateHBitmapFromGpBitmap.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CreateIconItemMenu">
+				
+							<param name="Local" value="CreateIconItemMenu.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CreateIconOrCursorFromBitmap">
+				
+							<param name="Local" value="CreateIconOrCursorFromBitmap.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CreateIconOrCursorFromFile">
+				
+							<param name="Local" value="CreateIconOrCursorFromFile.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CreateIconOrCursorFromGpBitmap">
+				
+							<param name="Local" value="CreateIconOrCursorFromGpBitmap.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CreatePopMenu">
+				
+							<param name="Local" value="CreatePopMenu.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CreateToolBar">
+				
+							<param name="Local" value="CreateToolBar.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="CurveDrawA">
+				
+							<param name="Local" value="CurveDrawA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DateCalendarGadget">
+				
+							<param name="Local" value="DateCalendarGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Decode64">
+				
+							<param name="Local" value="Decode64.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DeCompressFile">
+				
+							<param name="Local" value="DeCompressFile.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DeCompressMem">
+				
+							<param name="Local" value="DeCompressMem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Delete_File">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Delete_Menu">
+				
+							<param name="Local" value="Delete_Menu.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DeleteAllKeyboardShortcut">
+				
+							<param name="Local" value="DeleteAllKeyboardShortcut.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DeleteButtonToolBar">
+				
+							<param name="Local" value="DeleteButtonToolBar.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DeleteComboBoxItem">
+				
+							<param name="Local" value="DeleteComboBoxItem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DeleteDir">
+				
+							<param name="Local" value="DeleteDir.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DeleteElement">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DeleteItemListView">
+				
+							<param name="Local" value="DeleteItemListView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DeleteItemMenu">
+				
+							<param name="Local" value="DeleteItemMenu.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DeleteItemPanelGadget">
+				
+							<param name="Local" value="DeleteItemPanelGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DeleteList">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DeleteListBoxItem">
+				
+							<param name="Local" value="DeleteListBoxItem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DeleteListViewColumn">
+				
+							<param name="Local" value="DeleteListViewColumn.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DeleteListViewItemsAll">
+				
+							<param name="Local" value="DeleteListViewItemsAll.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DeleteSysTrayIcon">
+				
+							<param name="Local" value="DeleteSysTrayIcon.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DeleteTabRebarGadget">
+				
+							<param name="Local" value="DeleteTabRebarGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DeleteToolBar">
+				
+							<param name="Local" value="DeleteToolBar.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DeleteTreeViewItem">
+				
+							<param name="Local" value="DeleteTreeViewItem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DeleteTreeViewItemALL">
+				
+							<param name="Local" value="DeleteTreeViewItemAll.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DelToolTip">
+				
+							<param name="Local" value="DelToolTip.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DirectoryEntryAttributes">
+				
+							<param name="Local" value="DirectoryEntryAttributes.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DirectoryEntryDate">
+				
+							<param name="Local" value="DirectoryEntryDate.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DirectoryEntryName">
+				
+							<param name="Local" value="DirectoryEntryName.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DirectoryEntrySize">
+				
+							<param name="Local" value="DirectoryEntrySize.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DisableGadget">
+				
+							<param name="Local" value="DisableGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DisableToolTip">
+				
+							<param name="Local" value="DisableToolTip.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DisableWindow">
+				
+							<param name="Local" value="DisableWindow.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DisplayPopupMenu">
+				
+							<param name="Local" value="DisplayPopupMenu.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DocumentEnd">
+				
+							<param name="Local" value="DocumentEnd.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="DocumentStart">
+				
+							<param name="Local" value="DocumentStart.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="E_O_F">
+				
+							<param name="Local" value="E_O_F.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EditorGadget">
+				
+							<param name="Local" value="EditorGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EmptyUndoBufferEditor">
+				
+							<param name="Local" value="EmptyUndoBufferEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Encode64">
+				
+							<param name="Local" value="Encode64.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EnumSettingsDisplay">
+				
+							<param name="Local" value="EnumSettingsDisplay.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventActivate">
+				
+							<param name="Local" value="EventActivate.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventClose">
+				
+							<param name="Local" value="EventClose.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventGadget">
+				
+							<param name="Local" value="EventGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventHardwareKey">
+				
+							<param name="Local" value="EventHardwareKey.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventHwnd">
+				
+							<param name="Local" value="EventHwnd.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventKey">
+				
+							<param name="Local" value="EventKey.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventKeyDown">
+				
+							<param name="Local" value="EventKeyDown.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventKeyUp">
+				
+							<param name="Local" value="EventKeyUp.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventLBDown">
+				
+							<param name="Local" value="EventLBDown.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventLBUp">
+				
+							<param name="Local" value="EventLBUp.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventLParam">
+				
+							<param name="Local" value="EventLParam.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventMBDown">
+				
+							<param name="Local" value="EventMBDown.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventMBUp">
+				
+							<param name="Local" value="EventMBUp.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventMenu">
+				
+							<param name="Local" value="EventMenu.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventMouseMove">
+				
+							<param name="Local" value="EventMouseMove.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventMouseWheel">
+				
+							<param name="Local" value="EventMouseWheel.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventNumber">
+				
+							<param name="Local" value="EventNumber.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventNumberListView">
+				
+							<param name="Local" value="EventNumberListView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventNumberToolBar">
+				
+							<param name="Local" value="EventNumberToolBar.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventNumberTreeView">
+				
+							<param name="Local" value="EventNumberTreeView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventRBDown">
+				
+							<param name="Local" value="EventRBDown.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventRBUp">
+				
+							<param name="Local" value="EventRBUp.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventSize">
+				
+							<param name="Local" value="EventSize.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventTimer">
+				
+							<param name="Local" value="EventTimer.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="EventWParam">
+				
+							<param name="Local" value="EventWParam.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ExamineDirectory">
+				
+							<param name="Local" value="ExamineDirectory.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ExpandTreeViewItem">
+				
+							<param name="Local" value="ExpandTreeViewItem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ExpandTreeViewItemALL">
+				
+							<param name="Local" value="ExpandTreeViewItemAll.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ExplorerListGadget">
+				
+							<param name="Local" value="ExplorerListGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Extract_Icon">
+				
+							<param name="Local" value="Extract_Icon.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FastCopy">
+				
+							<param name="Local" value="FastCopy.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FastCRC32">
+				
+							<param name="Local" value="FastCRC32.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FileComboBoxItem">
+				
+							<param name="Local" value="FileComboBoxItem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FileListBoxItem">
+				
+							<param name="Local" value="FileListBoxItem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FillRectDraw">
+				
+							<param name="Local" value="FillRectDraw.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FillRectDrawA">
+				
+							<param name="Local" value="FillRectDrawA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FindItemComboBox">
+				
+							<param name="Local" value="FindItemComboBox.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FindItemListBox">
+				
+							<param name="Local" value="FindItemListBox.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FinishDirectory">
+				
+							<param name="Local" value="FinishDirectory.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FirstElement">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FirstProcess">
+				
+							<param name="Local" value="FirstProcess.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FlagExplorerListGadget">
+				
+							<param name="Local" value="FlagExplorerListGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FlagKeyListView">
+				
+							<param name="Local" value="FlagKeyListView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FocusDraw">
+				
+							<param name="Local" value="FocusDraw.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FontDraw">
+				
+							<param name="Local" value="FontDraw.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FontPrinter">
+				
+							<param name="Local" value="FontPrinter.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FontRequester">
+				
+							<param name="Local" value="FontRequester.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FramePage">
+				
+							<param name="Local" value="FramePage.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Free_Image">
+				
+							<param name="Local" value="Free_Image.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Free_ImageA">
+				
+							<param name="Local" value="Free_ImageA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FreeBrushA">
+				
+							<param name="Local" value="FreeBrushA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FreeCallback">
+				
+							<param name="Local" value="FreeCallback.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FreeFont">
+				
+							<param name="Local" value="FreeFont.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FreeFontDrawA">
+				
+							<param name="Local" value="FreeFontDrawA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FreeGadget">
+				
+							<param name="Local" value="FreeGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FreeMenu">
+				
+							<param name="Local" value="FreeMenu.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FreeMovie">
+				
+							<param name="Local" value="FreeMovie.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FtpConnect">
+				
+							<param name="Local" value="FtpConnect.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FtpCreateDirectory">
+				
+							<param name="Local" value="FtpCreateDirectory.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FtpDeleteFile">
+				
+							<param name="Local" value="FtpDeleteFile.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FtpDirectoryEntryAttributes">
+				
+							<param name="Local" value="FtpDirectoryEntryAttributes.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FtpDirectoryEntryDate">
+				
+							<param name="Local" value="FtpDirectoryEntryDate.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FtpDirectoryEntryName">
+				
+							<param name="Local" value="FtpDirectoryEntryName.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FtpDirectoryEntrySize">
+				
+							<param name="Local" value="FtpDirectoryEntrySize.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FtpExamineDirectory">
+				
+							<param name="Local" value="FtpExamineDirectory.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FtpFileClose">
+				
+							<param name="Local" value="FtpFileClose.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FtpFileGet">
+				
+							<param name="Local" value="FtpFileGet.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FtpFileOpen">
+				
+							<param name="Local" value="FtpFileOpen.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FtpFinishDirectory">
+				
+							<param name="Local" value="FtpFinishDirectory.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FtpGetDirectory">
+				
+							<param name="Local" value="FtpGetDirectory.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FtpGetSizeFile">
+				
+							<param name="Local" value="FtpGetSizeFile.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FtpNextDirectoryEntry">
+				
+							<param name="Local" value="FtpNextDirectoryEntry.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FtpRemoveDirectory">
+				
+							<param name="Local" value="FtpRemoveDirectory.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FtpRenameFile">
+				
+							<param name="Local" value="FtpRenameFile.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FtpSetDirectory">
+				
+							<param name="Local" value="FtpSetDirectory.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="FtpWriteFile">
+				
+							<param name="Local" value="FtpWriteFile.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GadgetHeight">
+				
+							<param name="Local" value="GadgetHeight.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GadgetID">
+				
+							<param name="Local" value="GadgetID.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GadgetToolTip">
+				
+							<param name="Local" value="GadgetToolTip.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GadgetWidth">
+				
+							<param name="Local" value="GadgetWidth.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GadgetX">
+				
+							<param name="Local" value="GadgetX.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GadgetY">
+				
+							<param name="Local" value="GadgetY.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Get_File_Pointer">
+				
+							<param name="Local" value="Get_File_Pointer.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetBitsDesktop">
+				
+							<param name="Local" value="GetBitsDesktop.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetButtonToolBarState">
+				
+							<param name="Local" value="GetButtonToolBarState.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetChildItemTreeView">
+				
+							<param name="Local" value="GetChildItemTreeView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetClassGadget">
+				
+							<param name="Local" value="GetClassGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetClassName_">
+				
+							<param name="Local" value="GetClassName_.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetClipBoardFile">
+				
+							<param name="Local" value="GetClipboardFile.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetClipBoardImage">
+				
+							<param name="Local" value="GetClipBoardImage.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetClipBoardText">
+				
+							<param name="Local" value="GetClipBoardText.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetColumnListView">
+				
+							<param name="Local" value="GetColumnListView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetColumnWidthListView">
+				
+							<param name="Local" value="GetColumnWidthListView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetComboBoxText">
+				
+							<param name="Local" value="GetComboBoxText.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetContainerFromWindow">
+				
+							<param name="Local" value="GetContainerFromWindow.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetContentSize">
+				
+							<param name="Local" value="GetContentSize.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetCountDoc">
+				
+							<param name="Local" value="GetCountDoc.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetCountItemTreeView">
+				
+							<param name="Local" value="GetCountItemTreeView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetCountTabRebarGadget">
+				
+							<param name="Local" value="GetCountTabRebarGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetCurentDir">
+				
+							<param name="Local" value="GetCurentDir.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetCurrentFileName">
+				
+							<param name="Local" value="GetCurrentFileName.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetCurrentFileNameA">
+				
+							<param name="Local" value="GetCurrentFileNameA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetCurrentIndexCharEditor">
+				
+							<param name="Local" value="GetCurrentIndexCharEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetCurrentSettingsDisplay">
+				
+							<param name="Local" value="GetCurrentSettingsDisplay.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetDesktopWindow">
+				
+							<param name="Local" value="GetDesktopWindow.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetEndPosMovie">
+				
+							<param name="Local" value="GetEndPosMovie.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetExitCode">
+				
+							<param name="Local" value="GetExitCode.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetExplorerListGadgetCurentItem">
+				
+							<param name="Local" value="GetExplorerListGadgetCurentItem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetExplorerListGadgetHwnd">
+				
+							<param name="Local" value="GetExplorerListGadgetHwnd.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetExplorerListGadgetPath">
+				
+							<param name="Local" value="GetExplorerListGadgetPath.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetExtensionPart">
+				
+							<param name="Local" value="GetExtensionPart.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetFilePart">
+				
+							<param name="Local" value="GetFilePart.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetFirstItemTreeView">
+				
+							<param name="Local" value="GetFirstItemTreeView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetFirstVisibleLineEditor">
+				
+							<param name="Local" value="GetFirstVisibleLineEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetFocus">
+				
+							<param name="Local" value="GetFocus.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetFrequencyDesktop">
+				
+							<param name="Local" value="GetFrequencyDesktop.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetFullCommandProcess">
+				
+							<param name="Local" value="GetFullCommandProcess.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetFullSize">
+				
+							<param name="Local" value="GetFullSize.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetGadgetColor">
+				
+							<param name="Local" value="GetGadgetColor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetGadgetState">
+				
+							<param name="Local" value="GetGadgetState.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetGadgetText">
+				
+							<param name="Local" value="GetGadgetText.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetHeightDesktop">
+				
+							<param name="Local" value="GetHeightDesktop.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetHeightRebarGadget">
+				
+							<param name="Local" value="GetHeightRebarGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetHTTPHeader">
+				
+							<param name="Local" value="GetHTTPHeader.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetIDProcess">
+				
+							<param name="Local" value="GetIDProcess.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetIndexImageTreeView">
+				
+							<param name="Local" value="GetIndexImageTreeView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetIpAddress">
+				
+							<param name="Local" value="GetIpAddress.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetItemComboBox">
+				
+							<param name="Local" value="GetItemComboBox.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetItemCountListView">
+				
+							<param name="Local" value="GetItemCountListView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetItemListBox">
+				
+							<param name="Local" value="GetItemListBox.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetItemListView">
+				
+							<param name="Local" value="GetItemListView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetItemTreeView">
+				
+							<param name="Local" value="GetItemTreeView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetLenString">
+				
+							<param name="Local" value="GetLenString.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetLineCountEditor">
+				
+							<param name="Local" value="GetLineCountEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetLineTextEditor">
+				
+							<param name="Local" value="GetLineTextEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetList_B">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetList_D">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetList_In">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetList_L">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetList_S">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetList_SH">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetListBoxText">
+				
+							<param name="Local" value="GetListBoxText.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetMenuItemText">
+				
+							<param name="Local" value="GetMenuItemText.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetModifyEditor">
+				
+							<param name="Local" value="GetModifyEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetNameProcess">
+				
+							<param name="Local" value="GetNameProcess.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetNextItemTreeView">
+				
+							<param name="Local" value="GetNextItemTreeView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetParentItemTreeView">
+				
+							<param name="Local" value="GetParentItemTreeView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetPasswordChar">
+				
+							<param name="Local" value="GetPasswordChar.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetPathPart">
+				
+							<param name="Local" value="GetPathPart.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetPix">
+				
+							<param name="Local" value="GetPix.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetPixA">
+				
+							<param name="Local" value="GetPixA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetPrevItemTreeView">
+				
+							<param name="Local" value="GetPrevItemTreeView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetPriorityClass">
+				
+							<param name="Local" value="GetPriorityClass.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetRateMovie">
+				
+							<param name="Local" value="GetRateMovie.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetRealSize">
+				
+							<param name="Local" value="GetRealSize.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetRectEditor">
+				
+							<param name="Local" value="GetRectEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetScrollGadgetPos">
+				
+							<param name="Local" value="GetScrollGadgetPos.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetScrollGadgetRange">
+				
+							<param name="Local" value="GetScrollGadgetRange.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetSelCountListBox">
+				
+							<param name="Local" value="GetSelCountListBox.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetSelectedCountListView">
+				
+							<param name="Local" value="GetSelectedCountListView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetSelectedListViewItem">
+				
+							<param name="Local" value="GetSelectedListViewItem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetSelectTextEditorGadget">
+				
+							<param name="Local" value="GetSelectTextEditorGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetSpecialFolder">
+				
+							<param name="Local" value="GetSpecialFolder.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetStateCalendar">
+				
+							<param name="Local" value="GetStateCalendar.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetStateMenu">
+				
+							<param name="Local" value="GetStateMenu.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetSubItemListView">
+				
+							<param name="Local" value="GetSubItemListView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetSystemDir">
+				
+							<param name="Local" value="GetSystemDir.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetTempDir">
+				
+							<param name="Local" value="GetTempDir.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetTextItemListView">
+				
+							<param name="Local" value="GetTextItemListView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetTextRebarGadget">
+				
+							<param name="Local" value="GetTextRebarGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetTextTreeView">
+				
+							<param name="Local" value="GetTextTreeView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetToolBarTextButton">
+				
+							<param name="Local" value="GetToolBarTextButton.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetToolTipText">
+				
+							<param name="Local" value="GetToolTipText.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetTopIndexListBox">
+				
+							<param name="Local" value="GetTopIndexListBox.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetTrackBarPos">
+				
+							<param name="Local" value="GetTrackBarPos.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetValueElement_B">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetValueElement_D">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetValueElement_In">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetValueElement_L">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetValueElement_S">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetValueElement_SH">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetWidthDesktop">
+				
+							<param name="Local" value="GetWidthDesktop.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetWindowsCaptionBorderSize">
+				
+							<param name="Local" value="GetWindowsCaptionBorderSize.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetWindowsDir">
+				
+							<param name="Local" value="GetWindowsDir.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GetWindowText">
+				
+							<param name="Local" value="GetWindowText.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GlobalMouseX">
+				
+							<param name="Local" value="GlobalMouseX.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GlobalMouseY">
+				
+							<param name="Local" value="GlobalMouseY.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Grab_Image">
+				
+							<param name="Local" value="Grab_Image.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Grab_ImageA">
+				
+							<param name="Local" value="Grab_ImageA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GradientFillDraw">
+				
+							<param name="Local" value="GradientFillDraw.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="GroupGadget">
+				
+							<param name="Local" value="GroupGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="HideGadget">
+				
+							<param name="Local" value="HideGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="HideMenu">
+				
+							<param name="Local" value="HideMenu.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="HideWindow">
+				
+							<param name="Local" value="HideWindow.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="HWNDPrinter">
+				
+							<param name="Local" value="HWNDPrinter.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="HyperLinkGadget">
+				
+							<param name="Local" value="HyperlinkGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="IconDraw">
+				
+							<param name="Local" value="IconDraw.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ID_In_Number">
+				
+							<param name="Local" value="ID_In_Number.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="IDinIndexRebarGadget">
+				
+							<param name="Local" value="IDinIndexRebarGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Image_Height">
+				
+							<param name="Local" value="Image_Height.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Image_HeightA">
+				
+							<param name="Local" value="Image_HeightA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Image_Width">
+				
+							<param name="Local" value="Image_Width.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Image_WidthA">
+				
+							<param name="Local" value="Image_WidthA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ImageDraw">
+				
+							<param name="Local" value="ImageDraw.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ImageDrawA">
+				
+							<param name="Local" value="ImageDrawA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ImageGadget">
+				
+							<param name="Local" value="ImageGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ImageStartDraw">
+				
+							<param name="Local" value="ImageStartDraw.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ImageStartDrawA">
+				
+							<param name="Local" value="ImageStartDrawA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="IncludeBinary">
+				
+							<param name="Local" value="IncludeBinary.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="InetFreeHandle">
+				
+							<param name="Local" value="InetFreeHandle.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="InetOpen">
+				
+							<param name="Local" value="InetOpen.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="InetReadFile">
+				
+							<param name="Local" value="InetReadFile.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="InitProcess">
+				
+							<param name="Local" value="InitProcess.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="InputBox">
+				
+							<param name="Local" value="InputBox.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Insert_Menu">
+				
+							<param name="Local" value="Insert_Menu.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="InsertElement_B">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="InsertElement_D">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="InsertElement_In">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="InsertElement_L">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="InsertElement_S">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="InsertElement_SH">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="IpAddressGadget">
+				
+							<param name="Local" value="IpAddressGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="IsMouseOver">
+				
+							<param name="Local" value="IsMouseOver.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="KillProcess">
+				
+							<param name="Local" value="KillProcess.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="KillTimer">
+				
+							<param name="Local" value="KillTimer.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="LastElement">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="LenItemTextComboBox">
+				
+							<param name="Local" value="LenItemTextComboBox.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="LenItemTextListBox">
+				
+							<param name="Local" value="LenItemTextListBox.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="LineDraw">
+				
+							<param name="Local" value="LineDraw.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="LineDrawA">
+				
+							<param name="Local" value="LineDrawA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="LineFromCharEditor">
+				
+							<param name="Local" value="LineFromCharEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="LineIndexEditor">
+				
+							<param name="Local" value="LineIndexEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="LineLengthEditor">
+				
+							<param name="Local" value="LineLengthEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="LineScrollEditor">
+				
+							<param name="Local" value="LineScrollEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ListBoxGadget">
+				
+							<param name="Local" value="ListBoxGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ListViewGadget">
+				
+							<param name="Local" value="ListViewGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Load_icon">
+				
+							<param name="Local" value="Load_Icon.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Load_image">
+				
+							<param name="Local" value="Load_image.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Load_imageA">
+				
+							<param name="Local" value="Load_imageA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="LoadFont">
+				
+							<param name="Local" value="LoadFont.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="LoadImageFromResource">
+				
+							<param name="Local" value="LoadImageFromResource.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="LoadImageFromResourceA">
+				
+							<param name="Local" value="LoadImageFromResourceA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="LoadMovie">
+				
+							<param name="Local" value="LoadMovie.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MD5createFileHash">
+				
+							<param name="Local" value="MD5createFileHash.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MD5createHash">
+				
+							<param name="Local" value="MD5createHash.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MDI">
+				
+							<param name="Local" value="MDI.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MDIGadget">
+				
+							<param name="Local" value="MDIGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MenuBackColor">
+				
+							<param name="Local" value="MenuBackColor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MenuBar">
+				
+							<param name="Local" value="MenuBar.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MenuItem">
+				
+							<param name="Local" value="MenuItem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MenuTitle">
+				
+							<param name="Local" value="MenuTitle.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MessageSysTrayIcon">
+				
+							<param name="Local" value="MessageSysTrayIcon.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MessBox">
+				
+							<param name="Local" value="MessBox.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ModeDrawA">
+				
+							<param name="Local" value="ModeDrawA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Modify_Menu">
+				
+							<param name="Local" value="Modify_Menu.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MouseX">
+				
+							<param name="Local" value="MouseX.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MouseY">
+				
+							<param name="Local" value="MouseY.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MoveDir">
+				
+							<param name="Local" value="MoveDir.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MoveElement">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MoveFile">
+				
+							<param name="Local" value="MoveFile.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MoveItemTreeView">
+				
+							<param name="Local" value="MoveItemTreeView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MoveTabRebarGadget">
+				
+							<param name="Local" value="MoveTabRebarGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MovieAudioGetVolume">
+				
+							<param name="Local" value="MovieAudioGetVolume.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MovieAudioSetVolume">
+				
+							<param name="Local" value="MovieAudioSetVolume.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MovieFullScreen">
+				
+							<param name="Local" value="MovieFullScreen.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MovieGetCurrentPosition">
+				
+							<param name="Local" value="MovieGetCurrentPosition.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MovieGetState">
+				
+							<param name="Local" value="MovieGetState.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MovieScreenShot">
+				
+							<param name="Local" value="MovieScreenShot.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MovieSetPositons">
+				
+							<param name="Local" value="MovieSetPositons.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MovieSourseHeight">
+				
+							<param name="Local" value="MovieSourseHeight.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="MovieSourseWidth">
+				
+							<param name="Local" value="MovieSourseWidth.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="NewList">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="NextDirectoryEntry">
+				
+							<param name="Local" value="NextDirectoryEntry.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="NextElement">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="NextProcess">
+				
+							<param name="Local" value="NextProcess.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="NextSelectedFilename">
+				
+							<param name="Local" value="NextSelectedFilename.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Open_File">
+				
+							<param name="Local" value="Open_File.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Open_Process">
+				
+							<param name="Local" value="Open_Process.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="OpenFBini">
+				
+							<param name="Local" value="OpenFBini.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="OpenFileRequester">
+				
+							<param name="Local" value="OpenFileRequester.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="OpenGLGadget">
+				
+							<param name="Local" value="OpenGLGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="OpenGLGadgetMakeCurrent">
+				
+							<param name="Local" value="OpenGLGadgetMakeCurrent.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="OpenGLGadgetSwapBuffers">
+				
+							<param name="Local" value="OpenGLGadgetSwapBuffers.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="OpenHelp">
+				
+							<param name="Local" value="OpenHelp.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="OpenSubMenu">
+				
+							<param name="Local" value="OpenSubMenu.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="OpenUrl">
+				
+							<param name="Local" value="OpenUrl.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="OpenWindow">
+				
+							<param name="Local" value="OpenWindow.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="OptionGadget">
+				
+							<param name="Local" value="OptionGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="PageEnd">
+				
+							<param name="Local" value="PageEnd.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="PageStart">
+				
+							<param name="Local" value="PageStart.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="PanelGadget">
+				
+							<param name="Local" value="PanelGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="PanelGadgetGetCursel">
+				
+							<param name="Local" value="PanelGadgetGetCursel.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="PanelGadgetGetCursel 1">
+				
+							<param name="Local" value="PanelGadgetSetCursel.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="PasteEditor">
+				
+							<param name="Local" value="PasteEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="PauseMovie">
+				
+							<param name="Local" value="PauseMovie.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="PeekS">
+				
+							<param name="Local" value="PeekS.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="PieDraw">
+				
+							<param name="Local" value="PieDraw.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="PieDrawA">
+				
+							<param name="Local" value="PieDrawA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="PixDraw">
+				
+							<param name="Local" value="PixDraw.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="PlayMovie">
+				
+							<param name="Local" value="PlayMovie.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="PolygonDraw">
+				
+							<param name="Local" value="PolygonDraw.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="PolygonDrawA">
+				
+							<param name="Local" value="PolygonDrawA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="PolylineDraw">
+				
+							<param name="Local" value="PolylineDraw.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="PrevElement">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="PrintImage">
+				
+							<param name="Local" value="PrintImage.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="PrintText">
+				
+							<param name="Local" value="PrintText.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ProgressBarGadget">
+				
+							<param name="Local" value="ProgressBarGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Read_Byte">
+				
+							<param name="Local" value="Read_Byte.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Read_Character">
+				
+							<param name="Local" value="Read_Character.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Read_Data">
+				
+							<param name="Local" value="Read_Data.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Read_DataA">
+				
+							<param name="Local" value="Read_DataA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Read_DataS">
+				
+							<param name="Local" value="Read_DataS.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Read_Double">
+				
+							<param name="Local" value="Read_Double.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Read_File">
+				
+							<param name="Local" value="Read_File.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Read_Integer">
+				
+							<param name="Local" value="Read_Integer.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Read_LONGINT">
+				
+							<param name="Local" value="Read_LONGINT.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Read_Single">
+				
+							<param name="Local" value="Read_Single.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Read_String">
+				
+							<param name="Local" value="Read_String.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Read_WORD">
+				
+							<param name="Local" value="Read_WORD.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ReadByteValueFBini">
+				
+							<param name="Local" value="ReadByteValueFBini.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ReadDoubleValueFBini">
+				
+							<param name="Local" value="ReadDoubleValueFBini.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ReadIntegerValueFBini">
+				
+							<param name="Local" value="ReadIntegerValueFBini.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ReadLongintValueFBini">
+				
+							<param name="Local" value="ReadLongintValueFBini.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ReadOnlyEditor">
+				
+							<param name="Local" value="ReadOnlyEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ReadShortValueFBini">
+				
+							<param name="Local" value="ReadShortValueFBini.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ReadStringValueFBini">
+				
+							<param name="Local" value="ReadStringValueFBini.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="RebarGadget">
+				
+							<param name="Local" value="RebarGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ReceiveHTTPFile">
+				
+							<param name="Local" value="ReceiveHTTPFile.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="RedoEditor">
+				
+							<param name="Local" value="RedoEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="RemoveDir">
+				
+							<param name="Local" value="RemoveDir.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="RenameDir">
+				
+							<param name="Local" value="RenameDir.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ReplaceImageItemTreeView">
+				
+							<param name="Local" value="ReplaceImageItemTreeView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ReplaceImageListView">
+				
+							<param name="Local" value="ReplaceImageListView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ReplaceString">
+				
+							<param name="Local" value="ReplaceString.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ReplaceSysTrayIcon">
+				
+							<param name="Local" value="ReplaceSysTrayIcon.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ResetAllComboBox">
+				
+							<param name="Local" value="ResetAllComboBox.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ResetAllListBox">
+				
+							<param name="Local" value="ResetAllListBox.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ResetEnum">
+				
+							<param name="Local" value="ResetEnum.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Resize_image">
+				
+							<param name="Local" value="Resize_image.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Resize_imageA">
+				
+							<param name="Local" value="Resize_imageA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ResizeGadget">
+				
+							<param name="Local" value="ResizeGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ResizeMovie">
+				
+							<param name="Local" value="ResizeMovie.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ResizeWindow">
+				
+							<param name="Local" value="ResizeWindow.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Rotate4_Image">
+				
+							<param name="Local" value="Rotate4_Image.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="RotateAndScaleImage">
+				
+							<param name="Local" value="RotateAndScaleImage.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="RotateAndScaleImageA">
+				
+							<param name="Local" value="RotateAndScaleImageA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="RoundBoxDraw">
+				
+							<param name="Local" value="RoundBoxDraw.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="RoundDraw">
+				
+							<param name="Local" value="RoundDraw.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="RoundDrawA">
+				
+							<param name="Local" value="RoundDrawA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="RunProgram">
+				
+							<param name="Local" value="RunProgram.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SAVE_image">
+				
+							<param name="Local" value="SAVE_image.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SAVE_imageA">
+				
+							<param name="Local" value="SAVE_imageA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SaveFileRequester">
+				
+							<param name="Local" value="SaveFileRequester.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SaveIconOrCursor">
+				
+							<param name="Local" value="SaveIconOrCursor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ScrollBarGadget">
+				
+							<param name="Local" value="ScrollBarGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SelectedFontColor">
+				
+							<param name="Local" value="SelectedFontColor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SelectedFontName">
+				
+							<param name="Local" value="SelectedFontName.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SelectedFontSize">
+				
+							<param name="Local" value="SelectedFontSize.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SelectedFontStyle">
+				
+							<param name="Local" value="SelectedFontStyle.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SelectElement">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Set_File_Pointer">
+				
+							<param name="Local" value="Set_File_Pointer.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetButtonToolBarState">
+				
+							<param name="Local" value="SetButtonToolBarState.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetClipBoardFile">
+				
+							<param name="Local" value="SetClipboardFile.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetClipBoardImage">
+				
+							<param name="Local" value="SetClipBoardImage.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetClipBoardText">
+				
+							<param name="Local" value="SetClipBoardText.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetColumnWidthListBox">
+				
+							<param name="Local" value="SetColumnWidthListBox.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetColumnWidthListView">
+				
+							<param name="Local" value="SetColumnWidthListView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetComboBoxItemText">
+				
+							<param name="Local" value="SetComboBoxItemText.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetCurentDir">
+				
+							<param name="Local" value="SetCurentDir.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetCurrentSettingsDisplay">
+				
+							<param name="Local" value="SetCurrentSettingsDisplay.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetExplorerListGadgetPath">
+				
+							<param name="Local" value="SetExplorerListGadgetPath.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetExplorerListGadgetSort">
+				
+							<param name="Local" value="SetExplorerListGadgetSort.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetExplorerListGadgetStyle">
+				
+							<param name="Local" value="SetExplorerListGadgetStyle.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetFocus">
+				
+							<param name="Local" value="SetFocus.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetGadgetColor">
+				
+							<param name="Local" value="SetGadgetColor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetGadgetFont">
+				
+							<param name="Local" value="SetGadgetFont.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetGadgetState">
+				
+							<param name="Local" value="SetGadgetState.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetGadgetStyle">
+				
+							<param name="Local" value="SetGadgetStyle.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetGadgetText">
+				
+							<param name="Local" value="SetGadgetText.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetIconGadget">
+				
+							<param name="Local" value="SetIconGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetImageGadget">
+				
+							<param name="Local" value="SetImageGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetIpAddress">
+				
+							<param name="Local" value="SetIpAddress.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetItemComboBox">
+				
+							<param name="Local" value="SetItemComboBox.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetItemListBox">
+				
+							<param name="Local" value="SetItemListBox.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetLimitTextEditor">
+				
+							<param name="Local" value="SetLimitTextEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetList_B">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetList_D">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetList_In">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetList_L">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetList_S">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetList_SH">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetListBoxItemText">
+				
+							<param name="Local" value="SetListBoxItemText.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetModifyEditor">
+				
+							<param name="Local" value="SetModifyEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetOptionsWindowScroll">
+				
+							<param name="Local" value="SetOptionsWindowScroll.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetPageStepScrollBar">
+				
+							<param name="Local" value="SetPageStepScrollBar.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetPasswordChar">
+				
+							<param name="Local" value="SetPasswordChar.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetPixA">
+				
+							<param name="Local" value="SetPixA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetPriorityClass">
+				
+							<param name="Local" value="SetPriorityClass.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetRangeProgressBar">
+				
+							<param name="Local" value="SetRangeProgressBar.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetRateMovie">
+				
+							<param name="Local" value="SetRateMovie.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetRectEditor">
+				
+							<param name="Local" value="SetRectEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetRunOnlyExe">
+				
+							<param name="Local" value="SetRunOnlyExe.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetScrollGadgetPage">
+				
+							<param name="Local" value="SetScrollGadgetPage.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetScrollGadgetPos">
+				
+							<param name="Local" value="SetScrollGadgetPos.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetScrollGadgetRange">
+				
+							<param name="Local" value="SetScrollGadgetRange.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetSelectListViewItem">
+				
+							<param name="Local" value="SetSelectListViewItem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetSelectManyItem">
+				
+							<param name="Local" value="SetSelectManyItem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetSelectTextEditorGadget">
+				
+							<param name="Local" value="SetSelectTextEditorGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetSelectTreeViewItem">
+				
+							<param name="Local" value="SetSelectTreeViewItem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetStateCalendar">
+				
+							<param name="Local" value="SetStateCalendar.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetStateMenu">
+				
+							<param name="Local" value="SetStateMenu.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetStatusBarField">
+				
+							<param name="Local" value="SetStatusBarField.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetTabStopsEditor">
+				
+							<param name="Local" value="SetTabStopsEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetTextColumnListView">
+				
+							<param name="Local" value="SetTextColumnListView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetTextItemListView">
+				
+							<param name="Local" value="SetTextItemListView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetTextItemTreeView">
+				
+							<param name="Local" value="SetTextItemTreeView.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetTextRebarGadget">
+				
+							<param name="Local" value="SetTextRebarGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetTimer">
+				
+							<param name="Local" value="SetTimer.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetTimer 1">
+				
+							<param name="Local" value="SetTimer.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetToolBarButtonSize">
+				
+							<param name="Local" value="SetToolBarButtonSize.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetToolBarToolTipColor">
+				
+							<param name="Local" value="SetToolBarToolTipColor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetToolBarToolTipFont">
+				
+							<param name="Local" value="SetToolBarToolTipFont.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetToolTipText">
+				
+							<param name="Local" value="SetToolTipText.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetTopIndexListBox">
+				
+							<param name="Local" value="SetTopIndexListBox.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetTrackBarMaxPos">
+				
+							<param name="Local" value="SetTrackBarMaxPos.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetTrackBarMinPos">
+				
+							<param name="Local" value="SetTrackBarMinPos.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetTrackBarPos">
+				
+							<param name="Local" value="SetTrackBarPos.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetTransferTextLineEditorGadget">
+				
+							<param name="Local" value="SetTransferTextLineEditorGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetTransparentWindow">
+				
+							<param name="Local" value="SetTransparentWindow.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetValueElement_B">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetValueElement_D">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetValueElement_In">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetValueElement_L">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetValueElement_S">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetValueElement_SH">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetWindowCallback">
+				
+							<param name="Local" value="SetWindowCallback.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetWindowStyle">
+				
+							<param name="Local" value="SetWindowStyle.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetWindowText">
+				
+							<param name="Local" value="SetWindowText.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetWindowTop">
+				
+							<param name="Local" value="SetWindowTop.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SetXProgressBarColor">
+				
+							<param name="Local" value="SetXProgressBarColor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SHA1create">
+				
+							<param name="Local" value="SHA1create.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SHA1createFile">
+				
+							<param name="Local" value="SHA1createFile.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SHA512create">
+				
+							<param name="Local" value="SHA512create.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SHA512createFile">
+				
+							<param name="Local" value="SHA512createFile.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ShellFolder">
+				
+							<param name="Local" value="ShellFolder.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ShowListComboBox">
+				
+							<param name="Local" value="ShowListComboBox.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Size_File">
+				
+							<param name="Local" value="Size_File.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SizeList">
+				
+						<param name="Local" value="_empty.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SizeX">
+				
+							<param name="Local" value="w9SizeHeight.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SizeY">
+				
+							<param name="Local" value="w9SizeWidth.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SleepW9">
+				
+							<param name="Local" value="SleepW9.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="SpinGadget">
+				
+							<param name="Local" value="SpinGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="StartPrinter">
+				
+							<param name="Local" value="StartPrinter.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="StatusBarGadget">
+				
+							<param name="Local" value="StatusBarGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="StopDraw">
+				
+							<param name="Local" value="StopDraw.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="StopDrawA">
+				
+							<param name="Local" value="StopDrawA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="StopMovie">
+				
+							<param name="Local" value="StopMovie.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="StopPrinter">
+				
+							<param name="Local" value="StopPrinter.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="StringGadget">
+				
+							<param name="Local" value="StringGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="TextDraw">
+				
+							<param name="Local" value="TextDraw.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="TextDrawA">
+				
+							<param name="Local" value="TextDrawA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="TextGadget">
+				
+							<param name="Local" value="TextGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="TextPrinter">
+				
+							<param name="Local" value="TextPrinter.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ToolBarImageButton">
+				
+							<param name="Local" value="ToolBarImageButton.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ToolBarSeparator">
+				
+							<param name="Local" value="ToolBarSeparator.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ToolBarStandardButton">
+				
+							<param name="Local" value="ToolBarStandardButton.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ToolBarToolTip">
+				
+							<param name="Local" value="ToolBarToolTip.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="ToolTipStatusBar">
+				
+							<param name="Local" value="ToolTipStatusBar.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="TrackBarGadget">
+				
+							<param name="Local" value="TrackBarGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="TreeViewGadget">
+				
+							<param name="Local" value="TreeViewGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="UBoundIncBin">
+				
+							<param name="Local" value="UBoundIncBin.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="UndoEditor">
+				
+							<param name="Local" value="UndoEditor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="UpdateInfoXserver">
+				
+							<param name="Local" value="UpdateInfoXserver.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="UpdateItem">
+				
+							<param name="Local" value="UpdateItem.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="UrlEncoder">
+				
+							<param name="Local" value="UrlEncoder.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="UseGadgetList">
+				
+							<param name="Local" value="UseGadgetList.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="UTFTOASCII">
+				
+							<param name="Local" value="UTFTOASCII.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WaitEvent">
+				
+							<param name="Local" value="WaitEvent.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WaitExitProcess">
+				
+							<param name="Local" value="WaitExitProcess.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WaitLoadProcess">
+				
+							<param name="Local" value="WaitLoadProcess.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WebGadget">
+				
+							<param name="Local" value="WebGadget.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WebGadgetGetBody">
+				
+							<param name="Local" value="WebGadgetGetBody.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WebGadgetGetURL">
+				
+							<param name="Local" value="WebGadgetGetURL.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WebGadgetGoBack">
+				
+							<param name="Local" value="WebGadgetGoBack.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WebGadgetGoForward">
+				
+							<param name="Local" value="WebGadgetGoForward.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WebGadgetNavigate">
+				
+							<param name="Local" value="WebGadgetNavigate.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WebGadgetRefresh">
+				
+							<param name="Local" value="WebGadgetRefresh.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WebGadgetSetBody">
+				
+							<param name="Local" value="WebGadgetSetBody.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WebGadgetState">
+				
+							<param name="Local" value="WebGadgetState.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WindowBackgroundImage">
+				
+							<param name="Local" value="WindowBackgroundImage.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WindowBounds">
+				
+							<param name="Local" value="WindowBounds.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WindowClientHeight">
+				
+							<param name="Local" value="WindowClientHeight.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WindowClientWidth">
+				
+							<param name="Local" value="WindowClientWidth.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WindowColor">
+				
+							<param name="Local" value="WindowColor.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WindowEvent">
+				
+							<param name="Local" value="WindowEvent.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WindowHeight">
+				
+							<param name="Local" value="WindowHeight.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WindowStartDraw">
+				
+							<param name="Local" value="WindowStartDraw.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WindowStartDrawA">
+				
+							<param name="Local" value="WindowStartDrawA.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WindowWidth">
+				
+							<param name="Local" value="WindowWidth.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WindowX">
+				
+							<param name="Local" value="WindowX.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WindowY">
+				
+							<param name="Local" value="WindowY.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Write_Byte">
+				
+							<param name="Local" value="Write_Byte.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Write_Character">
+				
+							<param name="Local" value="Write_Character.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Write_Data">
+				
+							<param name="Local" value="Write_Data.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Write_Double">
+				
+							<param name="Local" value="Write_Double.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Write_Integer">
+				
+							<param name="Local" value="Write_Integer.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Write_Longint">
+				
+							<param name="Local" value="Write_Longint.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Write_Single">
+				
+							<param name="Local" value="Write_Single.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Write_String">
+				
+							<param name="Local" value="Write_String.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Write_StringN">
+				
+							<param name="Local" value="Write_StringN.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="Write_Word">
+				
+							<param name="Local" value="Write_Word.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WriteGroupFBini">
+				
+							<param name="Local" value="WriteGroupFBini.htm">
+				
+			</object>
+
+	</li>
+
+			<li> <object type="text/sitemap">
+				<param name="Name" value="WriteValueFBini">
+				
+							<param name="Local" value="WriteValueFBini.htm">
+				
+			</object>
+
+	</li>
+	
+	</ul>
+    
+</body>
+
+</html>
+

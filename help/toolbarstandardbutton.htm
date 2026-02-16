@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>ToolBarStandardButton</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">ToolBarStandardButton</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> ToolBarStandardButton(ByVal hwndToolBar As Integer, ByVal ButtonID As Integer, ByVal IndexImage As Integer, ByRef text As String="", ByVal PositionButton As Integer=-1, ByVal State As Integer=4, ByVal Style As Integer=0) As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Creates toolbar buttons with predefined images in the system. &nbsp;On Linux, when setting the TBSTATE_CHECKED style, buttons created with this style send a click event when they are created</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">hwndToolBar&nbsp;</span><span class="rvts6">-Toolbar ID returned by CreateToolBar</span></p>
+<p class="rvps5"><span class="rvts15">ButtonID</span><span class="rvts6">&nbsp;- toolbar button identifier must be greater than zero</span></p>
+<p class="rvps5"><span class="rvts21">IndexImage</span><span class="rvts6">&nbsp;- Image index in the list of standard images:</span></p>
+<p class="rvps8"><span class="rvts15">(windows only)</span><span class="rvts6"> IDB_HIST_SMALL_COLOR or IDB_HIST_LARGE_COLOR</span><br/><span class="rvts6">(0) HIST_BACK (back)</span><br/><span class="rvts6">(1) HIST_FORWARD (forward)</span><br/><span class="rvts6">(2) HIST_FAVORITES (Open Favorites folder)</span><br/><span class="rvts6">(3) HIST_ADDTOFAVORITES (Add to Favorites)</span><br/><span class="rvts6">(4) HIST_VIEWTREE (View directory (tree))</span><br/><span class="rvts6"></span><br/><span class="rvts15">(for Linux and Windows)</span><span class="rvts6"> IDB_STD_SMALL_COLOR or IDB_STD_LARGE_COLOR</span><br/><span class="rvts6">(0) STD_CUT Cut operation. (to cut)</span><br/><span class="rvts6">(1) STD_COPY Copy operation</span><br/><span class="rvts6">(2) STD_PASTE Paste operation. (Paste)</span><br/><span class="rvts6">(3) STD_UNDO Undo operation. (Cancel)</span><br/><span class="rvts6">(4) STD_REDOW Redo operation. (Return)</span><br/><span class="rvts6">(5) STD_DELETE Delete operation. (Delete)</span><br/><span class="rvts6">(6) STD_FILENEW New file operation. (New file)</span><br/><span class="rvts6">(7) STD_FILEOPEN Open file operation. (Open file)</span><br/><span class="rvts6">(8) STD_FILESAVE Save file operation. (Save file)</span><br/><span class="rvts6">(9) STD_PRINTPRE Print preview operation. (Print version)</span><br/><span class="rvts6">(10) STD_PROPERTIES Properties operation. (Properties)</span><br/><span class="rvts6">(11) STD_HELP Help operation. (Help)</span><br/><span class="rvts6">(12) STD_FIND Find operation. (Search)</span><br/><span class="rvts6">(13) STD_REPLACE Replace operation. (Replacement)</span><br/><span class="rvts6">(14) STD_PRINT Print operation. (Print)</span><br/><span class="rvts15"></span><br/><span class="rvts15">(windows only)</span><span class="rvts6"> IDB_VIEW_LARGE_COLOR or IDB_VIEW_SMALL_COLOR</span><br/><span class="rvts6">(0) VIEW_LARGEICONS View large icons</span><br/><span class="rvts6">(1) VIEW_SMALLICONS View small icons</span><br/><span class="rvts6">(2) VIEW_LIST View List</span><br/><span class="rvts6">(3) VIEW_DETAILS View Information</span><br/><span class="rvts6">(4) VIEW_SORTNAME Sort by name</span><br/><span class="rvts6">(5) VIEW_SORTSIZE Sort by size</span><br/><span class="rvts6">(6) VIEW_SORTDATE Sort by date</span><br/><span class="rvts6">(7) VIEW_SORTTYPE Sort by type</span><br/><span class="rvts6">(8) VIEW_PARENTFOLDER Go to parent folder</span><br/><span class="rvts6">(9) VIEW_NETCONNECT Connect to a network drive</span><br/><span class="rvts6">(10) VIEW_NETDISCONNECT Disconnect from a network drive</span><br/><span class="rvts6">(11) VIEW_NEWFOLDER Go to new folder</span></p>
+<p class="rvps5"><span class="rvts21">text</span><span class="rvts6">&nbsp;- any text for the button (no by default)</span></p>
+<p class="rvps5"><span class="rvts21">PositionButton</span><span class="rvts15">&nbsp;</span><span class="rvts6">- insertion position (inserted by default at the end)</span></p>
+<p class="rvps5"><span class="rvts21">State</span><span class="rvts6">&nbsp;- button state, may be:</span></p>
+<p class="rvps8"><span class="rvts15">For Windows or Linux</span><br/><span class="rvts6">TBSTATE_CHECKED - the button is depicted when pressed. This flag is used for latched buttons.</span><br/><span class="rvts6">TBSTATE_HIDDEN - hidden button, not displayed</span><br/><span class="rvts6">TBSTATE_INDETERMINATE - the button is grayed out</span><br/><span class="rvts6"></span><br/><span class="rvts15">Windows only:</span><br/><span class="rvts6">TBSTATE_ENABLED - The button is in an unlocked state. If this flag is not set, the button is locked and is grayed out.</span><br/><span class="rvts6">TBSTATE_PRESSED - button is depicted when pressed</span><br/><span class="rvts6">TBSTATE_WRAP - buttons located after the one with the TBSTATE_WRAP flag are displayed on a new line. This way you can create a multi-line Toolbar. This flag can only be specified when the TBSTATE_ENABLED flag is set.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts21">Style</span><span class="rvts15">&nbsp;</span><span class="rvts6">- style may be:</span></p>
+<p class="rvps8"><span class="rvts15">For Windows or Linux:</span><br/><span class="rvts6">TBSTYLE_BUTTON - standard button</span><br/><span class="rvts6">TBSTYLE_CHECK - latch button. This button "sticks" when the user clicks on it. In order to return the button to its original state, you must click on it again</span><br/><span class="rvts15"></span><br/><span class="rvts15">Windows only:</span><br/><span class="rvts6">TBSTYLE_CHECKGROUP - a button with a latch that remains pressed until another button from the same group is pressed</span><br/><span class="rvts6">TBSTYLE_GROUP - a standard button that remains pressed until another button from the same group is pressed</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Integer hwToolBar</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">#Ifdef __FB_WIN32__</span><br/><span class="rvts18">&nbsp; Var style = TBSTYLE_FLAT Or 256</span><br/><span class="rvts18">#Else</span><br/><span class="rvts18">&nbsp; Var style = 256</span><br/><span class="rvts18">#EndIf</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var hwnd=OpenWindow("",10,10,185,100)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(hwnd)</span><br/><span class="rvts18">hwToolBar=CreateToolBar(,style)</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,1,STD_FILEOPEN)</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,2,STD_CUT)</span><br/><span class="rvts18">ToolBarSeparator(hwToolBar)</span><br/><span class="rvts18">ToolBarStandardButton(hwToolBar,3,STD_COPY)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var ev=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;If ev=EventClose Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End</span><br/><span class="rvts18">&nbsp; &nbsp;ElseIf ev=EventGadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Select Case EventNumberToolBar</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 1 To 3</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; MessBox("","Button Number &nbsp;" &amp; EventNumberToolBar)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End Select</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="185" height="100" alt="" style="vertical-align: text-bottom;" src="lib/libliblib04_04_20192020.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

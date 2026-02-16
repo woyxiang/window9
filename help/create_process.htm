@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>Create_Process</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">Create_Process</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> Create_Process(ByRef FileName As String, ByRef DirDefault As String="", ByVal flag As Integer=0, ByVal STARTUPINFO_ As STARTUPINFO Ptr=0, ByVal PROCESS_INFORMATION_ As PROCESS_INFORMATION Ptr=0) As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">The function starts the process and returns the global identifier of the process. &nbsp;If you use the PROCESS_INFORMATION or STARTUPINFO structure, after making sure that the structure handles are not needed, you need to free resources (handles) using the CloseHandle () function</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">FileName</span><span class="rvts6">&nbsp;- The name of the file to run, it is possible with parameter (s) separated by a space</span></p>
+<p class="rvps5"><span class="rvts21">DirDefault</span><span class="rvts6">&nbsp;- Default Launch Directory</span></p>
+<p class="rvps5"><span class="rvts21">flag</span><span class="rvts6">&nbsp;- flag, maybe:</span></p>
+<p class="rvps8"><span class="rvts6">CREATE_DEFAULT_ERROR_MODE - The new process does not inherit the error mode of the calling process.</span></p>
+<p class="rvps8"><span class="rvts6">CREATE_NEW_CONSOLE - The new process receives a new console instead of inheriting the parent.</span></p>
+<p class="rvps8"><span class="rvts6">CREATE_NEW_PROCESS_GROUP - The process being created is the root process of the new group.</span></p>
+<p class="rvps8"><span class="rvts6">CREATE_SEPARATE_WOW_VDM - Windows NT only: If this flag is set, the new process starts in its own Virtual DOS Machine (VDM).</span></p>
+<p class="rvps8"><span class="rvts6">CREATE_SHARED_WOW_VDM - Windows NT only: This flag tells the CreateProcess function to start a new process on a shared Virtual DOS Machine.</span></p>
+<p class="rvps8"><span class="rvts6">CREATE_SUSPENDED - The primary thread of the process is created in a suspended state and is not executed until the ResumeThread function is called.</span></p>
+<p class="rvps8"><span class="rvts6">CREATE_UNICODE_ENVIRONMENT - If this flag is set, the environment variable block specified in the lpEnvironment parameter uses Unicode encoding. Otherwise, ANSI encoding.</span></p>
+<p class="rvps8"><span class="rvts6">DEBUG_PROCESS - If this flag is set, the calling process is considered a debugger, and the new process is debugged.</span></p>
+<p class="rvps8"><span class="rvts6">DEBUG_ONLY_THIS_PROCESS - If this flag is not set and the calling process is under debugging, the new process also becomes debugged by the same debugger.</span></p>
+<p class="rvps8"><span class="rvts6">DETACHED_PROCESS - The process being created does not have access to the parent console. This flag cannot be used with the CREATE_NEW_CONSOLE flag.</span></p>
+<p class="rvps8"><span class="rvts6">HIGH_PRIORITY_CLASS - Indicates that the process is performing time-critical tasks.</span></p>
+<p class="rvps8"><span class="rvts6">IDLE_PRIORITY_CLASS - Indicates a process that only runs when the system is idle</span></p>
+<p class="rvps8"><span class="rvts6">NORMAL_PRIORITY_CLASS - Indicates a process without any special execution requirements.</span></p>
+<p class="rvps8"><span class="rvts6">REALTIME_PRIORITY_CLASS - Indicates the process with the highest possible priority.</span></p>
+<p class="rvps8"><span class="rvts6">ABOVE_NORMAL_PRIORITY_CLASS - Indicates a process that has priority above average.</span></p>
+<p class="rvps8"><span class="rvts6">BELOW_NORMAL_PRIORITY_CLASS - Indicates a process that has priority below average.</span></p>
+<p class="rvps8"><span class="rvts6">STARTUPINFO_&nbsp;- The address of your declared structure </span><a class="rvts24" href="http://msdn.microsoft.com/en-us/library/ms686331(v=VS.85).aspx">STARTUPINFO</a><span class="rvts6">&nbsp;, which sets the terminal window mode, desktop, standard descriptors and the appearance of the main window for a new process</span></p>
+<p class="rvps8"><span class="rvts6">PROCESS_INFORMATION_&nbsp;- Address of your declared structure </span><a class="rvts24" href="http://msdn.microsoft.com/en-us/library/ms684873(v=VS.85).aspx">PROCESS_INFORMATION</a><span class="rvts6">&nbsp;, that accepts identifying information about the new process</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var prr=Open_Process(Create_Process("Notepad.exe"))</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Sleep(3000)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">WaitLoadProcess(prr)</span><br/><span class="rvts18">KillProcess(prr,22)</span><br/><span class="rvts18">WaitExitProcess(prr)</span><br/><span class="rvts18">? GetExitCode(prr)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Sleep(2000)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CloseHandle(prr)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><span class="rvts6">22</span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

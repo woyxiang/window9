@@ -1,0 +1,125 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>RebarGadget</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">RebarGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> RebarGadget(ByVal gadget As Long, ByVal Style As Integer = WS_CLIPCHILDREN Or WS_CLIPSIBLINGS Or RBS_VARHEIGHT Or RBS_AUTOSIZE Or RBS_BANDBORDERS Or CCS_ADJUSTABLE Or CCS_TOP Or CCS_NODIVIDER, ByVal ExStyle As Integer = 0) As HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">A Unique container for child elements with drag and resize</span></p>
+<p class="rvps5"><span class="rvts6">Install the font in the gadget using function SetGadgetFont</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- ID &nbsp;Number (any natural number greater than zero, can be 1, 2, 3, 4, etc.)</span></p>
+<p class="rvps5"><span class="rvts21">Style</span><span class="rvts6">&nbsp;- Style can be:</span></p>
+<p class="rvps8"><span class="rvts6">RBS_AUTOSIZE - RebarGadget will automatically change the layout of the strips when the size or position changes. A RBN_AUTOSIZE notification will be sent when this happens.</span></p>
+<p class="rvps8"><span class="rvts6">RBS_BANDBORDERS - Displays the narrow line in separate adjacent strips.</span></p>
+<p class="rvps8"><span class="rvts6">RBS_DBLCLKTOGGLE - RebarGadget will switch to the maximum and minimum state when the user double-clicks the groups. Without this style, it switches simply to a single click</span></p>
+<p class="rvps8"><span class="rvts6">RBS_FIXEDORDER - RebarGadget strips are always visible in the same order. You can move lanes in different rows, but the order of the groups is preserved.</span></p>
+<p class="rvps8"><span class="rvts6">RBS_REGISTERDROP - RebarGadget generates the RBN_GETOBJECT notification code for the WM_NOTIFY message. To use all of this, you must initialize the OLE interface using OleInitialize or CoInitialize.</span></p>
+<p class="rvps8"><span class="rvts6">RBS_VARHEIGHT - RebarGadget Displays the minimum required height bands when possible.</span></p>
+<p class="rvps8"><span class="rvts6">RBS_VERTICALGRIPPER - &nbsp;the clutch size will be displayed vertically. This style is ignored for RebarGadget that do not have a CCS_VERT style.</span></p>
+<p class="rvps8"><span class="rvts6">CCS_ADJUSTABLE - If this style is specified, the user can change the configuration of the control body</span></p>
+<p class="rvps8"><span class="rvts6">CCS_BOTTOM - the control body should be located at the bottom of the inner window area</span></p>
+<p class="rvps8"><span class="rvts6">CCS_TOP - the control body should be located at the top of the inner window area</span></p>
+<p class="rvps8"><span class="rvts6">CCS_NODIVIDER - There is no need to draw a 2-pixel dividing line at the top of the control body</span></p>
+<p class="rvps8"><span class="rvts6">CCS_NOHILITE - At the top of the control body, do not draw a 1-pixel-wide line</span></p>
+<p class="rvps8"><span class="rvts6">CCS_NOMOVEY - In response to the WM_SIZE message, the control body will change its horizontal dimensions and move horizontally, but its vertical dimensions will remain unchanged.</span></p>
+<p class="rvps8"><span class="rvts6">CCS_NOPARENTALIGN - the control body will not automatically move to the top or bottom of the parent window</span></p>
+<p class="rvps8"><span class="rvts6">CCS_NORESIZE - When setting the initial dimensions, the default dimensions will not be used. The application must specify the size of the control explicitly</span></p>
+<p class="rvps8"><span class="rvts6">CCS_RIGHT - the control body must be located to the right of the inner window area</span></p>
+<p class="rvps8"><span class="rvts6">CCS_LEFT - the control body should be located on the left of the inner window area</span></p>
+<p class="rvps8"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts21">ExStyle</span><span class="rvts6">&nbsp;- Extended style can be:</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_ACCEPTFILES - Specifies that the window created with this style accepts files using drag-and-drop information technology.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_APPWINDOW - Activates the top-level window on the taskbar when the window is minimized.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_CLIENTEDGE - Specifies that the window has a frame with a recessed edge.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_CONTEXTHELP - Includes a question mark in the title bar of the window. When the user clicks the question mark, the cursor changes to a question mark with a pointer. If the user then clicks the child window, the child accepts the WM_HELP message. The child window should pass the message to the parent window procedure, which should be called by the WinHelp function using the HELP_WM_HELP command. The Help application shows a pop-up window, which usually contains help for the child window. WS_EX_CONTEXTHELP cannot be used with WS_MAXIMIZEBOX or WS_MINIMIZEBOX styles.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_CONTROLPARENT - Allows the user to move among the child windows of the main window using the tab key (TAB).</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_DLGMODALFRAME - Creates a window that has a double border; A window can be created (optionally) with a title bar that is defined by the WS_CAPTION style in the dwStyle parameter.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_LEFT - The window has the commonly used "left-justify" properties. This is the default.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_LEFTSCROLLBAR - If the shell language is Hebrew, Arabic, or another language that adheres to a different reading order, the vertical scroll bar (if it appears) is to the left of the work area. For other languages, this style is ignored and not treated as an error.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_LTRREADING - Window text is displayed using the reading order property. Left - Right. This is the default.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_MDICHILD - Creates an MDI child window.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_NOPARENTNOTIFY - Determines that the child window created with this style does not send the WM_PARENTNOTIFY message to the parent window when it is created or destroyed.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_OVERLAPPEDWINDOW — Combines the WS_EX_CLIENTEDGE and WS_EX_WINDOWEDGE styles.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_PALETTEWINDOW — Combines the WS_EX_WINDOWEDGE, WS_EX_TOOLWINDOW, and WS_EX_TOPMOST styles.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_RIGHT - The window has the commonly used right-justified properties. It depends on the class of the window. This style has an effect only if the shell language is Hebrew, Arabic, or another language that supports a different alignment order for reading; otherwise, the style is ignored and not treated as an error.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_RIGHTSCROLLBAR - Vertical scroll bar (if it appears) - to the right of the workspace. This is the default.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_RTLREADING - If the shell language is Hebrew, Arabic, or another language that follows a different alignment order for reading, the text in the window is displayed using the reading order properties, Right - Left. For other languages, the style is ignored and not treated as an error.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_STATICEDGE - Creates a window with a three-dimensional frame style, it is supposed to be used for elements that do not accept the entered information from the user.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_TOOLWINDOW - Creates a tool window; that is, the window is supposed to be used as a floating toolbar. The tool window has a title bar that is shorter than the normal title bar, and the window title is displayed using a smaller font. The tool window does not appear in the taskbar or in the dialog box that appears when the user presses ALT + TAB.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_TOPMOST - Determines that the window created with this style should be placed above all, not the topmost windows and should stand above them, even when the window is deactivated. To add or remove this style, use the SetWindowPos function.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_TRANSPARENT - Specifies that the window created with this style should be transparent. That is, any windows that appear from under the window are not obscured by them. The window created with this style accepts WM_PAINT messages only after all the sister windows under it have been modified.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_WINDOWEDGE - Specifies that the window has a frame with a convex edge.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim As Integer event</span><br/><span class="rvts18">Dim as HWND hwnd</span></p>
+<p class="rvps5"><span class="rvts18">hwnd=OpenWindow("",10,10,300,300) : CenterWindow(hwnd)</span></p>
+<p class="rvps5"><span class="rvts18">TextGadget(1,10,10,100,20,"Text")</span><br/><span class="rvts18">ButtonGadget(2,10,10,100,20,"Button")</span><br/><span class="rvts18">RebarGadget(3)</span><br/><span class="rvts18">AddRebarTab(3,2)</span><br/><span class="rvts18">AddRebarTab(3,1)</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If Event=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="298" height="300" alt="" style="vertical-align: text-bottom;" src="lib/libliblib16_23_03.jpeg"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

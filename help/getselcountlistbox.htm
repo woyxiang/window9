@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>GetSelCountListBox</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">GetSelCountListBox</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> GetSelCountListBox(ByVal gadget As long, ByVal ARRAY As long Ptr=0) As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Returns the number of selected items, as well as when used in the second parameter of the array address, fills it with the numbers of the selected items. &nbsp;To use this feature, ListBoxGadget must have the LBS_EXTENDEDSEL flag set</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- Description</span></p>
+<p class="rvps5"><span class="rvts21">ARRAY</span><span class="rvts6">&nbsp;- Array address</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts19">' select the necessary items and right-click on the client area of the window&nbsp;</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">OpenWindow("",10,10,400,150)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">#Ifdef __FB_WIN32__</span><br/><span class="rvts18">&nbsp; Dim flag As Integer=LBS_EXTENDEDSEL Or WS_VSCROLL Or WS_HSCROLL</span><br/><span class="rvts18">#Else</span><br/><span class="rvts18">&nbsp; Dim flag As Integer=LBS_EXTENDEDSEL</span><br/><span class="rvts18">#EndIf</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ListBoxGadget(1,10,10,100,80,flag )</span><br/><span class="rvts18">For a As Integer=1000 To 1100</span><br/><span class="rvts18">&nbsp; &nbsp;AddListBoxItem(1,Str(a))</span><br/><span class="rvts18">Next</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;var event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If event=eventclose Then End</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventRBDown Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Print "Value selected items=" &amp; GetSelCountListBox(1)</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="411" height="204" alt="" style="vertical-align: text-bottom;" src="lib/libliblib1312.png"></p>
+<h4 class="rvps9"><span class="rvts0"><span class="rvts41">Example 2</span></span></h4>
+<p class="rvps5"><span class="rvts6">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">' select the necessary items and right-click on the client area of the window&nbsp;</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">OpenWindow("",10,10,400,150)</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">#Ifdef __FB_WIN32__</span><br/><span class="rvts6">&nbsp; Dim flag As Integer=LBS_EXTENDEDSEL Or WS_VSCROLL Or WS_HSCROLL</span><br/><span class="rvts6">#Else</span><br/><span class="rvts6">&nbsp; Dim flag As Integer=LBS_EXTENDEDSEL</span><br/><span class="rvts6">#EndIf</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">ListBoxGadget(1,10,10,100,80,flag )</span><br/><span class="rvts6">For a As long=1000 To 1100</span><br/><span class="rvts6">&nbsp;AddListBoxItem(1,Str(a))</span><br/><span class="rvts6">Next</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">Dim aa(100) As long</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">Do</span><br/><span class="rvts6">&nbsp;var event=WaitEvent()</span><br/><span class="rvts6">&nbsp;If event=eventclose Then End</span><br/><span class="rvts6">&nbsp;If event=EventRBDown Then</span><br/><span class="rvts6">&nbsp; Var a= GetSelCountListBox(1,@aa(0))</span><br/><span class="rvts6">&nbsp; For b As long=0 To a-1</span><br/><span class="rvts6">&nbsp; &nbsp;Print aa(b)</span><br/><span class="rvts6">&nbsp; Next</span><br/><span class="rvts6">&nbsp;EndIf</span><br/><span class="rvts6">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="447" height="184" alt="" style="vertical-align: text-bottom;" src="lib/libliblib1313.png"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

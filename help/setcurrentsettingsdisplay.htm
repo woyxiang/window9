@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>SetCurrentSettingsDisplay</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">SetCurrentSettingsDisplay</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> SetCurrentSettingsDisplay(ByVal w As Integer, ByVal h As Integer,ByVal Bits As Integer,ByVal Frequency As Integer) As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">The function sets new display settings. &nbsp;Attention! &nbsp;Settings must be existing! &nbsp;You can find out by the function EnumSettingsDisplay</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">w</span><span class="rvts6">&nbsp;-Display width</span></p>
+<p class="rvps5"><span class="rvts21">h</span><span class="rvts6">&nbsp;- Display height</span></p>
+<p class="rvps5"><span class="rvts21">Bits</span><span class="rvts6">&nbsp;- Color quality</span></p>
+<p class="rvps5"><span class="rvts21">Frequency</span><span class="rvts6">&nbsp;- Display update frequency</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h4 class="rvps9"><span class="rvts0"><span class="rvts15">Example</span></span></h4>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As String Setting,currentSetting</span><br/><span class="rvts18">Dim As Integer inputnumber,number=1</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">currentSetting = GetCurrentSettingsDisplay</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Setting = EnumSettingsDisplay()</span><br/><span class="rvts18">&nbsp; &nbsp;If Setting &lt;&gt; "" Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; ? "Number" &amp; " " &amp; number &nbsp;&amp; Chr(9) &amp; Setting</span><br/><span class="rvts18">&nbsp; &nbsp;Else</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Exit Do</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;number+=1</span><br/><span class="rvts18">Loop</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ResetEnum</span><br/><span class="rvts18">number=1</span><br/><span class="rvts18">Input "input number"; inputnumber</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Setting = EnumSettingsDisplay()</span><br/><span class="rvts18">&nbsp; &nbsp;If Setting &lt;&gt; "" Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If inputnumber = number Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;SetCurrentSettingsDisplay(GetWidthDesktop(Setting),_</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;GetHeightDesktop(Setting),GetBitsDesktop(Setting),GetFrequencyDesktop(Setting))</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Exit Do</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;Else</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Exit Do</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;number+=1</span><br/><span class="rvts18">Loop</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Sleep(5000)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">SetCurrentSettingsDisplay(GetWidthDesktop(currentSetting),_</span><br/><span class="rvts18">GetHeightDesktop(currentSetting),GetBitsDesktop(currentSetting),GetFrequencyDesktop(currentSetting))</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="338" height="343" alt="" style="vertical-align: text-bottom;" src="lib/libliblibDisp3.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

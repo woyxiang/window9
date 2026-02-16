@@ -1,0 +1,79 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>SAVE_image</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">SAVE_image</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> Save_Image(ByVal hBmp As HBITMAP,ByRef sFileName As String)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Saves the image to disk.</span><br/><span class="rvts6"></span><br/><span class="rvts6">Format of saved images in Windows: jpeg, png, bmp, tiff, gif.</span><br/><span class="rvts6">Format of saved images in Linux: jpeg, png, tiff, ico, bmp. (Actually, the number of formats may be larger. &nbsp;It depends on what configuration the GTK library is built with)</span><br/><span class="rvts6"></span><br/><span class="rvts6">In Windows, the function saves without transparency, in Linux with transparency (unless of course the image supports transparency). &nbsp;On Windows, if you need to save with transparency, then you can use the GDI + bitmaps and save with the Save_ImageA function</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">hBmp</span><span class="rvts6">&nbsp;- image handle</span></p>
+<p class="rvps5"><span class="rvts21">sFileName</span><span class="rvts6">&nbsp;- name of the saved image and, if necessary, its path (the existing path must be specified!)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var hbitmap=Load_Image("1.png")</span><br/><span class="rvts18">Save_Image(hbitmap,"1.bmp")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Free_Image(hbitmap)</span></p>
+<p class="rvps5"><span class="rvts18"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

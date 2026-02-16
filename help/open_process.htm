@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>Open_Process</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">Open_Process</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> Open_Process(ByVal pid As Integer, ByVal Access As Integer=PROCESS_ALL_ACCESS, ByVal flag As BOOL=0) As HANDLE</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">The function opens an existing process object.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">pid</span><span class="rvts6">&nbsp;- Global process identifier (can be obtained by listing processes or if it is your running process using the Create_Process function.</span></p>
+<p class="rvps5"><span class="rvts21">Access</span><span class="rvts6">&nbsp;- Access to the process may be:</span></p>
+<p class="rvps8"><span class="rvts6">PROCESS_ALL_ACCESS - All possible permissions for the process object.</span></p>
+<p class="rvps8"><span class="rvts6">PROCESS_CREATE_PROCESS - Needed to create a process.</span></p>
+<p class="rvps8"><span class="rvts6">PROCESS_CREATE_THREAD - Required to create a stream.</span></p>
+<p class="rvps8"><span class="rvts6">PROCESS_DUP_HANDLE - Required to duplicate the handle used by the DuplicateHandle function.</span></p>
+<p class="rvps8"><span class="rvts6">PROCESS_QUERY_INFORMATION - It is necessary to extract some information about the process, such as its exit code and priority class (see GetExitCodeProcess and GetPriorityClass).</span></p>
+<p class="rvps8"><span class="rvts6">PROCESS_SET_QUOTA - It is necessary to set the memory limits used by the SetProcessWorkingSetSize function.</span></p>
+<p class="rvps8"><span class="rvts6">PROCESS_SET_INFORMATION - It is necessary to set some information about the process, such as its priority class (see SetPriorityClass).</span></p>
+<p class="rvps8"><span class="rvts6">PROCESS_TERMINATE - Required to terminate a process using the TerminateProcess function.</span></p>
+<p class="rvps8"><span class="rvts6">PROCESS_VM_OPERATION - Required to perform an operation in the process address space (see VirtualProtectEx and WriteProcessMemory).</span></p>
+<p class="rvps8"><span class="rvts6">PROCESS_VM_READ - It is necessary to read memory in the process using the ReadProcessMemory function.</span></p>
+<p class="rvps8"><span class="rvts6">PROCESS_VM_WRITE - Required to write to process memory using the WriteProcessMemory function.</span></p>
+<p class="rvps8"><span class="rvts6">SYNCHRONIZE - The waiting process needs to exit using the wait functions.</span></p>
+<p class="rvps5"><span class="rvts21">flag</span><span class="rvts6">&nbsp;- If this parameter is TRUE, the handle is inherited. &nbsp;If this parameter is FALSE, the descriptor cannot be inherited.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var prr=Open_Process(Create_Process("Notepad.exe"))</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Sleep(3000)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">WaitLoadProcess(prr)</span><br/><span class="rvts18">KillProcess(prr,22)</span><br/><span class="rvts18">WaitExitProcess(prr)</span><br/><span class="rvts18">? GetExitCode(prr)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Sleep(2000)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CloseHandle(prr)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><span class="rvts6">22</span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

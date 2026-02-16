@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>Movie</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header_content"></a><span class="rvts0"><span class="rvts11">Movie</span></span></h1>
+<h1 class="rvps4"><a name="topic_content"></a><span class="rvts0"><span class="rvts11">Features for music and video</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Examples for Movie that come in tabs with functions do not use their own window, but use the desktop window. Did this just to simplify the examples. But for the sake of completeness, I decided to show here, using a simple player as an example, how you can use video in your created window. As you will see below, there is nothing complicated.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts41">Example &nbsp;</span><span class="rvts6">&nbsp;</span></p>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim Shared As Integer event,mov8,MOV_FLAG</span><br/><span class="rvts18">Dim Shared As HWND &nbsp;hwnd</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hwnd=OpenWindow("Video",10,10,350,350) : CenterWindow(hwnd)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ButtonGadget(1,10,280,20,20,"X"):GadgetToolTip(1,"STOP")</span><br/><span class="rvts18">ButtonGadget(2,40,280,20,20,"|&gt;"):GadgetToolTip(2,"PLAY")</span><br/><span class="rvts18">ButtonGadget(3,70,280,20,20,"||"):GadgetToolTip(3,"PAUSE")</span><br/><span class="rvts18">ButtonGadget(6,100,280,20,20,"&lt;&lt;"):GadgetToolTip(6,"Playback speed")</span><br/><span class="rvts18">ButtonGadget(7,130,280,20,20,"&gt;&gt;"):GadgetToolTip(7,"Increase the playback speed")</span><br/><span class="rvts18">ButtonGadget(8,160,280,20,20,"+"):GadgetToolTip(8,"Open File")</span><br/><span class="rvts18">ImageGadget(4,6,0,320,240)</span><br/><span class="rvts18">TrackBarGadget(5,5,250,320,20,0,10,TBS_NOTICKS &nbsp;)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Sub resize</span><br/><span class="rvts18">&nbsp; &nbsp;Static As integer Width_,height</span><br/><span class="rvts18">&nbsp; &nbsp;If &nbsp;Width_&lt;&gt;WindowWidth(hwnd)-30 Or height&lt;&gt;WindowHeight(hwnd)-110 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Width_=WindowWidth(hwnd)-30 : height=WindowHeight(hwnd)-110</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; ResizeGadget(4,,,Width_,height)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If MOV_FLAG=1 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;ResizeMovie(mov8,0,0,width_,height-30)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; endif</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Var resH=WindowHeight(hwnd)-70</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; ResizeGadget(1,,resH)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; ResizeGadget(2,,resH)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; ResizeGadget(3,,resH)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; ResizeGadget(5,,resH-30,width_)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; ResizeGadget(6,,resH)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; ResizeGadget(7,,resH)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; ResizeGadget(8,,resH)</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;If MOV_FLAG=1 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; SetTrackBarPos(5,Int(MovieGetCurrentPosition(mov8)/1000000))</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">End Sub</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">SetTimer(hwnd,1,10,Cast(TIMERPROC,@resize))</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If Event=EventClose Then Exit Do</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventGadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Select case EventNumber</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 1 : If mov8 Then stopmovie(mov8)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 2 : If mov8 Then Playmovie(mov8):SetRateMovie(mov8,1)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 3 : If mov8 Then Pausemovie(mov8)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;case 5</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; If GetAsyncKeyState(1)&lt;0 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;if mov8 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; MovieSetPositions(mov8,cast(double,getTrackBarPos(5))*1000000,GetEndPosMovie(mov8) )</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 6 : If mov8 Then SetRateMovie(mov8,GetRateMovie(mov8)-0.5)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 7 : If mov8 Then SetRateMovie(mov8,GetRateMovie(mov8)+0.5)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 8</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; #ifdef UNICODE</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Var OFR = OpenFileRequester("","C:\","Media files (*.avi, *.mp3, *.wmv, *.wav, *.mp4, *.mp2, *.mp1)|*.avi; *.mp3; *.wmv; *.wav; *.mp4; *.mp2; *.mp1|") &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; #else&nbsp;</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Var OFR = OpenFileRequester("","C:\","Media files (*.avi, *.mp3, *.wmv, *.wav, *.mp4, *.mp2, *.mp1)"+Chr(0)+"*.avi; *.mp3; *.wmv; *.wav; *.mp4; *.mp2; *.mp1"+Chr(0)) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; #EndIf</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; If OFR&lt;&gt;"" Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;If mov8 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; FreeMovie(mov8)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;mov8=loadmovie(GadgetID(4),OFR,0,0,WindowWidth(hwnd)-30,WindowHeight(hwnd)-110)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;SetTrackBarMaxPos(5,Int(GetEndPosMovie(mov8)/1000000 ))</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Playmovie(mov8):SetRateMovie(mov8,1)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;MOV_FLAG=1</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End Select</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">if mov8 then FreeMovie(mov8)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="350" height="350" alt="" style="vertical-align: text-bottom;" src="lib/libliblib17_49_00.jpeg"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

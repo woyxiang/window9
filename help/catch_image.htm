@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>Catch_Image</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">Catch_Image</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> Catch_Image(array As UByte Ptr, byval color As COLORREF=&amp;hf0f0f0) As HBITMAP</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Allows you to get a bitmap from an array with bytes. The function is used in conjunction with IncludeBinary. The IncludeBinary function binary embeds the image in the current module, and the CatchImage function extracts from it and converts it to a bitmap.</span></p>
+<p class="rvps5"><span class="rvts6">Supported formats in Windows: Jpeg, Png, Gif, Bmp, Tiff, Ico</span></p>
+<p class="rvps5"><span class="rvts6">Supported formats in Linux: jpeg, png, tiff, ico, bmp. (Actually, the number of formats may be larger. It depends on what configuration the GTK library is built with)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">array</span><span class="rvts6">&nbsp;- byte array pointer</span></p>
+<p class="rvps5"><span class="rvts21">color</span><span class="rvts6">&nbsp;- background color on which the image will be drawn. &nbsp;Used for images supporting transparency (PNG, TIFF, GIF). &nbsp;On Linux, if this option is &amp; hFF000000, then images supporting transparency are loaded with transparency; if the parameter is &amp; hFFFFFF and less, then the function behaves the same as in Windows.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Integer event</span><br/><span class="rvts18">Dim As HWND hwnd</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Includebinary("1.png",hgMem)</span><br/><span class="rvts18">hwnd=OpenWindow("",10,10,200,200) : CenterWindow(hwnd)</span><br/><span class="rvts18">ImageGadget(1,50,30,170,170,Catch_Image(hgmem))</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp;event=WaitEvent()</span><br/><span class="rvts18">&nbsp;If Event=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="183" height="162" alt="" style="vertical-align: text-bottom;" src="lib/libliblib27.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>MessageSysTrayIcon</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">MessageSysTrayIcon</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> MessageSysTrayIcon(ByVal NumberSysTray As Integer, ByVal hwnd As HWND, byRef Title As String, byRef Text As String, byval Timeout As Integer = 5000, ByVal icon As HICON = 0, ByVal TypeIcon As Integer = NIIF_INFO) As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Creates a message in the tray.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">NumberSysTray</span><span class="rvts6">&nbsp;- The number (identifier) of the system tray</span></p>
+<p class="rvps5"><span class="rvts21">hwnd</span><span class="rvts6">&nbsp;- SysTray ID window</span></p>
+<p class="rvps5"><span class="rvts21">Title</span><span class="rvts6">&nbsp;- Message header</span></p>
+<p class="rvps5"><span class="rvts21">Text</span><span class="rvts6">&nbsp;- Text</span></p>
+<p class="rvps5"><span class="rvts21">Timeout</span><span class="rvts6">&nbsp;- Message Output Delay Time</span></p>
+<p class="rvps5"><span class="rvts21">icon</span><span class="rvts6">&nbsp;-&nbsp;&nbsp;icon handle. &nbsp;If this parameter is used, the value NIIF_USER must be passed in the TypeIcon parameter</span></p>
+<p class="rvps5"><span class="rvts21">TypeIcon</span><span class="rvts6">&nbsp;- Type of icon, maybe:</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; 1. NIIF_NONE - no icon</span><br/><span class="rvts6">&nbsp; 2. NIIF_INFO - information icon</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; 3. NIIF_WARNING - warning icon</span><br/><span class="rvts6">&nbsp; 4. NIIF_ERROR - error icon</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; 5. NIIF_USER - user icon. The icon parameter must contain the handle of the icon</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim As HWND hWnd</span></p>
+<p class="rvps5"><span class="rvts18">hwnd=OpenWindow("",10,10,300,300)</span></p>
+<p class="rvps5"><span class="rvts18">AddSysTrayIcon(1,hwnd,LoadIcon(0,IDI_WINLOGO),"SYSTRAY app")</span><br/><span class="rvts18">MessageSysTrayIcon(1,hwnd,"Message", "This is a systray message.")</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var ev=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;If ev=EventClose Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Deletesystrayicon(1)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Exit do</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

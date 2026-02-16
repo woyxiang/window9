@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>CreateGpBitmapFromHBitmap</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">CreateGpBitmapFromHBitmap</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> CreateGPBitmapFromHBitmap(ByVal hBmp As HBITMAP) As Any Ptr</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Creates a Bitmap (on Windows Gdi + Bitmap, on Linux PixBuf Bitmap) from a regular bitmap (Hbitmap)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">hBmp</span><span class="rvts6">&nbsp;-bitmap handle</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows, Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var HBitmap=Create_Image(300,300) &nbsp;'create a normal bitmap&nbsp;</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ImageStartDraw(HBitmap) &nbsp; &nbsp;'start drawing</span><br/><span class="rvts18">&nbsp; &nbsp;TextDraw(30,50,"FreeBasic The Best",,&amp;hff)</span><br/><span class="rvts18">StopDraw &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ' stop drawing</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var MainGpBitmap=Create_ImageA(300,300)'create a transparent bitmap&nbsp;</span><br/><span class="rvts18">Var GpBitmap=CreateGpBitmapFromHBitmap(HBitmap)'create GDI+ bitmap from Hbitmap</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ImageStartDrawA(MainGpBitmap) &nbsp; &nbsp;'start drawing with GDI+</span><br/><span class="rvts18">ImageDrawA(GpBitmap,0,0) &nbsp; &nbsp; &nbsp; &nbsp; ' draw our opaque bitmap</span><br/><span class="rvts18">For y As Integer=0 To 300 &nbsp; &nbsp; &nbsp; &nbsp;' further in cycles replace all opaque bitmaps</span><br/><span class="rvts18">&nbsp; &nbsp;For x As Integer=0 To 300 &nbsp; &nbsp; ' transparent pixels</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If GetPixA(x,y)=&amp;hff000000 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;SetPixA(x,y,&amp;h00000000)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;Next</span><br/><span class="rvts18">Next</span><br/><span class="rvts18">StopDrawA &nbsp; &nbsp; ' stop drawing</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Save_image(HBitmap,"1.png") &nbsp; &nbsp; &nbsp; &nbsp;' save opaque bitmap</span><br/><span class="rvts18">Save_imageA(MainGpBitmap,"2.png") &nbsp;' save transparent bitmap</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Free_ImageA(GpBitmap):Free_Image(hbitmap):Free_ImageA(MainGpBitmap)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="199" height="117" alt="" style="vertical-align: text-bottom;" src="lib/libliblib68.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

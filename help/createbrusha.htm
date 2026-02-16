@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>CreateBrushA</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">CreateBrushA</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> CreateBrushA(ByVal x0 As Single=0,ByVal y0 As Single=0,ByVal x1 As Single=0,ByVal y1 As Single=0, ByVal color1 As Integer=&amp;hFF00FF00, ByVal color2 As Integer=&amp;hFF0000FF,ByVal GpImage As Any ptr=0,ByVal WrapMode As Integer=3 ) As Any Ptr</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Used to create a brush. It can then be applied to almost any graphics function (GDI + on Windows, PixBuf on Linux). &nbsp;The function can create both a texture brush (from images) and a gradient one.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">x0, y0</span><span class="rvts6"> - The starting coordinates of the gradient. Parameters are used only if GpBitmap = 0</span></p>
+<p class="rvps5"><span class="rvts21">x1, y1</span><span class="rvts6"> - End coordinates of the gradient. Parameters are used only if GpBitmap = 0</span></p>
+<p class="rvps5"><span class="rvts21">color1, color2</span><span class="rvts6"> - start and end colors of the gradient. Parameters are used only if GpBitmap = 0</span></p>
+<p class="rvps5"><span class="rvts21">GpImage</span><span class="rvts6"> - Bitmap (GDI + on Windows, PixBuf on Linux) for texture brush</span></p>
+<p class="rvps5"><span class="rvts21">WrapMode</span><span class="rvts6"> - fill mode, can be:</span></p>
+<ul style="text-indent: 0px; padding: 0; margin: 0 0 0 43px; list-style-position: outside; list-style-type: disc;">
+ <li class="rvps2"><span class="rvts6">WrapModeTile (0) - fill the area with "tiles"</span></li>
+ <li class="rvps2"><span class="rvts6">WrapModeTileFlipX (1) - fill the area with "tiles" with a reflection of the texture along the axis</span></li>
+ <li class="rvps2"><span class="rvts6">WrapModeTileFlipY (2) - fill the area with "tiles" with a reflection of the texture along the axis</span></li>
+ <li class="rvps2"><span class="rvts6">WrapModeTileFlipXY (3) - fill the area with "tiles" with a reflection of the texture along the X and Y axes</span></li>
+ <li class="rvps2"><span class="rvts6">WrapModeClamp (4) - do not fill&nbsp;</span></li>
+</ul>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Any Ptr Gpbitmap=Create_ImageA(300,170),GpCopy</span><br/><span class="rvts18">Dim As Hbitmap bmp</span><br/><span class="rvts18">Dim As HWND hw</span><br/><span class="rvts18">Dim As Any ptr brush,brush1</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">brush=CreateBrushA(1,1,120,90,&amp;hFF0F0ff0,&amp;hFF00Ff0F)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ImageStartDrawA(Gpbitmap)</span><br/><span class="rvts18">&nbsp; &nbsp;ModeDrawA(ANTIALIAS_GOOD)</span><br/><span class="rvts18">&nbsp; &nbsp;RoundDrawA(125,50,50,50,&amp;hFF00FF00,0,,brush,,10)</span><br/><span class="rvts18">&nbsp; &nbsp;GpCopy=grab_ImageA(Gpbitmap,125,50,50,50)</span><br/><span class="rvts18">&nbsp; &nbsp;brush1=CreateBrushA(,,,,,,GpCopy)</span><br/><span class="rvts18">&nbsp; &nbsp;RoundDrawA(25,25,100,100,&amp;h00000000,2,,,brush1)</span><br/><span class="rvts18">&nbsp; &nbsp;FreeBrushA(brush1)</span><br/><span class="rvts18">&nbsp; &nbsp;brush1=CreateBrushA(,,,,,,GpCopy,2)</span><br/><span class="rvts18">&nbsp; &nbsp;RoundDrawA(175,25,100,100,&amp;h00000000,2,,,brush1)</span><br/><span class="rvts18">StopDrawA</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hw=OpenWindow("GDI+",100,100,310,170)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(hw)</span><br/><span class="rvts18">bmp=CreateHBitmapFromGpBitmap(GpBitmap,&amp;hf0f0F0)</span><br/><span class="rvts18">ImageGadget(1, 0,0,300,300, bmp)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do:Loop Until WaitEvent()= eventclose</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">FreeBrushA(brush):FreeBrushA(brush1)</span><br/><span class="rvts18">Free_ImageA(Gpbitmap):Free_ImageA(GpCopy)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="307" height="168" alt="" style="vertical-align: text-bottom;" src="lib/libliblib26.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

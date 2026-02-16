@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>UTF8ToUnicode</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps18"><span class="rvts0"><span class="rvts15">UTF8ToUnicode</span></span></h1>
+<h4 class="rvps25"><span class="rvts0"><span class="rvts15">Syntax</span></span></h4>
+<p class="rvps5"><span class="rvts6">Function UTF8ToUnicode(byref sTextUtf8 As String) As Wstring Ptr</span></p>
+<h4 class="rvps25"><span class="rvts0"><span class="rvts15">Description</span></span></h4>
+<p class="rvps5"><span class="rvts6">Convert UTF8 to UNICODE. The function returns a pointer to a Unicode string (UTF-16Le (windows) or UTF-32Le (linux)). When the string is no longer required, memory should be freed using Deallocate.</span></p>
+<h4 class="rvps25"><span class="rvts0"><span class="rvts15">Options</span></span></h4>
+<p class="rvps5"><span class="rvts21">sTextUtf8</span><span class="rvts6">&nbsp;- Utf8 string to convert</span></p>
+<h4 class="rvps25"><span class="rvts0"><span class="rvts15">Platform</span></span></h4>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h4 class="rvps25"><span class="rvts0"><span class="rvts15">Example</span></span></h4>
+<p class="rvps19"><span class="rvts19">'save file in UTF8 (without BOM)</span></p>
+<p class="rvps19"><span class="rvts18">#include "window9.bi"</span></p>
+<p class="rvps19"><span class="rvts18">dim as string sUtf8 = "Текст" , sUtf8_ret</span></p>
+<p class="rvps19"><span class="rvts18">dim as wstring ptr pws</span></p>
+<p class="rvps19"><span class="rvts18">pws = UTF8ToUnicode(sUtf8)</span></p>
+<p class="rvps19"><span class="rvts18">sUtf8_ret = UnicodeToUTF8(pws)</span></p>
+<p class="rvps19"><span class="rvts18">? sUtf8 , *pws , sUtf8_ret</span></p>
+<p class="rvps19"><span class="rvts18">deallocate(pws) </span><span class="rvts19">' free memory unicode pointer</span></p>
+<p class="rvps19"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

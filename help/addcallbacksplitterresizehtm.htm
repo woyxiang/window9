@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>addcallbacksplitterresize.htm</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h3 class="rvps7"><span class="rvts0"><span class="rvts55">AddCallbackSplitterResize</span></span></h3>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts47">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts44">Sub </span><span class="rvts43">AddCallbackSplitterResize(pFunc As Any Ptr)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts47">Description</span></span></h3>
+<p class="rvps5"><span class="rvts43">The function allows you to add a callback function (CallBack) that is called when the SplitterGadget is resized. Callback function prototype: Sub any_name (w As Any Ptr , ix As Long , iy As Long , iw As Long , ih As Long). In the w parameter, the SplitterGadget handle is returned, in the ix ,iy ,iw ,ih parameters - the location and dimensions of the SplitterGadget.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts47">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">pFunc</span><span class="rvts43"> - pointer to callback function.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts47">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts43">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts47">Example</span></span></h3>
+<p class="rvps2"><span class="rvts43"><br/></span></p>
+<p class="rvps2"><span class="rvts19">' Please resize window and change position slider</span><br/><span class="rvts18">#include "window9.bi"</span><br/><span class="rvts18">Enum&nbsp;</span><br/><span class="rvts18">&nbsp; &nbsp; E_SPLITTER_GOR = 1</span><br/><span class="rvts18">&nbsp; &nbsp; E_EDIT1</span><br/><span class="rvts18">&nbsp; &nbsp; E_EDIT2&nbsp;</span><br/><span class="rvts18">End Enum</span><br/><span class="rvts18">dim as Long iOpenWindowStyle</span><br/><span class="rvts18">#ifdef __fb_win32__</span><br/><span class="rvts18">&nbsp;</span><span class="rvts19"> &nbsp; ' To reduce the flickering of gadgets on Windows you need a style of WS_CLIPCHILDREN!</span><br/><span class="rvts18">&nbsp; &nbsp; iOpenWindowStyle = WS_OVERLAPPEDWINDOW Or WS_VISIBLE Or WS_TABSTOPENABLE Or WS_CLIPCHILDREN</span><br/><span class="rvts18">&nbsp; &nbsp; Function windowproc(hwnd As HWND,msg As UINT,wParam As WPARAM,lParam As LPARAM) As Integer</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; If msg= WM_SIZE Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Resizegadget(E_SPLITTER_GOR , &nbsp;, &nbsp;, Windowclientwidth(hwnd) - 20, Windowclientheight(hwnd) - 50)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Endif</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Return 0</span><br/><span class="rvts18">&nbsp; &nbsp; End Function</span><br/><span class="rvts18">#else</span><br/><span class="rvts18">&nbsp; &nbsp; iOpenWindowStyle = WS_OVERLAPPEDWINDOW or WS_VISIBLE or WS_TABSTOPENABLE</span><br/><span class="rvts18">&nbsp; &nbsp; Sub resizeWindowSub2 Cdecl(Gwindow As GtkWidget Ptr, allocation As GdkRectangle Ptr, user_data As gpointer)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Dim As Long iW = allocation-&gt;Width-20 , iH = allocation-&gt;Height-50</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; If iW &lt; 0 Orelse iH &lt; 0 Then Exit Sub</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Resizegadget(E_SPLITTER_GOR , &nbsp;, &nbsp;, iW , iH)</span><br/><span class="rvts18">&nbsp; &nbsp; End Sub&nbsp;</span><br/><span class="rvts18">#endif</span><br/><span class="rvts18">Sub move_spl_callback (w &nbsp;As Any Ptr , iCurPos As Long )</span><br/><span class="rvts18">&nbsp; &nbsp;&nbsp;</span><br/><span class="rvts18">&nbsp; &nbsp; Setgadgettext(E_EDIT1 , "Pos =" &amp; iCurPos)</span><br/><span class="rvts18">&nbsp; &nbsp;&nbsp;</span><br/><span class="rvts18">End Sub</span><br/><span class="rvts18">Sub resize_spl_callback(w &nbsp;As Any Ptr , ix As Long , iy As Long , iw As Long , ih As Long)</span><br/><span class="rvts18">&nbsp; &nbsp;&nbsp;</span><br/><span class="rvts18">&nbsp; &nbsp; Setgadgettext(E_EDIT2 , "size = " &amp; iw &amp; "x" &amp; ih)</span><br/><span class="rvts18">&nbsp; &nbsp;&nbsp;</span><br/><span class="rvts18">End Sub</span><br/><span class="rvts18">Dim As Hwnd hwnd</span><br/><span class="rvts18">Dim As Integer Event , iPos = 290</span><br/><span class="rvts18">hwnd = Openwindow("1" , 300 , 10 , 655 , 630 , iOpenWindowStyle)</span><br/><span class="rvts18">SplitterGadget(E_SPLITTER_GOR , 10 , 10 , 635 , 580 , &nbsp;iPos , 1)</span><br/><span class="rvts18">Editorgadget(E_EDIT1 , 0 , 0 , 0 , 0 , "")</span><br/><span class="rvts18">Editorgadget(E_EDIT2 , 0 , 0 , 0 , 0 , "")</span><br/><span class="rvts18">SplitterGadgetAddGadget(E_SPLITTER_GOR , E_EDIT1 , E_EDIT2)</span><br/><span class="rvts18">AddCallbackSplitterPosition(@move_spl_callback)</span><br/><span class="rvts18">AddCallbackSplitterResize(@resize_spl_callback)</span><br/><span class="rvts18">Setgadgettext(E_EDIT1 , "Pos =" &amp; getSplitterPos(E_SPLITTER_GOR))</span><br/><span class="rvts18">#ifdef __fb_win32__</span><br/><span class="rvts18">&nbsp; &nbsp; Setwindowcallback(Cint(@windowproc()),0)</span><br/><span class="rvts18">#else</span><br/><span class="rvts19">&nbsp; &nbsp; 'for resize</span><br/><span class="rvts18">&nbsp; &nbsp; g_signal_connect(G_OBJECT(hwnd), "size-allocate", G_CALLBACK (@resizeWindowSub2), 0)</span><br/><span class="rvts19">&nbsp; &nbsp; ' crutch for GTK3</span><br/><span class="rvts18">&nbsp; &nbsp; Updateinfoxserver()</span><br/><span class="rvts18">&nbsp; &nbsp; Resizewindow(hwnd , &nbsp;, &nbsp;, 655 , 630)</span><br/><span class="rvts18">#endif</span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp; Event=Waitevent()</span><br/><span class="rvts18">&nbsp; &nbsp; Select Case Event&nbsp;</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Case Eventclose</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Exit Do</span><br/><span class="rvts18">&nbsp; &nbsp; End Select</span><br/><span class="rvts18">Loop</span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

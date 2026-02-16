@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>ExplorerListGadget</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">ExplorerListGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> ExplorerListGadget(byval gadget As long, byval x As long, byval y As long, byval w As long=400, byval h As long=300, byref szPath As String = "C:\", byval LGELocal As OptionsExplorerGadget ptr= 0) As HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">A Gadget for displaying files and folders. You can also use It to navigate through catalogs. It Is possible to install files and folders by the mask, as well as only the output of folders or files (see </span><a class="rvts24" href="FlagExplorerListGadget.htm">пример</a><span class="rvts6">).</span><br/><span class="rvts6"></span><br/><span class="rvts15">You can use these functions for the gadget:</span></p>
+<p class="rvps5"><span class="rvts6">GetExplorerListGadgetHwnd - Get the ListView</span></p>
+<p class="rvps5"><span class="rvts6">GetExplorerListGadgetPath - Get Current directory</span></p>
+<p class="rvps5"><span class="rvts6">SetExplorerListGadgetPath - Install a new catalog</span></p>
+<p class="rvps5"><span class="rvts6">SetExplorerListGadgetSort - Sort by column number. (When clicking on the desired column is sorted automychecks)</span></p>
+<p class="rvps5"><span class="rvts6">GetExplorerListGadgetCurentItem - Gets The number of the current selected item. The Item is retained until a new one is selected.</span><br/><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts15">You can also use some of the ListViewGadget functions in addition to the gadget:</span></p>
+<p class="rvps5"><span class="rvts6">SetSelectListViewItem - Set selected item to selected</span></p>
+<p class="rvps5"><span class="rvts6">SetColumnWidthListView - Set Column width</span></p>
+<p class="rvps5"><span class="rvts6">ReplaceTextColumnListView - Change The text of a column</span></p>
+<p class="rvps5"><span class="rvts6">GetSelectedCountListView - Get The number of selected items</span></p>
+<p class="rvps5"><span class="rvts6">GetTextItemListView - Get The text of the item</span></p>
+<p class="rvps5"><span class="rvts6">GetItemCountListView - Total number of items in gadget</span></p>
+<p class="rvps5"><span class="rvts6">GetColumnWidthListView - Get Column width</span><br/><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">Set the color in the gadget using function SetGadgetColor</span></p>
+<p class="rvps5"><span class="rvts6">Get the color from the gadget using function GetGadgetColor</span></p>
+<p class="rvps5"><span class="rvts6">Install the font in the gadget using function SetGadgetFont</span><br/><span class="rvts6"></span><br/><span class="rvts6">The Gadget consists of two windows. &nbsp;The ExplorerListGadget Function returns the handle of the ListView owner window. &nbsp;If You use the GadgetID function, you will also return the handle of the ListView owner window to the gadget number. &nbsp;The ListView handle can be obtained using the GetExplorerListGadgetHwnd function described above.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6">Gadget event Handling is identical to event handling </span><a class="rvts24" href="EventsintheListViewGadget.htm">ListViewGadget</a></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- ID &nbsp;Number (any natural number greater than zero, can be 1, 2, 3, 4, etc.)</span></p>
+<p class="rvps5"><span class="rvts21">x,y,w,h</span><span class="rvts6">&nbsp;- Gadget Location and sizes</span></p>
+<p class="rvps5"><span class="rvts21">szPath</span><span class="rvts6">&nbsp;- initial start directory&nbsp;</span></p>
+<p class="rvps5"><span class="rvts21">LGELoca</span><span class="rvts6">l&nbsp;- Structure for gadget settings. This Is used only on initial boot. The Structure looks like this:</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts6">Type OptionsExplorerGadget</span><br/><span class="rvts6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; szName As String*15 = "Name"</span><br/><span class="rvts6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; szSize As String*15 = "Size"</span><br/><span class="rvts6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; szType As String*15 = "Type"</span><br/><span class="rvts6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; szModified As String*15 = "Modified"</span><br/><span class="rvts6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; szCaptionError As String*15 = "Error"</span><br/><span class="rvts6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; szTextError As String*50 = "Access Denied"</span><br/><span class="rvts6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; iStyle As Integer = 0</span><br/><span class="rvts6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; iOneWidth As Integer = FB_IGNORE</span><br/><span class="rvts6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; iTwoWidth As Integer = FB_IGNORE</span><br/><span class="rvts6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; iThreeWidth As Integer = FB_IGNORE</span><br/><span class="rvts6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; iFourWidth As Integer = FB_IGNORE</span><br/><span class="rvts6">End Type</span><br/><span class="rvts6"></span><br/><span class="rvts6">szName - Name of the first gadget title</span><br/><span class="rvts6">szSize - Name of the second gadget title</span><br/><span class="rvts6">szType - Name of the third gadget title</span><br/><span class="rvts6">szModified - Name of the fourth gadget title</span><br/><span class="rvts6">szCaptionError - Message box Title when the directory logon error is displayed</span><br/><span class="rvts6">szTextError - Message box Text When a directory logon error is displayed</span><br/><span class="rvts6">iStyle - The gadget Style (one of the extended window styles. See the OpenWindow parameter Style2)</span><br/><span class="rvts6">iOneWidth - First column Size</span><br/><span class="rvts6">iTwoWidth - Second column Size</span><br/><span class="rvts6">iThreeWidth - Third column Size</span><br/><span class="rvts6">iFourWidth - Fourth Column Size</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(OpenWindow("",10,10,440,400))</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim OP As OptionsExplorerGadget</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">OP.iStyle = WS_EX_CLIENTEDGE</span><br/><span class="rvts18">OP.szName = "File"</span><br/><span class="rvts18">OP.szSize = "Size"</span><br/><span class="rvts18">OP.szType = "File Type"</span><br/><span class="rvts18">OP.szModified = "Changed"</span><br/><span class="rvts18">ExplorerListGadget(1,10,10,,,,@OP)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do:Loop Until EventClose=WaitEvent()</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="438" height="397" alt="" style="vertical-align: text-bottom;" src="lib/libliblibExplorerListGadget1.png"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

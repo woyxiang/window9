@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>TrackBarGadget</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">TrackBarGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> TrackBarGadget(ByVal gadget As long, ByVal x As Long , ByVal y As Long , ByVal w As Long, ByVal h As Long, ByVal min As Integer, ByVal max As Integer, ByVal style As Integer=1) As HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Gadget TrackBar (Slider).</span></p>
+<p class="rvps5"><span class="rvts6">To get and set TrackBarGadget values, you can use the following functions:</span></p>
+<p class="rvps5"><span class="rvts6">GetTrackBarPos and SetTrackBarPos</span></p>
+<p class="rvps5"><span class="rvts6">Set the color in the gadget using function SetGadgetColor (in Windows and Linux + GTK3 only the background; in Linux + GTK2 is not supported)</span></p>
+<p class="rvps5"><span class="rvts6">Get the color from the gadget using function GetGadgetColor (in Windows and Linux + GTK3 only the background; in Linux + GTK2 is not supported)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- ID &nbsp;Number (any natural number greater than zero, can be 1, 2, 3, 4, etc.)</span></p>
+<p class="rvps5"><span class="rvts21">x,y,w,h</span><span class="rvts6">&nbsp;- Location and measures</span></p>
+<p class="rvps5"><span class="rvts21">min</span><span class="rvts6">&nbsp;- Initial value</span></p>
+<p class="rvps5"><span class="rvts21">max</span><span class="rvts6">&nbsp;- Final value</span></p>
+<p class="rvps5"><span class="rvts21">style</span><span class="rvts6">&nbsp;- Style can be:</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts15">For Windows and Linux:</span></p>
+<p class="rvps17"><span class="rvts6">TBS_HORZ - horizontal arrangement of the Trackbar</span></p>
+<p class="rvps17"><span class="rvts6">TBS_VERT - vertical location of the Trackbar</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts15">Windows only:</span></p>
+<p class="rvps17"><span class="rvts6">TBS_TOP - the risks will be located on top (used together with the TBS_HORZ style)</span></p>
+<p class="rvps17"><span class="rvts6">TBS_BOTTOM - risks will be located below (used together with the TBS_HORZ style)</span></p>
+<p class="rvps17"><span class="rvts6">TBS_LEFT - risks will be located on the left (used together with the TBS_VERT style)</span></p>
+<p class="rvps17"><span class="rvts6">TBS_RIGHT - the risks will be located on the right (used together with the TBS_VERT style)</span></p>
+<p class="rvps17"><span class="rvts6">TBS_BOTH - risks will be located on both sides</span></p>
+<p class="rvps17"><span class="rvts6">TBS_AUTOTICKS - if this style is specified, risks are created for each possible value from the range of values ​​defined for the Trackbar</span></p>
+<p class="rvps17"><span class="rvts6">TBS_NOTICKS - risks are not displayed immediately after the creation of the Trackbar; however, you can later identify them using the TBM_SETTIC and TBM_SETTICFREQ messages, which will be discussed below</span></p>
+<p class="rvps17"><span class="rvts6">TBS_ENABLESELRANGE - the selection of a range of values ​​is possible</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">OpenWindow("",10,10,300,300)</span><br/><span class="rvts18">ButtonGadget(1,20,20,60,25,"End")</span><br/><span class="rvts18">TrackBarGadget(2,20,70,100,40,0,10)</span><br/><span class="rvts18">TextGadget(3,200,20,30,20)</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;var event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventGadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Select case EventNumber</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 2</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; SetGadgetText(3,Str(GetTrackBarPos(2)))</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 1</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; end</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End Select</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="260" height="167" alt="" style="vertical-align: text-bottom;" src="lib/libliblib10_24_5455.jpeg"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

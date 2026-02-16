@@ -1,0 +1,151 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>Create_File</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">Create_File</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> Create_File(ByRef FileName As String,ByVal flag As Integer=FILE_ATTRIBUTE_NORMAL) As HANDLE</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Creates a file to write and read, whether or not there is such a file on the disk.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">FileName</span><span class="rvts6">&nbsp;- Full path file name</span></p>
+<p class="rvps5"><span class="rvts21">flag</span><span class="rvts6">&nbsp;- Windows-only, see below</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var handle=Create_File("98765.txt")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">If handle &lt;&gt; cast(any ptr,-1) Then</span><br/><span class="rvts18">&nbsp; &nbsp;Write_Byte(handle,56)</span><br/><span class="rvts18">&nbsp; &nbsp;Write_Byte(handle,47)</span><br/><span class="rvts18">EndIf</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Close_file(handle)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">handle=Read_file("98765.txt")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">If handle &lt;&gt; cast(any ptr,-1) Then</span><br/><span class="rvts18">&nbsp; &nbsp;? Read_Byte(handle)</span><br/><span class="rvts18">EndIf</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Close_file(handle)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Sleep</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><span class="rvts6">56</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp;</span></p>
+<p class="rvps5"><span class="rvts41">Flags and file attributes.</span></p>
+<p class="rvps5"><span class="rvts6">This parameter can include any combination of file attributes. All other file attributes overwrite FILE_ATTRIBUTE_NORMAL.</span></p>
+<p class="rvps5"><span class="rvts6">When CreateFile opens the file, the file attributes are combined with existing file attributes, and ignored any requested file attributes.</span></p>
+<p class="rvps5"><span class="rvts6">The following file attributes and flags are used only for file objects, but not for other types of objects, which are created by CreateFile.&nbsp;</span><br/><span class="rvts6"></span><br/><span class="rvts6">FILE_ATTRIBUTE_ARCHIVE</span><br/><span class="rvts6"></span><br/><span class="rvts6">- The file can be archived. The application uses this attribute to mark files for backup or move.&nbsp;</span><br/><span class="rvts6"></span><br/><span class="rvts6"></span><br/><span class="rvts6">FILE_ATTRIBUTE_ENCRYPTED</span><br/><span class="rvts6"></span><br/><span class="rvts6">- File or directory is encrypted. For a file, this means that all data in the file is encrypted. For a directory, this means that encryption is applied by default for newly created files and subdirectories.</span></p>
+<p class="rvps5"><span class="rvts6">This flag has no effect if FILE_ATTRIBUTE_SYSTEM is also set.&nbsp;</span><br/><span class="rvts6"></span><br/><span class="rvts6"></span><br/><span class="rvts6">FILE_ATTRIBUTE_HIDDEN</span><br/><span class="rvts6"></span><br/><span class="rvts6">- the hidden files (hidden).&nbsp;</span><br/><span class="rvts6"></span><br/><span class="rvts6"></span><br/><span class="rvts6">FILE_ATTRIBUTE_NORMAL</span><br/><span class="rvts6"></span><br/><span class="rvts6">- The file has no other attributes set. This attribute is valid if set alone.&nbsp;</span><br/><span class="rvts6"></span><br/><span class="rvts6"></span><br/><span class="rvts6">FILE_ATTRIBUTE_NOT_CONTENT_INDEXED</span><br/><span class="rvts6"></span><br/><span class="rvts6">- The file is not indexed by the indexing service context.&nbsp;</span><br/><span class="rvts6"></span><br/><span class="rvts6"></span><br/><span class="rvts6">FILE_ATTRIBUTE_OFFLINE</span></p>
+<p class="rvps5"><span class="rvts6">- The file data is not immediately reachable. This attribute indicates that the file data has been physically moved to external storage. The application cannot arbitrarily change this attribute.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6">FILE_ATTRIBUTE_READONLY</span></p>
+<p class="rvps5"><span class="rvts6">- The file is read only. The application can read from the file, but cannot write to it, or delete it.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6">FILE_ATTRIBUTE_SYSTEM</span></p>
+<p class="rvps5"><span class="rvts6">- A file is part of or is used exclusively by the operating system.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6">FILE_ATTRIBUTE_TEMPORARY</span></p>
+<p class="rvps5"><span class="rvts6">- The file will be used for temporary storage. The file system avoids writing data back to storage if there is enough cache available, because the application deletes the temporary file after the handle is closed. In this case, the system can completely avoid data recording. Otherwise, the data is written after the descriptor is closed.</span></p>
+<p class="rvps5"><span class="rvts6">This parameter can also contain any combination of the following flags:&nbsp;</span><br/><span class="rvts6"></span><br/><span class="rvts6">FILE_FLAG_BACKUP_SEMANTICS</span><br/><span class="rvts6"></span><br/><span class="rvts6">- The file will be opened or created for a backup or restore operation. The system ensures that the calling process does not take into account the security check of the file when the process has SE_BACKUP_NAME and SE_RESTORE_NAME privileges.</span></p>
+<p class="rvps5"><span class="rvts6">You can set this flag by getting the directory handle. A directory descriptor can be passed to some functions instead of a file descriptor.</span></p>
+<p class="rvps5"><span class="rvts6">Windows Me / 98/95: This flag is not supported.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6">FILE_FLAG_DELETE_ON_CLOSE</span></p>
+<p class="rvps5"><span class="rvts6">- The system deletes the file immediately when all its descriptors are closed, given the specified descriptor and any open or copied descriptors.</span></p>
+<p class="rvps5"><span class="rvts6">If open file descriptors exist, the function call will fail, unless they (the descriptors) have the FILE_SHARE_DELETE share mode.</span></p>
+<p class="rvps5"><span class="rvts6">Consecutive open requests for a file will fail if the FILE_SHARE_DELETE share mode is not specified.&nbsp;</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6"></span><br/><span class="rvts6">FILE_FLAG_NO_BUFFERING</span><br/><span class="rvts6"></span><br/><span class="rvts6">- The system opens the file without system caching. This flag is ineffective in hard drive caching. When combined with FILE_FLAG_OVERLAPPED, the flag gives the maximum asynchronous performance because I / O does not rely on synchronous memory manager operations. However, some I / O operations take longer because the data is not stored in the cache. Also, the file metadata may still be cached. To flush metadata to disk, use the FlushFileBuffers function.</span></p>
+<p class="rvps5"><span class="rvts6">The application must meet certain conditions when working with files opened with the FILE_FLAG_NO_BUFFERING flag:</span></p>
+<p class="rvps5"><span class="rvts6">File access must begin at a byte offset within the file, which is an integer multiple of the partition's sector size.</span></p>
+<p class="rvps5"><span class="rvts6">File access must be the number of bytes, which is an integer multiple of the partition's sector size. For example, if the sector size is 512 bytes, the application may require reading and writing 512, 1024, or 2048 bytes, but not 335, 981, or 7171 bytes.</span></p>
+<p class="rvps5"><span class="rvts6">Buffer addresses for reading or writing must be sector-aligned, which means they are aligned to memory addresses that are integer multiples of the partition's sector size. Depending on the drive, this requirement may not be enforced.</span></p>
+<p class="rvps5"><span class="rvts6">One way to align buffers in integer multiples with the sector size of the partition is to use VirtualAlloc to allocate the buffers. It allocates memory that is aligned at addresses that have multiples of the operating system memory page size. Since the sizes of the memory page and the sector section are aligned the same.</span></p>
+<p class="rvps5"><span class="rvts6">An application can get the sector size of a partition by calling the GetDiskFreeSpace function.&nbsp;</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6"></span><br/><span class="rvts6">FILE_FLAG_OPEN_NO_RECALL</span><br/><span class="rvts6"></span><br/><span class="rvts6">- The file data has been requested, but it should continue to be arranged on the remote storage. This flag is for use by the remote storage system.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6">FILE_FLAG_OPEN_REPARSE_POINT</span></p>
+<p class="rvps5"><span class="rvts6">- The system interferes with obstacle points NTFS remediation behavior. This flag cannot be used with the CREATE_ALWAYS flag.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6">FILE_FLAG_OVERLAPPED</span></p>
+<p class="rvps5"><span class="rvts6">- The file will be opened or created for asynchronous I / O. When the operation is complete, the event indicated to be called in the OVERLAPPED structure is set to the signaled state. Operations that take a long time to process return ERROR_IO_PENDING.</span></p>
+<p class="rvps5"><span class="rvts6">If this flag is specified, the file can be used for simultaneous read and write operations. The system does not change the file pointer - you yourself must do this by passing the file position to the read and write functions in the OVERLAPPED structure, or update the file pointer.</span></p>
+<p class="rvps5"><span class="rvts6">If this flag is not specified, then I / O operations are serial, even if the OVERLAPPED structure is defined in the read / write calls.&nbsp;</span><br/><span class="rvts6"></span><br/><span class="rvts6"></span><br/><span class="rvts6">FILE_FLAG_POSIX_SEMANTICS</span><br/><span class="rvts6"></span><br/><span class="rvts6">- The file is accessed according to POSIX rules. This is case sensitive in file names for file systems that respect those names. Use this option with caution because creating files with this flag may not be available to applications written for MS-DOS or 16-bit Windows.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6">FILE_FLAG_RANDOM_ACCESS</span></p>
+<p class="rvps5"><span class="rvts6">- File access inconsistent. The system can use this as a hint when caching the file.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6">FILE_FLAG_SEQUENTIAL_SCAN</span></p>
+<p class="rvps5"><span class="rvts6">- The access to the file is sequential from beginning to end. The system can use this as a hint when caching the file. If the application moves the file pointer for random access, optimal caching does not occur. However, the correct operation is guaranteed.</span></p>
+<p class="rvps5"><span class="rvts6">By setting this flag, you can improve the performance of an application that reads large files sequentially.&nbsp;</span><br/><span class="rvts6"></span><br/><span class="rvts6"></span><br/><span class="rvts6">FILE_FLAG_WRITE_THROUGH</span><br/><span class="rvts6"></span><br/><span class="rvts6">- The system writes past any intermediate cache directly to disk.</span></p>
+<p class="rvps5"><span class="rvts6">If the FILE_FLAG_NO_BUFFERING flag is also set, system caching is efficient so that data is written to the system cache but flushed to disk without slowing down.</span></p>
+<p class="rvps5"><span class="rvts6">The dwFlagsAndAttributes parameter can also contain Security Qualities. When the calling application specifies the SECURITY_SQOS_PRESENT flag, the dwFlagsAndAttributes parameter can be one or more of the following values:</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6">SECURITY_ANONYMOUS</span></p>
+<p class="rvps5"><span class="rvts6">- deployed by the role of the client in the level of anonymity.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6">SECURITY_CONTEXT_TRACKING</span></p>
+<p class="rvps5"><span class="rvts6">- Security tracking mode is dynamic. If this flag is not specified, the security hunt mode is static.&nbsp;</span><br/><span class="rvts6"></span><br/><span class="rvts6"></span><br/><span class="rvts6">SECURITY_DELEGATION</span><br/><span class="rvts6"></span><br/><span class="rvts6">- Play the role of a client at the delegation level.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6">SECURITY_EFFECTIVE_ONLY</span></p>
+<p class="rvps5"><span class="rvts6">- Allow only aspects of the client's security context to be valid on the server. If you do not set this flag, all aspects of the client's security context are available.</span></p>
+<p class="rvps5"><span class="rvts6">This allows the client to restrict the groups and privileges that the server can use as the client.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6">SECURITY_IDENTIFICATION</span></p>
+<p class="rvps5"><span class="rvts6">- Play the role of the client in the authentication level.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6">SECURITY_IMPERSONATION</span></p>
+<p class="rvps5"><span class="rvts6">- Play the role of the client at the actor level.&nbsp;</span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

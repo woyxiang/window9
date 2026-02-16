@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>FtpFilePut</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">FtpFilePut</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> FtpFilePut(byval hInet As HINTERNET, ByRef LocalFile As String, ByRef RemoteFile As String, byval dwFlags As Integer = FTP_TRANSFER_TYPE_BINARY) As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">The function allows you to write a file to a remote FTP server</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">hInet</span><span class="rvts6">&nbsp;- handle returned by FtpConnect</span></p>
+<p class="rvps5"><span class="rvts21">LocalFile&nbsp;</span><span class="rvts6">- file name on local server</span></p>
+<p class="rvps5"><span class="rvts21">RemoteFile</span><span class="rvts6">&nbsp;- file name with extension to be stored on the remote server</span></p>
+<p class="rvps5"><span class="rvts21">dwFlags</span><span class="rvts6">&nbsp;- file sending type. May be:</span></p>
+<p class="rvps8"><span class="rvts6">FTP_TRANSFER_TYPE_ASCII - ASCII Submission Method</span><br/><span class="rvts6">FTP_TRANSFER_TYPE_BINARY - binary way to send</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As HINTERNET hOpen,hConnect</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hOpen = InetOpen()</span><br/><span class="rvts18">hConnect = FtpConnect(hOpen,"ftp.....","login","password")</span><br/><span class="rvts18">If hConnect&lt;&gt;0 Then</span><br/><span class="rvts18">&nbsp; &nbsp;FtpFilePut(hConnect,"D:\1.txt","1.txt")</span><br/><span class="rvts18">EndIf</span><br/><span class="rvts18">InetFreeHandle(hConnect)</span><br/><span class="rvts18">InetFreeHandle(hOpen)</span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

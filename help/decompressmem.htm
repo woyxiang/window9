@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>DeCompressMem</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">DeCompressMem</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> DeCompressMem(Byref BUF_COMPRESSED As Byte Ptr,byval SIZECOMPRESSED As Long,ByRef BUFDESTDATA As Byte Ptr) As Long</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Unzips memory compressed using the CompressMem function. Returns the size of the unpacked memory.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">BUF_COMPRESSED</span><span class="rvts6">&nbsp;- Unpacked buffer address to unpack</span></p>
+<p class="rvps5"><span class="rvts21">SIZECOMPRESSED</span><span class="rvts6">&nbsp;- Compressed Buffer Size</span></p>
+<p class="rvps5"><span class="rvts21">BUFDESTDATA</span><span class="rvts6">&nbsp;- Receiver buffer address (can be the same size as compressed, it is aligned to the desired value in the function anyway)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Byte Ptr sourse=Allocate(10000005),Dest= Allocate(10000)</span><br/><span class="rvts18">Dim As Integer sizeCompress</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">For a As Integer=1 To 10000000</span><br/><span class="rvts18">&nbsp;Poke &nbsp;sourse+a, a</span><br/><span class="rvts18">Next</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">sizeCompress=compressMem(dest,sourse,10000000)</span><br/><span class="rvts18">? sizeCompress</span><br/><span class="rvts18">? decompressMem(dest,sizeCompress,sourse)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Sleep</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">DeAllocate(sourse):DeAllocate(dest)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><span class="rvts6">39123</span><br/><span class="rvts6">10000000</span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

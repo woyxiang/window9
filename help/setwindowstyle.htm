@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>SetWindowStyle</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">SetWindowStyle</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> SetWindowStyle(byval hWin As HWND, byval Style As Integer, byval ExStyle As Bool=0, byval added As BOOL = 0) As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Allows changing window styles</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">hWin</span><span class="rvts6">&nbsp;- window handle</span></p>
+<p class="rvps5"><span class="rvts21">Style</span><span class="rvts6">&nbsp;- Window style. &nbsp;If the add is not zero, the style is added to the existing one. &nbsp;If the add is zero, a new style is recorded, erasing the old one.</span></p>
+<p class="rvps5"><span class="rvts21">ExStyle</span><span class="rvts6">&nbsp;- If the parameter is zero, then it changes </span><a class="rvts24" href="http://msdn.microsoft.com/en-us/library/windows/desktop/ms632600(v=vs.85).aspx">Usual</a><span class="rvts6">&nbsp;(&lt;-- MSDN Window Styles) window style. If the parameter is nonzero, it changes </span><a class="rvts24" href="http://msdn.microsoft.com/en-us/library/windows/desktop/ff700543(v=vs.85).aspx">Expanded</a><span class="rvts6">(&lt;-- MSDN Extended Window Styles)&nbsp; window style.</span></p>
+<p class="rvps5"><span class="rvts21">added</span><span class="rvts6">&nbsp;- the parameter on which the addition of styles depends (read the style parameter above)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As integer event,flag</span><br/><span class="rvts18">Dim As HWND hwnd</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hwnd = OpenWindow("1",300,10,100,150)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ButtonGadget(1,17,10,80,80,"Click!!!")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventClose Then End</span><br/><span class="rvts18">&nbsp; &nbsp;If event=eventgadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If eventnumber()=1 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;flag Xor=1</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;If flag Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; SetWindowStyle(hwnd,WS_VISIBLE Or WS_POPUP)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Else</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; SetWindowStyle(hwnd,WS_VISIBLE Or WS_OVERLAPPEDWINDOW)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="132" height="150" alt="" style="vertical-align: text-bottom;" src="lib/libliblib08302012143327.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

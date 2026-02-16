@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>Grab_Image</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">Grab_Image</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> Grab_Image(ByVal sourсehBmp As HBITMAP, ByVal x As Integer,ByVal y As Integer, ByVal w As Integer, ByVal h As Integer) As HBITMAP</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Allows you to get any rectangular portion of the image from the original drawing and returns its handle</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">sourсehBmp</span><span class="rvts6">&nbsp;- source image</span></p>
+<p class="rvps5"><span class="rvts21">x,y,w,h</span><span class="rvts6">&nbsp;- location and dimensions of the future image</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts50">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts50"></span><br/><span class="rvts50">Var hbitmap=Load_image("C:\WINDOWS\system32\oobe\images\merlin.gif")</span><br/><span class="rvts50">OpenWindow("",10,10,400,400)</span><br/><span class="rvts50">ImageGadget(1,10,10,100,100,hbitmap)</span><br/><span class="rvts50">Var hbitmap1=Grab_Image(hbitmap,30,30,30,30)</span><br/><span class="rvts50">ImageGadget(2,110,10,100,100,hbitmap1)</span></p>
+<p class="rvps5"><span class="rvts50"></span><br/><span class="rvts50">Do</span><br/><span class="rvts50">&nbsp; &nbsp;var ev=WaitEvent()</span><br/><span class="rvts50">&nbsp; &nbsp;If ev=EventClose Then End</span><br/><span class="rvts50">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="185" height="140" alt="" style="vertical-align: text-bottom;" src="lib/libliblib1350.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

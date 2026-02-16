@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>SetSelectTextEditorGadget</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">SetSelectTextEditorGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> SetSelectTextEditorGadget(ByVal gadget As Long, ByVal selBegin As long, ByVal selEnd As long)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts15">This function has two purposes:</span><br/><span class="rvts6">1) Sets the text selection in EditorGadget. If begin = 1 and END = -1, then all text is selected. If begin = -1 and END = -1, then the selection is removed.</span><br/><span class="rvts6">2) Sets the cursor to the required position in the editor. Examples for setting the cursor with different selBegin and selEnd:</span></p>
+<p class="rvps8"><span class="rvts51">-1, -1 =&gt; cursor to the very end of the text</span><br/><span class="rvts51">&nbsp;1,&nbsp; 0 =&gt; cursor to the very beginning of the text</span><br/><span class="rvts51">&nbsp;2,&nbsp; 1 =&gt; cursor after first letter</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- Gadget number</span></p>
+<p class="rvps5"><span class="rvts21">selBegin&nbsp;</span><span class="rvts6">- Number of the first character to be allocated</span></p>
+<p class="rvps5"><span class="rvts21">selEnd</span><span class="rvts6">&nbsp;- Number of the last character to be allocated</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As integer event</span><br/><span class="rvts18">Dim As HWND hwnd</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hwnd=OpenWindow("1",300,10,250,250)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">EditorGadget(1,10,10,200,200, "FreeBasic")</span><br/><span class="rvts18">SetSelectTextEditorGadget(1,2,4)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="184" height="95" alt="" style="vertical-align: text-bottom;" src="lib/libliblib1304.png"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

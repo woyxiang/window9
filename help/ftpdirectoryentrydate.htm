@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>FtpDirectoryEntryDate</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">FtpDirectoryEntryDate</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> FtpDirectoryEntryDate() As String</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Returns the date and time the file was written to the remote FTP server when enumerated. To use the function, you need to create a class based on FTPINFO!</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts6">None</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As HINTERNET hOpen,hConnect,hFind</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hOpen = InetOpen()</span><br/><span class="rvts18">If hOpen&lt;&gt;0 Then</span><br/><span class="rvts18">&nbsp; &nbsp;hConnect = FtpConnect(hOpen,"ftp.intel.com","anonymous","anonymous",, INTERNET_FLAG_PASSIVE)</span><br/><span class="rvts18">&nbsp; &nbsp;If hConnect&lt;&gt;0 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Dim As FTPINFO ftpinfo_ ' Create an Enumeration class</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; hFind = ftpinfo_.FtpExamineDirectory(hConnect,"", "*.*")</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If hFind Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Do</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ' Search for folders only</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; If ftpinfo_.FtpDirectoryEntryAttributes() And FILE_ATTRIBUTE_DIRECTORY &nbsp;Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Print ftpinfo_.FtpDirectoryEntryName(),_</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;ftpinfo_.FtpDirectoryEntryDate(),_</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;ftpinfo_.FtpDirectoryEntrySize()</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Loop While ftpinfo_.FtpNextDirectoryEntry(hFind)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;FtpFinishDirectory(hFind)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;InetFreeHandle(hConnect)</span><br/><span class="rvts18">&nbsp; &nbsp;InetFreeHandle(hOpen)</span><br/><span class="rvts18">&nbsp; &nbsp;sleep</span><br/><span class="rvts18">EndIf</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><span class="rvts6">Pub 16.06.2011 04:00:00 0</span><br/><span class="rvts6">images 20.01.2011 04:00:00 0</span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

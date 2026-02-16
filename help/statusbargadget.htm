@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>StatusBarGadget</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">StatusBarGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> StatusBarGadget(ByVal gadget As long, ByRef singleText As String="", ByVal style As integer=0, ByVal style2 As integer=0) As HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">The status bar gadget.</span></p>
+<p class="rvps5"><span class="rvts6">Set the color in the gadget using function SetGadgetColor (only the background and Windows only)</span></p>
+<p class="rvps5"><span class="rvts6">Get the color from the gadget using function GetGadgetColor (only the background and Windows only)</span></p>
+<p class="rvps5"><span class="rvts6">Install the font in the gadget using function SetGadgetFont</span></p>
+<p class="rvps5"><span class="rvts6">If the gadget is not divided into columns, you can set &nbsp;Change the text using SetGadgetText</span><br/><span class="rvts6">&nbsp;</span><br/><span class="rvts6">For this gadget in Windows, you can take additional information here </span><a class="rvts24" href="http://msdn.microsoft.com/en-us/library/bb760726(v=VS.85).aspx">здесь</a></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- ID &nbsp;Number (any natural number greater than zero, can be 1, 2, 3, 4, etc.)</span></p>
+<p class="rvps5"><span class="rvts21">singleText</span><span class="rvts6">&nbsp;- Initial text. &nbsp;Used for a gadget if there is only one unpartitioned column in it</span></p>
+<p class="rvps5"><span class="rvts21">style</span><span class="rvts6">&nbsp;- Style, can be:</span><br/><span class="rvts6">&nbsp; &nbsp; SBT_TOOLTIPS - the style that allows you to use ToolTip (tooltips) using the ToolTipStatusBar function</span></p>
+<p class="rvps5"><span class="rvts21">style2</span><span class="rvts6">&nbsp;- (Windows only) Extended Createwindow (API) or OpenWindow styles. &nbsp;I do not know why, but just in case put in the parameters</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim As HWND hwnd</span></p>
+<p class="rvps5"><span class="rvts18">hwnd=OpenWindow("Test",10,10,500,500) : CenterWindow(hwnd)</span><br/><span class="rvts18">StatusBarGadget(1,"StatusBarGadget")</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If Event=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="304" height="161" alt="" style="vertical-align: text-bottom;" src="lib/libliblib10_23_3233.jpeg"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>ToolBarImageButton</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">ToolBarImageButton</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> ToolBarImageButton(ByVal hwndToolBar As Integer, ByVal buttonID As Integer, ByVal ImageID As Integer, ByRef text As String="", ByVal PositionButton As Integer=-1, ByVal State As Integer=TBSTATE_ENABLED, ByVal Style As Integer=0, ByVal SizeIcon As Integer=16) As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Creates buttons with any bitmaps (images). &nbsp;On Linux, when setting the TBSTATE_CHECKED style, buttons created with this style send a click event when they are created.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">hwndToolBar</span><span class="rvts22">&nbsp;</span><span class="rvts6">- Toolbar ID (can be obtained using CreateToolBar)</span></p>
+<p class="rvps5"><span class="rvts21">buttonID</span><span class="rvts6">&nbsp;- Toolbar button ID (cannot be 0)</span></p>
+<p class="rvps5"><span class="rvts21">ImageID</span><span class="rvts6">&nbsp;- Bitmap ID (can be obtained using Load_Image, Extract_Icon, or API functions: LoadBitmap, LoadImage and in another way)</span></p>
+<p class="rvps5"><span class="rvts21">text</span><span class="rvts6">&nbsp;- any text (noby &nbsp;default)</span></p>
+<p class="rvps5"><span class="rvts21">PositionButton</span><span class="rvts6">&nbsp;- insertion position (inserted by default at the end)</span></p>
+<p class="rvps5"><span class="rvts21">State</span><span class="rvts6">&nbsp;- button state, maybe:</span></p>
+<p class="rvps8"><span class="rvts15">For Windows and Linux:</span><br/><span class="rvts6">TBSTATE_CHECKED - the button is depicted when pressed. This flag is used for latched buttons.</span><br/><span class="rvts6">TBSTATE_HIDDEN - hidden button, not displayed</span><br/><span class="rvts6">TBSTATE_INDETERMINATE - the button is grayed out</span><br/><span class="rvts6"></span><br/><span class="rvts15">Windows Only:</span><br/><span class="rvts6">TBSTATE_ENABLED - The button is in an unlocked state. If this flag is not set, the button is locked and is grayed out.</span><br/><span class="rvts6">TBSTATE_PRESSED - button is depicted when pressed</span><br/><span class="rvts6">TBSTATE_WRAP - buttons located after the one with the TBSTATE_WRAP flag are displayed on a new line. This way you can create a multi-line Toolbar. This flag can only be specified when the TBSTATE_ENABLED flag is set.</span></p>
+<p class="rvps5"><span class="rvts15"><br/></span></p>
+<p class="rvps5"><span class="rvts21">Style</span><span class="rvts6">&nbsp;- style may be:</span></p>
+<p class="rvps8"><span class="rvts15">For Windows and Linux:</span><br/><span class="rvts6">TBSTYLE_BUTTON - standard button</span><br/><span class="rvts6">TBSTYLE_CHECK - latch button. This button "sticks" when the user clicks on it. In order to return the button to its original state, you must click on it again</span><br/><span class="rvts6"></span><br/><span class="rvts15">Windows Only:</span><br/><span class="rvts6">TBSTYLE_CHECKGROUP - a button with a latch that remains pressed until another button from the same group is pressed</span><br/><span class="rvts6">TBSTYLE_GROUP - a standard button that remains pressed until another button from the same group is pressed</span></p>
+<p class="rvps5"><span class="rvts21">SizeIcon&nbsp;</span><span class="rvts6">- (windows only) The size of the icon on the button affects the overall size of the toolbar button.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Integer hwToolBar</span><br/><span class="rvts18">Dim As String sArray(10)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">var hwnd=OpenWindow("",10,10,150,100)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(hwnd)</span><br/><span class="rvts18">hwToolBar=CreateToolBar(, 256)</span><br/><span class="rvts18">For m As Integer=0 To 2</span><br/><span class="rvts18">&nbsp; &nbsp;ToolBarImageButton(hwToolBar,m+1,Cast(Integer,resize_image(Load_image(m+1 &amp; ".png"),16,16)))</span><br/><span class="rvts18">&nbsp; &nbsp;sArray(m) = "button " &amp; Str(m+1)</span><br/><span class="rvts18">&nbsp; &nbsp;ToolBarToolTip(hwnd,m+1,sArray(m))</span><br/><span class="rvts18">Next</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var ev=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;If ev=EventClose Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End</span><br/><span class="rvts18">&nbsp; &nbsp;ElseIf ev=EventGadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Select Case EventNumberToolBar</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 1 To 12</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; MessBox("","Button Number &nbsp; " &amp; EventNumberToolBar)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End Select</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="144" height="100" alt="" style="vertical-align: text-bottom;" src="lib/libliblib14401441.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

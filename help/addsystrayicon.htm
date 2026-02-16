@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>AddSysTrayIcon</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">AddSysTrayIcon</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">function</span><span class="rvts6"> AddSysTrayIcon(iNumberSysTray as integer, hwnd as hwnd, hIcon as Any ptr , sTooltip as string) as integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Sets the icon to the system tray. If the function succeeds, the return value is not 0. Note the example. It shows how SysTray events are handled on various operating systems.&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">iNumberSysTray</span><span class="rvts6"> - The number (identifier) of the system tray (must not coincide with the numbers &nbsp;identifiers of the gadgets, that is, it must be original)</span></p>
+<p class="rvps5"><span class="rvts21">hwnd</span><span class="rvts6"> - The window to which the SysTray identifier is assigned</span></p>
+<p class="rvps5"><span class="rvts21">hIcon</span><span class="rvts6"> - Handle icons. &nbsp;On Windows, the HICON type is allowed. &nbsp;On Linux, the HBITMAP type is allowed, that is, on Linux you can use an image of any format supported by Load_Image</span></p>
+<p class="rvps5"><span class="rvts21">sTooltip</span><span class="rvts6"> - Tooltip for the system tray icon&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As HWND hWnd</span><br/><span class="rvts18">Dim Shared As HMENU hmenu</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hwnd=OpenWindow("",10,10,300,300)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hmenu=CreatePopMenu()</span><br/><span class="rvts18">MenuItem(1001,hmenu,"Minimize Window")</span><br/><span class="rvts18">MenuItem(1002,hmenu,"Maximize Window")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Any Ptr icon1</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">icon1 = Load_Icon("1.ico")</span><br/><span class="rvts18">var st = AddSysTrayIcon(1,hwnd,icon1,"SYSTRAY app")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp;Var ev=WaitEvent</span><br/><span class="rvts18">&nbsp;If ev=EventClose Then</span><br/><span class="rvts18">&nbsp; Deletesystrayicon(1)</span><br/><span class="rvts18">&nbsp; End</span><br/><span class="rvts18">&nbsp;EndIf</span><br/><span class="rvts18">&nbsp;#ifdef __fb_win32__</span><br/><span class="rvts18">&nbsp;If ev=eventRbdown Then ' on windows systray and popup menu work only with signal keydown</span><br/><span class="rvts18">&nbsp; If EventNumber = 1 Then</span><br/><span class="rvts18">&nbsp; &nbsp;DisplayPopupMenu(hmenu,GlobalMouseX,GlobalMouseY )</span><br/><span class="rvts18">&nbsp;#else</span><br/><span class="rvts18">&nbsp;If ev=eventRbUp Then</span><br/><span class="rvts18">&nbsp; If EventNumber = 1 Then ' on Linux systray and popup menu work only with signal keyUp&nbsp;</span><br/><span class="rvts18">&nbsp; &nbsp;DisplayPopupMenu(hmenu,,, Cast(Any Ptr,st) )</span><br/><span class="rvts18">&nbsp;#endif</span><br/><span class="rvts18">&nbsp; EndIf</span><br/><span class="rvts18">&nbsp;EndIf</span><br/><span class="rvts18">&nbsp;If ev=EventMenu Then</span><br/><span class="rvts18">&nbsp; If EventNumber=1001 Then</span><br/><span class="rvts18">&nbsp; &nbsp;HideWindow(hwnd,1)</span><br/><span class="rvts18">&nbsp; ElseIf EventNumber=1002 Then</span><br/><span class="rvts18">&nbsp; &nbsp;HideWindow(hwnd,0)</span><br/><span class="rvts18">&nbsp; EndIf</span><br/><span class="rvts18">&nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="130" height="40" alt="" style="vertical-align: text-bottom;" src="lib/libliblib1367.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

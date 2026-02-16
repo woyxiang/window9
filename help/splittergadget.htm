@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>Splitter Gadget</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><span class="rvts0"><span class="rvts45">SplitterGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts47">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts44">Function</span><span class="rvts43"> SplitterGadget(iGadget As Long , iX As Long , iY As Long , iWidth As Long , iHeight As Long, iPos As Long , iStyle As Long = 0) As HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts47">Description</span></span></h3>
+<p class="rvps5"><span class="rvts43">Creates a separator for gadgets (Splitter). The order in which child gadgets are created in the SplitterGadget must be respected depending on the hierarchy. The SplitterGadget only monitors the size of its two child gadgets, which means that if you install a container (ContainerGadget) with nested gadgets in the SplitterGadget, you must manually monitor its size. On the Linux GTK3 subsystem, Splitter doesn't work as well as in GTK2, especially with Splitter nested gadgets. Something is broken in GTK3... In windows and linux+GTK2 child gadgets size is adjusted automatically. Unfortunately GTK3 will have to do some things manually. In GTK3, if you don't use crutches, which I did in all of the examples, some of the sliders will stop working. I was not able to achieve automatism in GTK3 for nested Splitters. However, all examples in this help file I made with GTK3 in mind, so you can see how I solved some problems. Below are 2 examples, please study them carefully. On Windows systems, it is desirable to use WS_CLIPCHILDREN style for the main window to reduce flickering (all examples are made with that style). Some properties (HANDLEPAN , POSITIONPAN , STYLEPAN , SPLITTERMOVE , GADGET1 , GADGET2 , gad1 , gad2 , ngad1 , ngad2 , ORI , position_prev_V , position_prev_H) are reserved in Splitter implementation, so you cannot use them for SetWindowProperty function with Splitter window. If you want to remove the SplitterGadget , remember to remove the child gadgets before doing so.</span></p>
+<p class="rvps5"><span class="rvts43"><br/></span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts47">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">iGadget</span><span class="rvts43"> - gadget id</span></p>
+<p class="rvps5"><span class="rvts21">iX , iY , iWidth , iHeght</span><span class="rvts43"> - location and dimensions</span></p>
+<p class="rvps5"><span class="rvts21">iPos</span><span class="rvts43"> - initial slider position</span></p>
+<p class="rvps5"><span class="rvts21">iStyle</span><span class="rvts43"> - 0 - vertical Splitter, 1 - horizontal Splitter</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts47">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts43">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts47">Example № 1</span></span></h3>
+<p class="rvps2"><span class="rvts18">#include "window9.bi"</span><br/><span class="rvts18">Enum&nbsp;</span><br/><span class="rvts18">&nbsp; &nbsp; E_SPLITTER_GOR = 1</span><br/><span class="rvts18">&nbsp; &nbsp; E_EDIT1</span><br/><span class="rvts18">&nbsp; &nbsp; E_EDIT2&nbsp;</span><br/><span class="rvts18">End Enum</span><br/><span class="rvts18">dim as Long iOpenWindowStyle</span><br/><span class="rvts18">Dim As Hwnd hwnd</span><br/><span class="rvts18">Dim As Integer Event , iPos = 290</span><br/><span class="rvts18">#ifdef __FB_WIN32__</span><br/><span class="rvts18">&nbsp;</span><span class="rvts19"> &nbsp; ' To reduce the flickering of gadgets on Windows you need a style of WS_CLIPCHILDREN!</span><br/><span class="rvts18">&nbsp; &nbsp; iOpenWindowStyle = WS_OVERLAPPEDWINDOW Or WS_VISIBLE Or WS_TABSTOPENABLE Or WS_CLIPCHILDREN</span><br/><span class="rvts18">&nbsp; &nbsp; Function windowproc(hwnd As HWND,msg As UINT,wParam As WPARAM,lParam As LPARAM) As Integer</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; If msg= WM_SIZE Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Resizegadget(E_SPLITTER_GOR , &nbsp;, &nbsp;, Windowclientwidth(hwnd) - 20, Windowclientheight(hwnd) - 50)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Endif</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Return 0</span><br/><span class="rvts18">&nbsp; &nbsp; End Function</span><br/><span class="rvts18">#else</span><br/><span class="rvts18">&nbsp; &nbsp; iOpenWindowStyle = WS_OVERLAPPEDWINDOW Or WS_VISIBLE Or WS_TABSTOPENABLE</span><br/><span class="rvts18">&nbsp; &nbsp; Sub resizeWindowSub2 Cdecl(Gwindow As GtkWidget Ptr, allocation As GdkRectangle Ptr, user_data As gpointer)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Dim As Long iW = allocation-&gt;Width-20 , iH = allocation-&gt;Height-50</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; If iW &lt; 0 Orelse iH &lt; 0 Then Exit Sub</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Resizegadget(E_SPLITTER_GOR , &nbsp;, &nbsp;, iW , iH)</span><br/><span class="rvts18">&nbsp; &nbsp; End Sub&nbsp;</span><br/><span class="rvts18">#EndIf</span><br/><span class="rvts18">hwnd = Openwindow("1" , 300 , 10 , 655 , 630 , iOpenWindowStyle )</span><br/><span class="rvts18">SplitterGadget(E_SPLITTER_GOR , 10 , 10 , 635 , 580 , &nbsp;iPos , 1)</span><br/><span class="rvts18">Editorgadget(E_EDIT1 , 0 , 0 , 0 , 0 , "editor1")</span><br/><span class="rvts18">Editorgadget(E_EDIT2 , 0 , 0 , 0 , 0 , "editor2")</span><br/><span class="rvts18">SplitterGadgetAddGadget(E_SPLITTER_GOR , E_EDIT1 , E_EDIT2)</span><br/><span class="rvts18">#ifdef __FB_WIN32__</span><br/><span class="rvts18">&nbsp; &nbsp; Setwindowcallback(Cint(@windowproc()),0)</span><br/><span class="rvts18">#else</span><br/><span class="rvts19">&nbsp; &nbsp; 'for resize</span><br/><span class="rvts18">&nbsp; &nbsp; g_signal_connect(G_OBJECT(hwnd), "size-allocate", G_CALLBACK (@resizeWindowSub2), 0)</span><br/><span class="rvts18">&nbsp;</span><span class="rvts19"> &nbsp; ' crutch for GTK3</span><br/><span class="rvts18">&nbsp; &nbsp; Updateinfoxserver()</span><br/><span class="rvts18">&nbsp; &nbsp; Resizewindow(hwnd , &nbsp;, &nbsp;, 655 , 630)</span><br/><span class="rvts18">#EndIf</span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp; Event=Waitevent()</span><br/><span class="rvts18">&nbsp; &nbsp; Select Case Event&nbsp;</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Case Eventclose</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Exit Do</span><br/><span class="rvts18">&nbsp; &nbsp; End Select</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts47">Result</span></span></h3>
+<p class="rvps5"><img width="223" height="214" alt="" style="padding : 1px;" src="lib/splittergadget.png"></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts47">Example № 2</span></span></h3>
+<p class="rvps2"><span class="rvts18">#include "window9.bi"</span><br/><span class="rvts18">Enum</span><br/><span class="rvts18">&nbsp; &nbsp; E_SPLITTER_GOR = 1</span><br/><span class="rvts18">&nbsp; &nbsp; E_SPLITTER_VERT</span><br/><span class="rvts18">&nbsp; &nbsp; E_EDIT1</span><br/><span class="rvts18">&nbsp; &nbsp; E_EDIT2</span><br/><span class="rvts18">&nbsp; &nbsp; E_LIST</span><br/><span class="rvts18">End Enum</span><br/><span class="rvts18">Dim As Hwnd hwnd</span><br/><span class="rvts18">Dim As Integer Event , iPos = 290</span><br/><span class="rvts18">dim as Long iOpenWindowStyle , iExStyleListBox</span><br/><span class="rvts18">#ifdef __FB_WIN32__</span><br/><span class="rvts19">&nbsp; &nbsp; ' To reduce the flickering of gadgets on Windows you need a style of WS_CLIPCHILDREN!</span><br/><span class="rvts18">&nbsp; &nbsp; iOpenWindowStyle = WS_OVERLAPPEDWINDOW Or WS_VISIBLE Or WS_TABSTOPENABLE Or WS_CLIPCHILDREN</span><br/><span class="rvts18">&nbsp; &nbsp; iExStyleListBox = WS_EX_CLIENTEDGE</span><br/><span class="rvts18">&nbsp; &nbsp; Function windowproc(hwnd As HWND,msg As UINT,wParam As WPARAM,lParam As LPARAM) As Integer</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; If msg= WM_SIZE Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Resizegadget(E_SPLITTER_GOR , &nbsp;, &nbsp;, Windowclientwidth(hwnd) - 20, Windowclientheight(hwnd) - 50)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Endif</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Return 0</span><br/><span class="rvts18">&nbsp; &nbsp; End Function</span><br/><span class="rvts18">#else</span><br/><span class="rvts18">&nbsp; &nbsp; iOpenWindowStyle = WS_OVERLAPPEDWINDOW Or WS_VISIBLE Or WS_TABSTOPENABLE</span><br/><span class="rvts18">&nbsp; &nbsp; Sub resizeWindowSub2 Cdecl(Gwindow As GtkWidget Ptr, allocation As GdkRectangle Ptr, user_data As gpointer)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Dim As Long iW = allocation-&gt;Width-20 , iH = allocation-&gt;Height-50</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; If iW &lt; 0 Orelse iH &lt; 0 Then Exit Sub</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Resizegadget(E_SPLITTER_GOR , &nbsp;, &nbsp;, iW , iH)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; #ifdef __USE_GTK3__ &nbsp;</span><span class="rvts19"> &nbsp;' crutch for GTK3</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Resizegadget(E_SPLITTER_VERT , &nbsp;, &nbsp;, &nbsp;, iH)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Resizegadget(E_LIST , &nbsp;, &nbsp;, &nbsp;, iH)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; #endif</span><br/><span class="rvts18">&nbsp; &nbsp; End Sub&nbsp;</span><br/><span class="rvts18">#EndIf</span><br/><span class="rvts18">hwnd = Openwindow("1" , 300 , 10 , 455 , 630 , iOpenWindowStyle)</span><br/><span class="rvts18">SplitterGadget(E_SPLITTER_GOR , 10 , 10 , 435 , 580 , &nbsp;iPos , 1)</span><br/><span class="rvts18">SplitterGadget(E_SPLITTER_VERT , 0 , 0 , 200 , 580 , &nbsp;iPos)</span><br/><span class="rvts18">Editorgadget(E_EDIT1 , 0 , 0 , 0 , 0 , "editor1")</span><br/><span class="rvts18">Editorgadget(E_EDIT2 , 0 , 0 , 0 , 0 , "editor2")</span><br/><span class="rvts18">Usegadgetlist(Gadgetid(E_SPLITTER_GOR))</span><br/><span class="rvts18">Listboxgadget(E_LIST , 0 , 0 , 0 , 0 , &nbsp;, iExStyleListBox)</span><br/><span class="rvts18">Addlistboxitem(E_LIST,"1 String")</span><br/><span class="rvts18">Addlistboxitem(E_LIST,"2 String")</span><br/><span class="rvts18">SplitterGadgetAddGadget(E_SPLITTER_VERT , E_EDIT1 , E_EDIT2)</span><br/><span class="rvts18">SplitterGadgetAddGadget(E_SPLITTER_GOR , E_SPLITTER_VERT,E_LIST)</span><br/><span class="rvts18">#ifdef __FB_WIN32__</span><br/><span class="rvts18">&nbsp; &nbsp; Setwindowcallback(Cint(@windowproc()),0)</span><br/><span class="rvts18">#else</span><br/><span class="rvts18">&nbsp; &nbsp; g_signal_connect(G_OBJECT(hwnd), "size-allocate", G_CALLBACK (@resizeWindowSub2), 0)</span><br/><span class="rvts19">&nbsp; &nbsp; ' crutch for GTK3</span><br/><span class="rvts18">&nbsp; &nbsp; Updateinfoxserver()</span><br/><span class="rvts18">&nbsp; &nbsp; Resizewindow(hwnd , &nbsp;, &nbsp;, 455 , 630)</span><br/><span class="rvts18">#endif</span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp; Event=Waitevent()</span><br/><span class="rvts18">&nbsp; &nbsp; Select Case Event</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Case Eventclose</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Exit Do</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Case Eventsize</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; #ifdef __USE_GTK3__ ' crutch for GTK3</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Static As Long iWOld , ihOld</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Dim As Long iW = Windowclientwidth(hwnd) - 20, iH = Windowclientheight(hwnd) - 50</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; If iWOld &lt;&gt; iW Orelse iHOld &lt;&gt; iH Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; iWOld = iW&nbsp;</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ihOld = iH</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; If Gadgetid(E_SPLITTER_GOR) Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Resizegadget(E_SPLITTER_GOR , 10 , 10 , , )</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Endif</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Endif</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; #endif</span><br/><span class="rvts18">&nbsp; &nbsp; End Select</span><br/><span class="rvts18">Loop</span></p>
+<p class="rvps2"><span class="rvts18"><br/></span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts54">Result</span></span></h3>
+<p class="rvps5"><img width="245" height="273" alt="" style="padding : 1px;" src="lib/splittergadget2.png"><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

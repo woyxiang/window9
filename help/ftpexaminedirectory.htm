@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>FtpExamineDirectory</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">FtpExamineDirectory</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> FtpExamineDirectory(ByVal hConnect As HINTERNET, ByRef DirectoryName As String, ByRef Pattern As String, byval dwFlags As Integer = 0) As HINTERNET</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Initializes a directory for searching (listing) files on a remote FTP server. Returns the search handle, which is later used by other functions. To use the function, you need to create a class based on FTPINFO!</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">hConnect</span><span class="rvts6">&nbsp;- handle returned by FtpConnect</span></p>
+<p class="rvps5"><span class="rvts21">DirectoryName</span><span class="rvts6">&nbsp;- Directory name for search (enumeration)</span></p>
+<p class="rvps5"><span class="rvts21">Pattern&nbsp;</span><span class="rvts6">- sets file mask for directory listing. So if *. * Is specified, then all files, including directories, will be listed. If * .txt * is specified, only .txt files will be listed</span></p>
+<p class="rvps5"><span class="rvts21">dwFlags</span><span class="rvts6">&nbsp;- file record type. May be:</span></p>
+<p class="rvps8"><span class="rvts6">INTERNET_FLAG_DONT_CACHE - do not use cache</span><br/><span class="rvts6">INTERNET_FLAG_HYPERLINK - force update an item from the network.</span><br/><span class="rvts6">INTERNET_FLAG_NEED_FILE - a temporary file will be created if the file cannot be cached.</span><br/><span class="rvts6">INTERNET_FLAG_RELOAD - request for a file, object or directory from the server, not from the cache</span><br/><span class="rvts6">INTERNET_FLAG_RESYNCHRONIZE - FTP resources will be reloaded if the resource has been changed since the last boot</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As HINTERNET hOpen,hConnect,hFind</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hOpen = InetOpen()</span><br/><span class="rvts18">If hOpen&lt;&gt;0 Then</span><br/><span class="rvts18">&nbsp; &nbsp;hConnect = FtpConnect(hOpen,"ftp.intel.com","anonymous","anonymous",,INTERNET_FLAG_PASSIVE)</span><br/><span class="rvts18">&nbsp; &nbsp;If hConnect&lt;&gt;0 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Dim As FTPINFO ftpinfo_ ' Create an Enumeration class</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; hFind = ftpinfo_.FtpExamineDirectory(hConnect,"", "*.*")</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If hFind Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Do</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ' Search only for folders</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; If ftpinfo_.FtpDirectoryEntryAttributes() And FILE_ATTRIBUTE_DIRECTORY &nbsp;Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Print ftpinfo_.FtpDirectoryEntryName(),_</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;ftpinfo_.FtpDirectoryEntryDate(),_</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;ftpinfo_.FtpDirectoryEntrySize()</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Loop While ftpinfo_.FtpNextDirectoryEntry(hFind)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;FtpFinishDirectory(hFind)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;InetFreeHandle(hConnect)</span><br/><span class="rvts18">&nbsp; &nbsp;InetFreeHandle(hOpen)</span><br/><span class="rvts18">&nbsp; &nbsp;sleep</span><br/><span class="rvts18">EndIf</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><span class="rvts6">Pub 16.06.2011 04:00:00 0</span><br/><span class="rvts6">images 20.01.2011 04:00:00 0</span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

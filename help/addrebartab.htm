@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>AddRebarTab</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">AddRebarTab</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Declare Function</span><span class="rvts6"> AddRebarTab(ByVal gadget As Long, ByVal GadgetChild As Long, ByVal IDinNumber As Integer = 0, ByRef string_ As String = "", ByVal pos_ As Integer = -1, ByVal x As Integer = 100, ByVal MinX As Integer = 0, ByVal MinY As Integer = 20, ByVal Mask As Integer = RBBIM_STYLE Or RBBIM_CHILD Or RBBIM_CHILDSIZE Or RBBIM_SIZE Or RBBIM_TEXT Or RBBIM_ID, ByVal Style As Integer = RBBS_CHILDEDGE Or RBBS_GRIPPERALWAYS) As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Adds a tab to the RebarGadget.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- RebarGadget Gadget Number (any natural number can be 1, 2, 3, 4, etc.)</span></p>
+<p class="rvps5"><span class="rvts21">GadgetChild</span><span class="rvts6">&nbsp;- Number of the gadget to be placed in the</span></p>
+<p class="rvps5"><span class="rvts21">IDinNumber&nbsp;</span><span class="rvts6">- Identifier (not handle) of the tab (needed for the IDinIndexRebarGadget function)</span></p>
+<p class="rvps5"><span class="rvts21">string_</span><span class="rvts6">&nbsp;- Any row in the tab header</span></p>
+<p class="rvps5"><span class="rvts21">pos_</span><span class="rvts6">&nbsp;- Insertion position. (If -1 to end, if 0 to start)</span></p>
+<p class="rvps5"><span class="rvts21">x</span><span class="rvts6">&nbsp;- Real width of the tab (can not be less than MinX)</span></p>
+<p class="rvps5"><span class="rvts21">MinX</span><span class="rvts6">&nbsp;- Minimum tab width</span></p>
+<p class="rvps5"><span class="rvts21">MinY</span><span class="rvts6">&nbsp;- Minimum height of the tab</span></p>
+<p class="rvps5"><span class="rvts21">Mask</span><span class="rvts6">&nbsp;- Mask to set tab attributes. Information in English on all masks can be found here </span><a class="rvts24" href="http://msdn.microsoft.com/en-us/library/bb774393(v=VS.85).aspx">ЗДЕСЬ</a></p>
+<p class="rvps5"><span class="rvts21">Style</span><span class="rvts6">&nbsp;- Style tab. &nbsp;Descriptions in English of all styles can be found here </span><a class="rvts24" href="http://msdn.microsoft.com/en-us/library/bb774393(v=VS.85).aspx">Here</a></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim As Integer event</span><br/><span class="rvts18">Dim as HWND hwnd</span></p>
+<p class="rvps5"><span class="rvts18">hwnd=OpenWindow("Hello",10,10,300,300) : CenterWindow(hwnd)</span></p>
+<p class="rvps5"><span class="rvts18">TextGadget(1,10,10,100,20,"Text")</span><br/><span class="rvts18">ButtonGadget(2,10,10,100,20,"Button")</span><br/><span class="rvts18">RebarGadget(3)</span><br/><span class="rvts18">AddRebarTab(3,2)</span><br/><span class="rvts18">AddRebarTab(3,1)</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If Event=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="298" height="300" alt="" style="vertical-align: text-bottom;" src="lib/libliblib16_23_034.jpeg"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

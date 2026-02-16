@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>BoxDraw</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">BoxDraw</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> BoxDraw(ByVal x As Long,ByVal y As Long,ByVal w As Long,ByVal h As Long,ByVal ColorPen As Long=0,ByVal ColorBk As Long=0,ByVal widthPen As Long=0,ByVal StylePen As Long=PS_SOLID, ByVal AlPHAPARAM As Long=255) As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Used to draw rectangles</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">x</span><span class="rvts6"> - X-axis location</span></p>
+<p class="rvps5"><span class="rvts21">y</span><span class="rvts6"> - location along the Y axis</span></p>
+<p class="rvps5"><span class="rvts21">w</span><span class="rvts6"> - the width of the rectangle</span></p>
+<p class="rvps5"><span class="rvts21">h</span><span class="rvts6"> - the height of the rectangle</span></p>
+<p class="rvps5"><span class="rvts21">ColorPen</span><span class="rvts6"> - the color of the border of the rectangle</span></p>
+<p class="rvps5"><span class="rvts21">ColorBk</span><span class="rvts6"> - the fill color of the rectangle (if the value is -1, then the transparent color)</span></p>
+<p class="rvps5"><span class="rvts21">widthPen</span><span class="rvts6"> - the width of the border pen</span></p>
+<p class="rvps5"><span class="rvts21">StylePen</span><span class="rvts6"> - The style of the border, maybe:</span></p>
+<ol style="text-indent: 0px; padding: 0; margin: 0 0 0 58px; list-style-position: outside;">
+ <li class="rvps2"><span class="rvts6">PS_SOLID - Solid border.</span></li>
+ <li class="rvps2"><span class="rvts6">PS_DASH - Dash border. This style is valid only when the border pen width is one or less, in device units (pixels).</span></li>
+ <li class="rvps2"><span class="rvts6">PS_DOT - Dotted border. This style is valid only if the border pen width is one or less, in device units (pixels).</span></li>
+ <li class="rvps2"><span class="rvts6">PS_DASHDOT - The style has alternating dashes and dots. This style is valid only when the border pen width is one or less, in device units (pixels).</span></li>
+ <li class="rvps2"><span class="rvts6">PS_DASHDOTDOT - The style has alternating dashes and double dots. This style is valid only when the border pen width is one or less, in device units (pixels).</span></li>
+ <li class="rvps2"><span class="rvts6">PS_NULL - the border is invisible.</span></li>
+ <li class="rvps2"><span class="rvts6">PS_INSIDEFRAME (Windows only) - Solid border. When this style is used in any GDI drawing function, the shape is shrunk to fit completely within the bounding rectangle, taking into account the thickness of the pen. This only applies to geometry pens.</span></li>
+</ol>
+<p class="rvps5"><span class="rvts21">AlPHAPARAM</span><span class="rvts6"> - The degree of transparency (from 0 to 255)&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Var hwnd=OpenWindow("",100,100,300,300)</span></p>
+<p class="rvps5"><span class="rvts18">UpdateInfoXserver()</span></p>
+<p class="rvps5"><span class="rvts18">WindowStartDraw(hwnd)&nbsp;</span><br/><span class="rvts18">&nbsp; BoxDraw(40,40,200,200,255,255)&nbsp;</span><br/><span class="rvts18">&nbsp; BoxDraw(65,65,150,150,50000,50000)&nbsp;</span><br/><span class="rvts18">StopDraw&nbsp;</span></p>
+<p class="rvps5"><span class="rvts18">Do : Loop until WaitEvent= EventClose</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="300" height="300" alt="" style="vertical-align: text-bottom;" src="lib/libliblib08_09_34.jpeg"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps2"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

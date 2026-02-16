@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>RenameDir</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">RenameDir</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">sub</span><span class="rvts6"> RenameDir(ByRef SourseDirName As String,ByRef NewDirName As String, ByVal flag As Integer=0)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Renames directory or file</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">SourseDirName</span><span class="rvts6">&nbsp;- original directory or file name</span></p>
+<p class="rvps5"><span class="rvts21">NewDirName</span><span class="rvts6">&nbsp;- new directory name</span></p>
+<p class="rvps5"><span class="rvts21">flag</span><span class="rvts6">&nbsp;- (windows only) flag, can be:</span></p>
+<p class="rvps8"><span class="rvts6">FOF_ALLOWUNDO - If possible, saves information for the UnDo capability.</span></p>
+<p class="rvps8"><span class="rvts6">FOF_CONFIRMMOUSE - Not implemented.</span></p>
+<p class="rvps8"><span class="rvts6">FOF_FILESONLY - If *. * Is set in the pFrom field, then the operation will be performed only with files.</span></p>
+<p class="rvps8"><span class="rvts6">FOF_MULTIDESTFILES - Indicates that each source file has its own destination directory in the pFrom field.</span></p>
+<p class="rvps8"><span class="rvts6">FOF_NOCONFIRMATION - Answers "yes to all" to all requests during the operation.</span></p>
+<p class="rvps8"><span class="rvts6">FOF_NOCONFIRMMKDIR - Does not confirm the creation of a new directory if the operation requires it to be created.</span></p>
+<p class="rvps8"><span class="rvts6">FOF_RENAMEONCOLLISION - If a file with the given name already exists, a file is created with the name "Copy #N of ..."</span></p>
+<p class="rvps8"><span class="rvts6">FOF_SILENT - Do not show a dialog with a progress indicator.</span></p>
+<p class="rvps8"><span class="rvts6">FOF_SIMPLEPROGRESS - Show a dialog with a progress indicator, but do not show file names.</span></p>
+<p class="rvps8"><span class="rvts6">FOF_WANTMAPPINGHANDLE - Contributes the hNameMappings element. The handle must be freed by the SHFreeNameMappings function.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">RenameDir("C:\33","C:\66")</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

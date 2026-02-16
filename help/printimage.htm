@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>PrintImage</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">PrintImage</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> PrintImage(ByVal bitmap As HBITMAP,ByVal x As Integer, ByVal y As Integer)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Prints a bitmap (image). &nbsp;The function is in the window9 namespace</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">bitmap</span><span class="rvts6">&nbsp;- Image handle, can be obtained for example using Load_Image</span></p>
+<p class="rvps5"><span class="rvts21">x, y</span><span class="rvts15">&nbsp;</span><span class="rvts6">- top left corner coordinates</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Using window9</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim Po As SinglePoint</span><br/><span class="rvts18">Dim As Integer X,Y,L</span><br/><span class="rvts18">Dim As Hbitmap hbmp=Create_Image(300,200)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ImageStartDraw(hbmp) </span><span class="rvts19">'Start drawing</span><br/><span class="rvts18">&nbsp; &nbsp;CircleDraw(100,100,100,,255)</span><br/><span class="rvts18">&nbsp; &nbsp;CircleDraw(200,100,100,,&amp;hff0000,,,100)</span><br/><span class="rvts18">&nbsp; &nbsp;BoxDraw(100,15,100,170,&amp;hffffff,&amp;hffffff,,,100)</span><br/><span class="rvts18">&nbsp; &nbsp;FillRectDraw(260,30,&amp;hff0000)</span><br/><span class="rvts18">&nbsp; &nbsp;FillRectDraw(5,5,&amp;h00ff00)</span><br/><span class="rvts18">StopDraw </span><span class="rvts19">'Stop drawing</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">StartPrinter(@Po)</span><br/><span class="rvts18">&nbsp; window9.PageStart()</span><br/><span class="rvts18">&nbsp; FontPrinter()</span><br/><span class="rvts18">&nbsp; GetRealSize(X,Y)</span><br/><span class="rvts18">&nbsp; L=X/Po.x</span><br/><span class="rvts18">&nbsp; PrintText("Drawing with transparency and printing",,30,,,DT_CENTER)</span><br/><span class="rvts18">&nbsp; PrintImage(Hbmp,(L-300)/2,100)</span><br/><span class="rvts18">&nbsp; window9.PageEnd()</span><br/><span class="rvts18">StopPrinter()</span></p>
+<p class="rvps5"><span class="rvts18"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

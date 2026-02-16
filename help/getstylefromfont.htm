@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>GetStyleFromFont</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps18"><span class="rvts0"><span class="rvts11">GetStyleFromFont</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> GetStyleFromFont(font As Integer, iStyle As Long) As Long</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Returns a value other than zero if the appropriate font style is set</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">font</span><span class="rvts6"> - handle font</span></p>
+<p class="rvps5"><span class="rvts21">iStyle</span><span class="rvts6"> - A parameter that specifies the return value can be:</span></p>
+<p class="rvps8"><span class="rvts6">1 - bold {bold} - if it returns 1, then the style is set</span><br/><span class="rvts6">2 - Italic {italic} - if it returns 1, then the style is set</span><br/><span class="rvts6">3 - underline {underlined} (Windows only) - if returns 1, then the style is set</span><br/><span class="rvts6">4 - strikeout {Crossed out} (Windows only) - if returns 1, then the style is set</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps19"><span class="rvts18">#include "window9.bi"</span></p>
+<p class="rvps19"><span class="rvts18"><br/></span></p>
+<p class="rvps19"><span class="rvts18">dim as Integer font = Loadfont("Arial" , 36 , , 1 , 1)</span></p>
+<p class="rvps19"><span class="rvts18"><br/></span></p>
+<p class="rvps19"><span class="rvts18">? GetNameFromFont(font) 'name</span></p>
+<p class="rvps19"><span class="rvts18">? GetSizeFromFont(font) 'Size</span></p>
+<p class="rvps19"><span class="rvts18">? GetStyleFromFont(font,1) ' is Bold?</span></p>
+<p class="rvps19"><span class="rvts18">? GetStyleFromFont(font,2) ' is Italic?</span></p>
+<p class="rvps19"><span class="rvts18"><br/></span></p>
+<p class="rvps19"><span class="rvts18">FreeFont(font)</span></p>
+<p class="rvps19"><span class="rvts18"><br/></span></p>
+<p class="rvps19"><span class="rvts18">sleep (3000)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps20"><span class="rvts6">Arial</span><br/><span class="rvts6">36</span><br/><span class="rvts6">1</span><br/><span class="rvts6">1</span></p>
+<p class="rvps20"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

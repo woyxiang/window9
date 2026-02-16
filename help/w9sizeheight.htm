@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>w9SizeHeight</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<p class="rvps2"><span class="rvts40">w9SizeHeight</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps2"><span class="rvts15">Function</span><span class="rvts6"> w9SizeHeight() As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps2"><span class="rvts6">The function displays the result of resizing the window by height</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps2"><span class="rvts6">None</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps2"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps2"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps2"><span class="rvts18"></span><br/><span class="rvts18">Dim As hwnd hwnd</span></p>
+<p class="rvps2"><span class="rvts18"></span><br/><span class="rvts18">hwnd=OpenWindow("",10,10,200,200)</span></p>
+<p class="rvps2"><span class="rvts18"></span><br/><span class="rvts18">TextGadget(1,10,10,150,30,"Resize the window. ")</span></p>
+<p class="rvps2"><span class="rvts18"></span><br/><span class="rvts18">function rr() As Integer</span></p>
+<p class="rvps15"><span class="rvts18">Static As Integer aa,bb</span><br/><span class="rvts18">If aa &lt;&gt; w9SizeWidth Or bb&lt;&gt;w9SizeHeight then</span></p>
+<p class="rvps16"><span class="rvts18">? w9SizeWidth &amp; " " &amp; w9SizeHeight</span><br/><span class="rvts18">aa=w9SizeWidth</span><br/><span class="rvts18">bb=w9SizeHeight</span></p>
+<p class="rvps15"><span class="rvts18">EndIf</span><br/><span class="rvts18">Return TRUE</span></p>
+<p class="rvps2"><span class="rvts18">End Function</span></p>
+<p class="rvps2"><span class="rvts18"></span><br/><span class="rvts18">SetTimer(hwnd,1,15,Cast(Any Ptr,@rr))</span></p>
+<p class="rvps2"><span class="rvts18"></span><br/><span class="rvts18">Do</span></p>
+<p class="rvps15"><span class="rvts18">Var event=WaitEvent</span><br/><span class="rvts18">Select Case event</span><br/><span class="rvts18">&nbsp; Case EventClose</span><br/><span class="rvts18">&nbsp; End</span><br/><span class="rvts18">End Select</span></p>
+<p class="rvps2"><span class="rvts18">Loop</span></p>
+<p class="rvps2"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

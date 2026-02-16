@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>WindowStartDraw</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">WindowStartDraw</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> WindowStartDraw(ByVal hWin As HWND,ByVal x As Long=0,ByVal y As Long=0,ByVal w As Long=0, ByVal h As Long=0,ByVal Alpha_FLAG As Long=0, ByVal Alpha_VALUE As ULong=0) As HDC</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Used to start drawing (initialization) on Windows. &nbsp;Works paired with StopDraw. Function returns HDC device</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">hWin</span><span class="rvts6">&nbsp;- Handle of the window on which the drawing will be performed</span></p>
+<p class="rvps5"><span class="rvts21">x,y,w,h</span><span class="rvts6">&nbsp;- The location and size of the constrained area in the drawing window. &nbsp;By default, the entire window</span></p>
+<p class="rvps5"><span class="rvts21">Alpha_FLAG</span><span class="rvts6">&nbsp;- (Windows only) a flag that allows you to draw with a transparent background (0 is not transparent by default), if it is 1, the Alpha_value value will be used as a transparent color for the image</span></p>
+<p class="rvps5"><span class="rvts21">Alpha_VALUE</span><span class="rvts6">&nbsp;- (Windows only) color transparency background, default is 0 (black). This option will only be used if the ALPHA_FLAG parameter is not zero</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var hwnd=OpenWindow("",100,100,300,300)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">UpdateInfoXserver()</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">WindowStartDraw(hwnd)&nbsp;</span><br/><span class="rvts18">&nbsp; BoxDraw(40,40,200,200,255,255)&nbsp;</span><br/><span class="rvts18">&nbsp; BoxDraw(65,65,150,150,50000,50000)&nbsp;</span><br/><span class="rvts18">StopDraw&nbsp;</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do : Loop until WaitEvent= EventClose</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="300" height="300" alt="" style="vertical-align: text-bottom;" src="lib/libliblib08_09_3435.jpeg"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

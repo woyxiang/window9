@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>MoveItemList</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h3 class="rvps7"><span class="rvts0"><span class="rvts31">MoveItemList</span></span></h3>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> MoveItemList(p As Any Ptr , iIndexFrom As Long , iIndexTo As Long)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Allows you to move an item in the list.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts32">p</span><span class="rvts6"> - list handle returned by the CreateList function</span></p>
+<p class="rvps5"><span class="rvts32">iIndexFrom</span><span class="rvts6"> - index of the element to move from</span></p>
+<p class="rvps5"><span class="rvts32">iIndexTo</span><span class="rvts6"> - the index of the element to move to</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps2"><span class="rvts18">#include "window9.bi"</span><br/><span class="rvts18">Dim As Any Ptr p = CreateList()</span><br/><span class="rvts18">AddStrList(p , "String 1")</span><br/><span class="rvts18">AddStrList(p , "String 2")</span><br/><span class="rvts18">AddStrList(p , "String 3")</span><br/><span class="rvts18">MoveItemList(p , 2 , 0)</span><br/><span class="rvts18">for i as Long = 0 to GetSizeList(p)-1</span><br/><span class="rvts18">&nbsp; &nbsp; ? GetValueStrList(p , i)</span><br/><span class="rvts18">Next</span><br/><span class="rvts18">DeleteList(p , 1)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps12"><span class="rvts33">String 3</span><br/><span class="rvts33">String 1</span><br/><span class="rvts33">String 2</span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>OpenFileRequester</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">OpenFileRequester</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> OpenFileRequester(ByRef Title As String, ByRef curentdir As String, ByRef Pattern As String = "All files(*.*)"+Chr(0)+"*.*"+Chr(0), ByVal flag As Integer=0, ByRef templateName As String = "", ByVal hParentWin as HWND = 0) As String</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Opens a dialog box for opening file (s). Attention: for the UNICODE version of the library, instead of CHR (0), you must use the |&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">Title</span><span class="rvts6"> - The title of the dialog box</span></p>
+<p class="rvps5"><span class="rvts21">curentdir</span><span class="rvts6"> - Directory to open the file</span></p>
+<p class="rvps5"><span class="rvts21">Pattern</span><span class="rvts6"> - Mask of the required file types to open</span></p>
+<p class="rvps5"><span class="rvts21">flag</span><span class="rvts6"> - a flag, maybe:</span></p>
+<p class="rvps5"><span class="rvts12">For Linux and Windows:</span></p>
+<p class="rvps8"><span class="rvts6">OFN_ALLOWMULTISELECT - Allows you to select multiple files at once</span></p>
+<p class="rvps5"><span class="rvts12">Linux only:</span></p>
+<p class="rvps8"><span class="rvts6">OFN_DIRECTORY - select folders</span></p>
+<p class="rvps5"><span class="rvts15">Windows only:</span></p>
+<p class="rvps8"><span class="rvts6">OFN_CREATEPROMPT - If the user specified a file that does not exist, the dialog will ask for permission to create a new file with the specified name. If the user chooses to create a new file, the dialog will close and return the specified name, otherwise the dialog will remain open.</span></p>
+<p class="rvps8"><span class="rvts6">OFN_ENABLEHOOK - Enables the use of the intercept procedure specified in the lpfnHook parameter.</span></p>
+<p class="rvps8"><span class="rvts6">OFN_ENABLETEMPLATE - Indicates that the lpTemplateName parameter points to the dialog template resource in the module specified in the hInstance parameter.</span></p>
+<p class="rvps8"><span class="rvts6">OFN_ENABLETEMPLATEHANDLE - Indicates that the hInstance parameter defines a data block, which is a pre-loadable template.</span></p>
+<p class="rvps8"><span class="rvts6">OFN_EXTENSIONDIFFERENT Indicates that the user has entered an extension that is different from the extension used in the lpstrDefExt parameter. This flag is not used if the lpstrDefExt flag is NULL.</span></p>
+<p class="rvps8"><span class="rvts6">OFN_FILEMUSTEXIST - defines that the user can enter only the names of existing files in the "File name" input field of the dialog. If this flag is specified and the user entered an incorrect file name, a warning message is displayed. If this parameter is specified, the OFN_PATHMUSTEXIST flag is also used.</span></p>
+<p class="rvps8"><span class="rvts6">OFN_HIDEREADONLY - Hides the read-only field of the dialog.</span></p>
+<p class="rvps8"><span class="rvts6">OFN_LONGNAMES - For older dialogues. This flag controls the use of long filenames. If this flag is not set, or the OFN_ALLOWMULTISELECT flag is also selected, legacy dialog boxes use the short name format (8.3) for files with spaces. Explorer-style dialogs ignore this flag and always show long names.</span></p>
+<p class="rvps8"><span class="rvts6">OFN_NOCHANGEDIR - sets the current folder to its initial value in case the user navigates from one folder to another when searching for files.</span></p>
+<p class="rvps8"><span class="rvts6">OFN_NODEREFERENCELINKS - tells the dialog to return the path and name of the shortcut file (. LNK). If this flag is not set, then the dialog returns the path and file name pointed to by the shortcut.</span></p>
+<p class="rvps8"><span class="rvts6">OFN_NOLONGNAMES - for old-style dialogues. This flag causes short names to be used in the dialog (8.3 format). The Explorer-style dialog ignores this dialog and always displays long names.</span></p>
+<p class="rvps8"><span class="rvts6">OFN_NONETWORKBUTTON - removes and disables the "Network" button of the dialog.</span></p>
+<p class="rvps8"><span class="rvts6">OFN_NOREADONLYRETURN - Specifies that the dialog does not contain the selected "Read Only" field and the returned file is not located in a copy protected folder.</span></p>
+<p class="rvps8"><span class="rvts6">OFN_NOTESTFILECREATE - Specifies that the file is not created until the dialog is closed. This flag must be specified if the application is saving the file with create-nonmodify network sharepoint rights. When this flag is used, no check is performed for write protection, full disk, no disk inserted, or network access protection. At the same time, the application must be very careful when using this operation to open the file, because the file cannot be reopened if it has been closed.</span></p>
+<p class="rvps8"><span class="rvts6">OFN_NOVALIDATE - allows you to use invalid characters when entering a file name. Typically, the calling application's hook procedure verifies the correct filename using a FILEOKSTRING call. If the dialog file name input field is empty or filled with spaces, the list of files and folders is updated. If the input field contains something else, then the values ​​of the nFileOffset and nFileExtension parameters are set by parsing the text. This adds neither the default extension nor the text buffer specified in the lpstrFileTitle parameter to the text. If the value of the nFileOffset parameter is less than 0, then the file name is incorrect. Otherwise, the name is considered correct, nFileExtension and nFileOffset are used as if the OFN_NOVALIDATE flag was not specified (i.e., as usual).</span></p>
+<p class="rvps8"><span class="rvts6">OFN_OVERWRITEPROMPT - specifies that the "Save As" dialog will display a warning message if the file already exists. The user must confirm overwriting the file.&nbsp;</span></p>
+<p class="rvps8"><span class="rvts6">OFN_PATHMUSTEXIST - Specifies that the user can only specify the existing path and file names. If the user entered an incorrect file name or path, a warning window will appear.</span></p>
+<p class="rvps8"><span class="rvts6">OFN_READONLY - Using this flag causes the "Read Only" field to select a dialog to be selected when creating a dialog. When the dialog is closed, this flag indicates the read-only state of the dialog.</span></p>
+<p class="rvps8"><span class="rvts6">OFN_SHAREAWARE - determines that if the call to the OpenFile function fails due to lack of network access, then this error will be ignored and the dialog will return the name of the selected file. If this flag is not set, the dialog will inform the hook procedure about an error occurred while accessing network resources (file).</span></p>
+<p class="rvps8"><span class="rvts6">OFN_SHOWHELP - displays the "Help" button in the dialog window. The hwndOwner parameter should specify the window to which the HELPMSGSTRING message is sent by the dialog when the user clicks on the Help button.</span></p>
+<p class="rvps5"><span class="rvts21">templateName</span><span class="rvts6"> - the name of the default file displayed in the dialog, which can then be assigned to the result of the function</span></p>
+<p class="rvps5"><span class="rvts21">hParentWin</span><span class="rvts6"> - parent window handle&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example 1</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var ddd= OpenFileRequester("","C:\","Text files (*.txt, *.ini, *.doc)"_</span><br/><span class="rvts18">+Chr(0)+"*.txt;*.ini;*.doc"+Chr(0),OFN_ALLOWMULTISELECT)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">If ddd&lt;&gt;"" Then</span><br/><span class="rvts18">&nbsp; &nbsp;While ddd&lt;&gt;""</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; ddd= NextSelectedFilename()</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; ? ddd</span><br/><span class="rvts18">&nbsp; &nbsp;Wend</span><br/><span class="rvts18">EndIf</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Sleep</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="266" height="151" alt="" style="vertical-align: text-bottom;" src="lib/libliblib09_51_5354.jpeg"><span class="rvts6">&nbsp;</span><img width="236" height="152" alt="" style="vertical-align: text-bottom;" src="lib/libliblibShellrez1.png"></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example 2</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">? OpenFileRequester("","C:\","Text files (*.txt, *.ini, *.doc)"_</span><br/><span class="rvts18">+Chr(0)+"*.txt;*.ini;*.doc"+Chr(0))</span><br/><span class="rvts18">Sleep</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="365" height="272" alt="" style="vertical-align: text-bottom;" src="lib/libliblib09_48_42.jpeg"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

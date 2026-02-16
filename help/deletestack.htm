@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>DeleteStack</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h3 class="rvps7"><span class="rvts0"><span class="rvts31">DeleteStack</span></span></h3>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts37">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> DeleteStack(p As Any Ptr , bFlagFreeMemoryStrings As Long = 0)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Removes the stack. If the stack was used for string data (filled using the PushStrStack string function), then a non-zero value must be passed in the last parameter of the function.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts32">p</span><span class="rvts6"> - stack handle returned by the CreateStack function</span></p>
+<p class="rvps5"><span class="rvts32">bFlagFreeMemoryStrings</span><span class="rvts6"> - flag for freeing string data memory.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps2"><span class="rvts18">#include "window9.bi"</span><br/><span class="rvts18">Dim as Any Ptr p = CreateStack()</span><br/><span class="rvts18">PushStrStack(p , "s1")</span><br/><span class="rvts18">PushStrStack(p , "s2")</span><br/><span class="rvts18">PushStrStack(p , "s3")</span><br/><span class="rvts18">for i as Long = 0 to GetSizeStack(p)-1</span><br/><span class="rvts18">&nbsp; &nbsp; ? FrontStrStack(p)</span><br/><span class="rvts18">&nbsp; &nbsp; PopStack(p,1)</span><br/><span class="rvts18">Next</span><br/><span class="rvts18">DeleteStack(p , 1)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps12"><span class="rvts33">s3</span><br/><span class="rvts33">s2</span><br/><span class="rvts33">s1</span></p>
+<p class="rvps12"><span class="rvts33"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

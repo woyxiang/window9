@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>EventMouseMove</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">EventMouseMove</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">#define</span><span class="rvts6"> EventMouseMove &amp;H200</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Constant. &nbsp;Used to define the mouse move event. &nbsp;In this event, the EventKEY function can return the possible keyboard shortcuts:</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts6">MK_CONTROL - The CTRL key is down.</span></p>
+<p class="rvps8"><span class="rvts6">MK_LBUTTON - The left mouse button is in the down state.</span></p>
+<p class="rvps8"><span class="rvts6">MK_MBUTTON - The middle mouse button is down.</span></p>
+<p class="rvps8"><span class="rvts6">MK_RBUTTON - The right mouse button is in the down state.</span></p>
+<p class="rvps8"><span class="rvts6">MK_SHIFT - The SHIFT key is down.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts6">None</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">OpenWindow("",10,10,200,200)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var event=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;Select Case event</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Case EventClose</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;End</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Case EventMouseMove</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;If EventKEY And MK_LBUTTON Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ? "Left Button press AND mousemove" &nbsp;&nbsp;</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;? "MOUSE: " &amp; MouseX &amp; " &nbsp;" &amp; MouseY</span><br/><span class="rvts18">&nbsp; &nbsp;End Select</span><br/><span class="rvts18">Loop</span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

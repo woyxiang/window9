@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>ArcDrawA</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">ArcDrawA</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> ArcDrawA(ByVal x As single,ByVal y As single,ByVal width_ As single,ByVal height_ As single,ByVal startAngle As Single,ByVal sweepAngle As Single,ByVal ColorPen As integer=&amp;hff000000,ByVal brushPen as Any Ptr=0,ByVal widthPen As Single=1)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Used to draw a segment of an ellipse. For a better understanding, see the figure below:</span></p>
+<p class="rvps5"><img width="333" height="281" alt="" style="vertical-align: text-bottom;" src="lib/libliblibarc.gif"></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">x, y, width_, height_</span><span class="rvts6"> - location and size of the ellipse segment</span></p>
+<p class="rvps5"><span class="rvts21">startAngle</span><span class="rvts6"> - the starting angle to start drawing. The countdown goes counterclockwise.</span></p>
+<p class="rvps5"><span class="rvts21">sweepAngle</span><span class="rvts6"> - Angle of the end of drawing. It is counted from startAngle counterclockwise.</span></p>
+<p class="rvps5"><span class="rvts21">ColorPen</span><span class="rvts6"> - the color for filling the line of the ellipse segment</span></p>
+<p class="rvps5"><span class="rvts21">brushPen</span><span class="rvts6"> - a brush for filling the line of the ellipse segment. Can be created using CreateBrushA</span></p>
+<p class="rvps5"><span class="rvts21">widthPen</span><span class="rvts6"> - the line width of the ellipse segment&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim As Any Ptr Gpbitmap=Create_ImageA(250,270)</span></p>
+<p class="rvps5"><span class="rvts18">Dim As Hbitmap bmp</span></p>
+<p class="rvps5"><span class="rvts18">Dim As HWND hw</span></p>
+<p class="rvps5"><span class="rvts18">ImageStartDrawA(Gpbitmap)</span></p>
+<p class="rvps5"><span class="rvts18">&nbsp; &nbsp;ModeDrawA(ANTIALIAS_GOOD)</span></p>
+<p class="rvps5"><span class="rvts18">&nbsp; &nbsp;ArcDrawA(75,50,100,100,40,280,&amp;hFFA000AA,,20)</span></p>
+<p class="rvps5"><span class="rvts18">StopDrawA</span></p>
+<p class="rvps5"><span class="rvts18"><br/></span></p>
+<p class="rvps5"><span class="rvts18">hw=OpenWindow("GDI+",100,100,250,270)</span></p>
+<p class="rvps5"><span class="rvts18">CenterWindow(hw)</span></p>
+<p class="rvps5"><span class="rvts18">bmp=CreateHBitmapFromGpBitmap(GpBitmap,&amp;hf0f0F0)</span></p>
+<p class="rvps5"><span class="rvts18">imagegadget(1, 0,0,300,300, bmp)</span></p>
+<p class="rvps5"><span class="rvts18"><br/></span></p>
+<p class="rvps5"><span class="rvts18">Do:Loop Until WaitEvent()= eventclose</span></p>
+<p class="rvps5"><span class="rvts18"><br/></span></p>
+<p class="rvps5"><span class="rvts18">Free_ImageA(Gpbitmap):Free_Image(bmp)&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="159" height="155" alt="" style="vertical-align: text-bottom;" src="lib/libliblib18.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

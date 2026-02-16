@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>StringGadget</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">StringGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> StringGadget(ByVal gadget As long, ByVal x As Long, ByVal y As Long, ByVal w As Long, ByVal h As Long, ByRef text As String="", ByVal Style As Long=0, ByVal ExStyle As Long=0) As HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">String, user-modifiable, gadget with text.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6">Set the text in the gadget can function SetGadgetText</span></p>
+<p class="rvps5"><span class="rvts6">Get the text from the gadget can function GetGadgetText</span></p>
+<p class="rvps5"><span class="rvts6">Set the color in the gadget can function SetGadgetColor (in Linux with the subsystem GTK3 changes the color of the text and the color of its selection By mouse)</span></p>
+<p class="rvps5"><span class="rvts6">Get the color from the gadget can function GetGadgetColor (In Linux with the subsystem GTK3 you can get the color of the text and the color of its selection by mouse)</span></p>
+<p class="rvps5"><span class="rvts6">Install the font in the gadget can function SetGadgetFont</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- ID &nbsp;Number (any natural number greater than zero, can be 1, 2, 3, 4, etc.)</span></p>
+<p class="rvps5"><span class="rvts21">x,y,w,h</span><span class="rvts6">&nbsp;- Gadget Location and sizes</span></p>
+<p class="rvps5"><span class="rvts21">text</span><span class="rvts6">&nbsp;- Any string in the gadget</span></p>
+<p class="rvps5"><span class="rvts21">Style</span><span class="rvts6">&nbsp;- Style can be:</span></p>
+<p class="rvps5"><span class="rvts15">For Windows and Linux:</span></p>
+<p class="rvps8"><span class="rvts6">ES_PASSWORD-Displays An asterisk (*) instead of each character entered from the keyboard in the edit window. You can use the EM_SETPASSWORDCHAR message to replace the symbol that is displayed.</span></p>
+<p class="rvps8"><span class="rvts6">ES_READONLY-Does not allow the user to enter or edit text in the edit window.</span></p>
+<p class="rvps8"><span class="rvts6">ES_LEFT-Aligns text to the left.</span></p>
+<p class="rvps8"><span class="rvts6">ES_RIGHT-Aligns The text in a multiline editing window to the right.</span></p>
+<p class="rvps5"><span class="rvts6">ES_CENTER-Aligns text in a multiline text edit field.</span><br/><span class="rvts6"></span><br/><span class="rvts15">Windows Only:</span></p>
+<p class="rvps8"><span class="rvts6">ES_AUTOHSCROLL - Automatically scrolls the text to the right by 10 characters when the user types a character at the end of the line. When the user presses the ENTER key, the control scrolls all the text back to set zero.</span></p>
+<p class="rvps8"><span class="rvts6">ES_AUTOVSCROLL - Automatically moves text up one page when the user presses the ENTER key on the last line.</span></p>
+<p class="rvps8"><span class="rvts6">ES_LOWERCASE - Converts all characters to lower case as they are printed inside the text edit field.</span></p>
+<p class="rvps8"><span class="rvts6">ES_MULTILINE - Indicates a multi-line text editing window. The default value is a single-line text editing window. When the multiline edit field is in the dialog box, the default response to pressing the ENTER key should activate the default button. To use the ENTER key to translate a string, use the ES_WANTRETURN style. When a multiline edit window is not in a dialog box and the ES_AUTOVSCROLL style is defined, the edit box shows as many lines as possible and scrolls vertically when the user presses the ENTER key. If you do not define ES_AUTOVSCROLL, the editing window shows as many lines as possible and beeps if the user presses the ENTER key, but no more lines can be displayed in the window. If you define the ES_AUTOHSCROLL style, the multiline editing window automatically horizontally scrolls when the carriage passes over the right edge of the control. To start a new line, the user must press the ENTER key. If you do not define ES_AUTOHSCROLL, the control, when necessary, automatically transfers the word to the beginning of the next line without breaking it. A new line is also formed if the user presses the ENTER key. The window size determines the position of the word transition to the new line. If the window size is changed, the position of the transition to a new line is changed, and the text is restored. A multiline text editing window may have scroll bars. The edit window with scroll bars processes its own messages from the scroll bar. Note that the edit window without scroll bars scrolls the text as described in the previous paragraphs and processes any scroll messages sent by the parent window.</span></p>
+<p class="rvps8"><span class="rvts6">ES_NOHIDESEL - Negates the default behavior for a text edit field. The default behavior hides the selection when the control loses the input focus and inverts the selection when the control panel accepts the input focus. If you specify ES_NOHIDESEL, the selected text is inverted, even if the control panel does not have focus.</span></p>
+<p class="rvps8"><span class="rvts6">ES_NUMBER - Allows you to enter only numbers in the edit field.</span></p>
+<p class="rvps8"><span class="rvts6">ES_OEMCONVERT - Converts text entered into the editing window. Text is converted from the Windows character set to the OEM character set, and then back to the Windows set. This ensures an appropriate character conversion when the CharToOem function is called from an application program to convert the Windows string in the editing window to OEM characters. This style is most useful for text editing windows that contain file names.</span></p>
+<p class="rvps8"><span class="rvts6">ES_UPPERCASE - Converts all characters to uppercase characters when they are entered into the edit window.</span></p>
+<p class="rvps8"><span class="rvts6">ES_WANTRETURN — Determines that the service carriage return code is inserted when the user presses the ENTER key when entering text into a multiline text editing field in a dialog box. If you do not define this style by pressing the ENTER key, you will get the same effect as if you pressed the default command button of the dialog box. This style has no effect in a single-line edit window.</span></p>
+<p class="rvps5"><span class="rvts15">ExStyle&nbsp;- (Windows only) extended style, can be:</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_ACCEPTFILES - Specifies that the window created with this style accepts files using drag-and-drop information technology.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_APPWINDOW - Activates the top-level window on the taskbar when the window is minimized.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_CLIENTEDGE - Specifies that the window has a frame with a recessed edge.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_CONTEXTHELP - Includes a question mark in the title bar of the window. When the user clicks the question mark, the cursor changes to a question mark with a pointer. If the user then clicks the child window, the child accepts the WM_HELP message. The child window should pass the message to the parent window procedure, which should be called by the WinHelp function using the HELP_WM_HELP command. The Help application shows a pop-up window, which usually contains help for the child window. WS_EX_CONTEXTHELP cannot be used with WS_MAXIMIZEBOX or WS_MINIMIZEBOX styles.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_CONTROLPARENT - Allows the user to move among the child windows of the main window using the tab key (TAB).</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_DLGMODALFRAME - Creates a window that has a double border; A window can be created (optionally) with a title bar that is defined by the WS_CAPTION style in the dwStyle parameter.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_LEFT - The window has the commonly used "left-justify" properties. This is the default.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_LEFTSCROLLBAR - If the shell language is Hebrew, Arabic, or another language that adheres to a different reading order, the vertical scroll bar (if it appears) is to the left of the work area. For other languages, this style is ignored and not treated as an error.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_LTRREADING - Window text is displayed using the reading order property. Left - Right. This is the default.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_MDICHILD - Creates an MDI child window.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_NOPARENTNOTIFY - Determines that the child window created with this style does not send the WM_PARENTNOTIFY message to the parent window when it is created or destroyed.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_OVERLAPPEDWINDOW — Combines the WS_EX_CLIENTEDGE and WS_EX_WINDOWEDGE styles.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_PALETTEWINDOW — Combines the WS_EX_WINDOWEDGE, WS_EX_TOOLWINDOW, and WS_EX_TOPMOST styles.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_RIGHT - The window has the commonly used right-justified properties. It depends on the class of the window. This style has an effect only if the shell language is Hebrew, Arabic, or another language that supports a different alignment order for reading; otherwise, the style is ignored and not treated as an error.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_RIGHTSCROLLBAR - Vertical scroll bar (if it appears) - to the right of the workspace. This is the default.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_RTLREADING - If the shell language is Hebrew, Arabic, or another language that follows a different alignment order for reading, the text in the window is displayed using the reading order properties, Right - Left. For other languages, the style is ignored and not treated as an error.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_STATICEDGE - Creates a window with a three-dimensional frame style, it is supposed to be used for elements that do not accept the entered information from the user.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_TOOLWINDOW - Creates a tool window; that is, the window is supposed to be used as a floating toolbar. The tool window has a title bar that is shorter than the normal title bar, and the window title is displayed using a smaller font. The tool window does not appear in the taskbar or in the dialog box that appears when the user presses ALT + TAB.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_TOPMOST - Determines that the window created with this style should be placed above all, not the topmost windows and should stand above them, even when the window is deactivated. To add or remove this style, use the SetWindowPos function.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_TRANSPARENT - Specifies that the window created with this style should be transparent. That is, any windows that appear from under the window are not obscured by them. The window created with this style accepts WM_PAINT messages only after all the sister windows under it have been modified.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_WINDOWEDGE - Specifies that the window has a frame with a convex edge.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim As integer hwnd,event</span></p>
+<p class="rvps5"><span class="rvts18">hwnd=OpenWindow("1",300,10,500,500)</span></p>
+<p class="rvps5"><span class="rvts18">StringGadget(1,10,10,100,20,"Бу-га-га")</span><br/><span class="rvts18">StringGadget(2,10,50,100,20,"96754",ES_RIGHT Or ES_NUMBER)</span><br/><span class="rvts18">StringGadget(3,10,90,100,20,"Бу-га-га",ES_PASSWORD)</span><br/><span class="rvts18">StringGadget(4,10,130,100,20,"Бу-га-га",ES_CENTER )</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="151" height="201" alt="" style="vertical-align: text-bottom;" src="lib/libliblib10_24_023.jpeg"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

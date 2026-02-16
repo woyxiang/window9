@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>GetContainerFromWindow</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">GetContainerFromWindow</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">function</span><span class="rvts6"> getContainerFromWindow ( Gwindow as HWND ) as HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Allows you to get the main container attached to the top-level window. &nbsp;The remaining containers with gadgets, menus, etc. are attached to this container.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">Gwindow</span><span class="rvts6">&nbsp;- top-level window handle</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts19">'an example of adding a GTK widget to the program, which is not in the window9 library&nbsp;</span></p>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">sub PrintValue(g as any ptr , value as gdouble , user_data as gpointer)</span><br/><span class="rvts18">&nbsp;? value</span><br/><span class="rvts18">End sub</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">dim as hwnd main_hwnd = Openwindow("", 200,200,100,200) ' create a window</span><br/><span class="rvts18">dim as hwnd vbn = gtk_volume_button_new() ' create a new widget</span><br/><span class="rvts18">dim as hwnd mainBox = getContainerFromWindow(main_hwnd) 'get the main window container main_hwnd</span><br/><span class="rvts18">dim as hwnd vbox = gtk_fixed_new() ' create a fixed container</span><br/><span class="rvts18">gtk_container_add(GTK_CONTAINER(mainBox), vbox) ' add a fixed container to the main container</span><br/><span class="rvts18">gtk_widget_set_size_request(vbn, 30, 30) 'set the size of the new widget&nbsp;</span><br/><span class="rvts18">gtk_fixed_put(GTK_FIXED(vbox), vbn, 30, 100) 'place the widget at coordinates 30x100&nbsp;</span><br/><span class="rvts18">gtk_widget_show_all (mainBox) ' display everything in the main container</span><br/><span class="rvts18">g_signal_connect(G_OBJECT(vbn), "value-changed", G_CALLBACK (@PrintValue), 0) 'attach an event handler for the widget</span><br/><span class="rvts18">Do &nbsp;</span><br/><span class="rvts18">&nbsp; &nbsp;Var ev = WaitEvent &nbsp;</span><br/><span class="rvts18">&nbsp; &nbsp;If ev = EventClose Then exit do &nbsp;</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

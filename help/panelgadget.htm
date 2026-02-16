@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>PanelGadget</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">PanelGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> PanelGadget(ByVal gadget As Long, ByVal x As Long, ByVal y As Long, ByVal w As Long=0, ByVal h As Long=0, ByVal SizeIcon As Long=16, ByVal style As Long=0) As HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">A gadget that represents a collection of tabs. Processing of clicks on tabs occurs in Events Eventlbdown, Eventrbdown; the gadget number in the event is defined using EventNumber</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- ID &nbsp;Number (any natural number greater than zero, can be 1, 2, 3, 4, etc.)</span></p>
+<p class="rvps5"><span class="rvts21">x,y,w,h</span><span class="rvts6">&nbsp;- Location and Dimensions</span></p>
+<p class="rvps5"><span class="rvts21">SizeIcon</span><span class="rvts6">&nbsp;- (</span><span class="rvts15">Windows only</span><span class="rvts6">) the size of the icon (default is 16). &nbsp;In Linux size depends on the size of the image</span></p>
+<p class="rvps5"><span class="rvts21">style</span><span class="rvts6">&nbsp;- (</span><span class="rvts15">Windows only</span><span class="rvts6">) style can be:</span></p>
+<p class="rvps8"><span class="rvts6">TCS_BUTTONS - Specifies that the tabs appear as buttons and there is no border around the display area.</span></p>
+<p class="rvps8"><span class="rvts6">TCS_FIXEDWIDTH - Specifies that all the the same width. &nbsp;This style cannot be merged with the TCS_RIGHTJUSTIFY style.</span></p>
+<p class="rvps8"><span class="rvts6">TCS_FOCUSNEVER - Specifies that the bookmarks bar will never receive the input focus.</span></p>
+<p class="rvps8"><span class="rvts6">TCS_FOCUSONBUTTONDOWN - Specifies that the tabs receive the input focus when clicked.</span></p>
+<p class="rvps8"><span class="rvts6">TCS_FORCEICONLEFT - Aligns icons to the left edge of the... &nbsp;This style can only be used by the TCS_FIXEDWIDTH style.</span></p>
+<p class="rvps8"><span class="rvts6">TCS_FORCELABELLEFT - Aligns the labels to the left edge of the table, displaying the caption of the icon instead of centering. &nbsp;This style can only be used with the style TCS_FIXEDWIDTH and implies the style of TCS_FORCEICONLEFT.</span></p>
+<p class="rvps8"><span class="rvts6">TCS_MULTILINE - Displays all tabs on multiple lines, so all tabs are visible at once.</span></p>
+<p class="rvps8"><span class="rvts6">TCS_OWNERDRAWFIXED - Determines that you have to take care of the display of TAB in your procedure yourself, but it allows you to draw your own TAB</span></p>
+<p class="rvps8"><span class="rvts6">TCS_RAGGEDRIGHT - Each row of tabs does not stretch to fill the entire width of the control. &nbsp;This is the default style.</span></p>
+<p class="rvps8"><span class="rvts6">TCS_RIGHTJUSTIFY - Increases the width of each tab if you want the columns to fill the entire width of the control panel... &nbsp;This window style is ignored if the TCS_MULTILINE style is also undefined.</span></p>
+<p class="rvps8"><span class="rvts6">TCS_SINGLELINE - Only one row of tabs is displayed. &nbsp;The user has to scroll to view the tabs, if necessary. &nbsp;This default style.</span></p>
+<p class="rvps8"><span class="rvts6">TCS_TABS - Specifies that tabs appear as tabs and that the border is drawn around the display. &nbsp;This Default Style.</span></p>
+<p class="rvps8"><span class="rvts6">TCS_TOOLTIPS - Specifies that the tabs can use ToolTip.</span></p>
+<p class="rvps5"><span class="rvts6">You can also borrow some of the styles from the OpenWindow tab.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Integer event</span><br/><span class="rvts18">Dim As HWND hwnd,dd,ff</span><br/><span class="rvts18">Dim As hBitmap bmp1 , bmp2</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">bmp1 = Load_image("1.png")</span><br/><span class="rvts18">bmp2 = Load_image("2.png")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hwnd=OpenWindow("Hello",10,10,500,500) : CenterWindow(hwnd)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">PanelGadget(1,0,0,,,32)</span><br/><span class="rvts18">dd=AddPanelGadgetItem(1,0,"1",bmp1,1)</span><br/><span class="rvts18">WindowColor(dd,255): HideWindow(dd,0)</span><br/><span class="rvts18">CalendarGadget(2,100,100,200,200)</span><br/><span class="rvts18">ff=AddPanelGadgetItem(1,1,"2",bmp2,1)</span><br/><span class="rvts18">WindowColor(ff,&amp;hff0000)</span><br/><span class="rvts18">EditorGadget(3,0,0,300,300,"Hello"):SetGadgetColor(3,&amp;hFFFF,&amp;hD71FE0,3)</span><br/><span class="rvts18">ButtonGadget(4,320,50,100,30,"1 button")</span><br/><span class="rvts18">ButtonGadget(5,320,100,100,30,"2 button")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent</span><br/><span class="rvts18">Loop Until event=EventClose</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="389" height="390" alt="" style="vertical-align: text-bottom;" src="lib/libliblib1329.jpg"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

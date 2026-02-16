@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>SetWindowCallback</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">SetWindowCallback</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> SetWindowCallback(ByVal Address_Function As Integer,ByVal flag As Integer=0) As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">The function allows you to create a function to catch messages as if you were working directly with a window procedure or with a loop that contains the most important functions (GetMessage, TranslateMessage, DispatchMessage). Unlike SetClassLong, which replaces the window procedure, the SetWindowCallback function leaves the main loop running. It's just that all events first go through your created function, which you specify in the SetWindowCallback parameter. It is possible to set two procedures in the program using SetWindowCallback, but with different flags. It is possible to disable the installed SetWindowCallback functions, this is done using the FreeCallback function</span></p>
+<p class="rvps5"><span class="rvts41">Sample message handling:&nbsp;</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><img width="479" height="160" alt="" style="vertical-align: text-bottom;" src="lib/libliblibEVENTS.png"></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts6">Address_Function - the address of the function that will catch messages</span></p>
+<p class="rvps5"><span class="rvts21">flag</span><span class="rvts6"> - a flag maybe:</span></p>
+<p class="rvps8"><span class="rvts6">0 - messages from the window procedure. The function must have a prototype: (hwnd As HWND, msg As UINT, wParam As WPARAM, lParam As LPARAM)</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; &nbsp; &nbsp;1 - messages will be caught directly from the loop in which the main functions are: GetMessage, TranslateMessage, DispatchMessage. The function must have a prototype: (ByVal As HWND, ByVal As UINT, ByVal As WPARAM, ByVal As LPARAM, ByVal As Integer, ByVal As POINT)&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts19">' Homemade SysLink Controls</span></p>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim Shared text As Hwnd</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Function windowproc(hwnd As HWND,msg As UINT,wParam As WPARAM,lParam As LPARAM) As Integer</span><br/><span class="rvts18">&nbsp; &nbsp;Static a As Integer</span><br/><span class="rvts18">&nbsp; &nbsp;If msg= WM_MOUSEMOVE Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If IsMouseOver(text) &nbsp;Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;SetCursor(LoadCursor(0,IDC_HAND))</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;If a=0 then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; SetGadgetColor(1,0,255,2)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; invalidaterect(text,0,1)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; a=1</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Else</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;If a=1 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; SetGadgetColor(1,0,&amp;hff0000,2)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; invalidaterect(text,0,1)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; a=0</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;endif</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;Return 0</span><br/><span class="rvts18">End Function</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var hwnd=OpenWindow("Hyperlink Test",100,100,200,100)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">text=TextGadget(1,10,10,100,30,"Visit on forum Freebasic",SS_CENTER OR SS_NOTIFY)</span><br/><span class="rvts18">SetGadgetColor(1,0,&amp;hff0000,2)</span><br/><span class="rvts18">SetWindowCallback(CInt(@windowproc()),1)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var ev=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;If ev =EventGadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If EventNumber=1 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;RunProgram("E:\opera.exe","http://www.freebasic.net/forum/")</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;ElseIf ev= EventClose Then end</span><br/><span class="rvts18">&nbsp; &nbsp;endif</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="200" height="100" alt="" style="vertical-align: text-bottom;" src="lib/libliblib13_58_16.jpeg"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

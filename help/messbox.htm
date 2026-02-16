@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>MessBox</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">MessBox</span></span></h1>
+<p class="rvps5"><a class="rvts24" href="Dialog.htm">(Messagebox)</a></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Windows Only:</span></p>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> MsgBox(ByRef Caption As String, ByRef Message As String, ByVal flag As Integer=0,ByVal ParentWin as Hwnd = 0) As Integer</span></p>
+<p class="rvps5"><span class="rvts15">Windows and Linux:</span></p>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> MessBox(ByRef Caption As String, ByRef Message As String, ByVal flag As Integer=0,ByVal ParentWin as Hwnd = 0) As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Dialog box displaying a message.&nbsp;</span></p>
+<p class="rvps5"><span class="rvts6">In general, for Windows and Linux, the return value for the MB_YESNO and MB_YESNOCANCEL flags corresponds to the IDYES constants (the Yes button was clicked); IDNO (the No button was clicked); IDCANCEL (the cancel button was clicked). &nbsp;All other return values are defined for Windows only (you can read about them </span><a class="rvts24" href="https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-messagebox">here)</a></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">Caption</span><span class="rvts6"> - the text in the caption of the dialog</span></p>
+<p class="rvps5"><span class="rvts21">Message</span><span class="rvts6"> - message text</span></p>
+<p class="rvps5"><span class="rvts21">flag</span><span class="rvts6"> - a flag, maybe:</span></p>
+<p class="rvps5"><span class="rvts15">For Windows and Linux:</span></p>
+<p class="rvps8"><span class="rvts6">MB_OK - The message window contains one command button: OK. This is the default.</span></p>
+<p class="rvps8"><span class="rvts6">MB_YESNO - The message window contains two command buttons: Yes and No.</span></p>
+<p class="rvps8"><span class="rvts6">MB_YESNOCANCEL - The message window contains three command buttons: Yes, No and Cancel.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts15">Windows only:</span></p>
+<p class="rvps8"><span class="rvts6">MB_ABORTRETRYIGNORE - The message window contains three command buttons: Abort, Retry and Ignore.</span></p>
+<p class="rvps8"><span class="rvts6">MB_OKCANCEL - The message window contains two command buttons: OK and Cancel.</span></p>
+<p class="rvps8"><span class="rvts6">MB_RETRYCANCEL - The message window contains two command buttons: Retry and Cancel.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts15">Specify one of the following flags to display the icon in the message box:</span></p>
+<p class="rvps8"><span class="rvts6">MB_ICONEXCLAMATION, MB_ICONWARNING - An exclamation mark icon appears in the message window.</span></p>
+<p class="rvps8"><span class="rvts6">MB_ICONINFORMATION, MB_ICONASTERISK - An icon consisting of a lowercase i in a circle appears in the message window.</span></p>
+<p class="rvps8"><span class="rvts6">MB_ICONQUESTION - A question mark icon appears in the message window.</span></p>
+<p class="rvps8"><span class="rvts6">MB_ICONSTOP, MB_ICONERROR, MB_ICONHAND - An icon in the form of a stop light appears in the message window.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts15">Specify one of the following flags to specify the default button:</span></p>
+<p class="rvps8"><span class="rvts6">MB_DEFBUTTON1 - The first button is the main button. MB_DEFBUTTON1 is the default if no MB_DEFBUTTON2, MB_DEFBUTTON3 or MB_DEFBUTTON4 button is defined.</span></p>
+<p class="rvps8"><span class="rvts6">MB_DEFBUTTON2 - The second button is the main button.</span></p>
+<p class="rvps8"><span class="rvts6">MB_DEFBUTTON3 - The third button is the main button.</span></p>
+<p class="rvps8"><span class="rvts6">MB_DEFBUTTON4 - The fourth button is the main button.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts15">Specify one of the following flags to indicate the modality of the dialog:</span></p>
+<p class="rvps8"><span class="rvts6">MB_APPLMODAL - The user must respond to the message box before continuing to work in the window identified by the hWnd parameter. However, the user can navigate and work in other application windows. Depending on the window hierarchy in the application, the user may be able to navigate to other windows within the application. All child windows of the parent of the message box are automatically blocked, but pop-up windows are not. MB_APPLMODAL is the default if neither MB_SYSTEMMODAL nor MB_TASKMODAL is specified.</span></p>
+<p class="rvps8"><span class="rvts6">MB_SYSTEMMODAL - Same as MB_APPLMODAL except that the message box is in the WS_EX_TOPMOST style. Use system - modal message boxes to notify the user of serious, potentially dangerous errors that require immediate attention (for example, starting a program when there is insufficient memory). This flag has no effect on the user's ability to interact with windows other than those associated with hWnd.</span></p>
+<p class="rvps8"><span class="rvts6">MB_TASKMODAL - Same as MB_APPLMODAL except that all top-level windows owned by the current task are locked if hWnd is NULL. Use this flag when the calling application or library does not have a window handle available but still needs to save input for other windows in the current application without interrupting other applications.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts15">In addition, you can check the following boxes:</span></p>
+<p class="rvps8"><span class="rvts6">MB_DEFAULT_DESKTOP_ONLY</span></p>
+<p class="rvps8"><span class="rvts6">The desktop currently accepting input should be the default desktop; otherwise, the function fails. The default desktop is the first application launched after the user is logged on.</span></p>
+<p class="rvps8"><span class="rvts6">MB_HELP</span></p>
+<p class="rvps8"><span class="rvts6">Adds a Help button to the message box. Selecting the Help button or pressing F1 will generate a Help event.</span></p>
+<p class="rvps8"><span class="rvts6">MB_RIGHT</span></p>
+<p class="rvps8"><span class="rvts6">Aligns the text to the right.</span></p>
+<p class="rvps8"><span class="rvts6">MB_RTLREADING</span></p>
+<p class="rvps8"><span class="rvts6">Displays message and header text on the screen using Hebrew and Arabic mirroring order.</span></p>
+<p class="rvps8"><span class="rvts6">MB_SETFOREGROUND</span></p>
+<p class="rvps8"><span class="rvts6">The message window becomes the foreground window. Internally, Windows calls the SetForegroundWindow function for the message box.</span></p>
+<p class="rvps8"><span class="rvts6">MB_TOPMOST</span></p>
+<p class="rvps8"><span class="rvts6">The message box is created with the WS_EX_TOPMOST window style.&nbsp;</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts6">MB_SERVICE_NOTIFICATION</span></p>
+<p class="rvps8"><span class="rvts15">Windows NT only:</span><span class="rvts6"> The caller is the event notification server. The function displays a message box on the currently active desktop, even if no user is logged on to the computer.</span></p>
+<p class="rvps8"><span class="rvts6">If this check box is selected, the hWnd parameter must be NULL. This is a message box that can appear on a different desktop, not just the one corresponding to Wnd.</span></p>
+<p class="rvps8"><span class="rvts15">For Windows NT version 4.0</span><span class="rvts6">, the MB_SERVICE_NOTIFICATION value has changed. See WINUSER. H for old and new values. Windows NT 4.0 provides downward compatibility for preexisting services by converting data from old values ​​to new values ​​when implementing MessageBox and MessageBoxEx. This data conversion is done only for executables (.exe) that have a version number, as set by the linker, less than 4.0.</span></p>
+<p class="rvps5"><span class="rvts21">ParentWin</span><span class="rvts6"> - handle of the parent window. If you do not specify the parent window on Linux with the GTK3 subsystem, then a warning appears in the terminal. This warning does not pose any problem for the program, so if it does not bother the user, then the ParentWin parameter can be omitted.&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">MessBox("Message may not be used ","Error")</span></p>
+<p class="rvps5"><span class="rvts30"><br/></span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="144" height="144" alt="" style="vertical-align: text-bottom;" src="lib/libliblib09_44_3233.jpeg"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

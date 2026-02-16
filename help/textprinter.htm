@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>TextPrinter</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">TextPrinter</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> TextPrinter(byref SourceText As String, byval Font As window9.FontPrint Ptr=0, byval color_BK As COLORREF=0, byval color_T As COLORREF=0)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Prints any amount of text, while formatting it so that the text is placed on multiple pages as needed. Standard text formatting suffers and adjusts to fit the print page. The function can display in a selectable font, the background color of the text, and the color of the text itself. It was planned mainly for voluminous text that does not need special formatting&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">SourceText</span><span class="rvts6"> - text to print</span></p>
+<p class="rvps5"><span class="rvts21">Font </span><span class="rvts6">- the address of the FontPrint structure. The structure looks like this:</span></p>
+<p class="rvps8"><span class="rvts18">Type FontPrint</span></p>
+<p class="rvps8"><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Name_ As String 'font name</span></p>
+<p class="rvps8"><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;size As Integer 'font size</span></p>
+<p class="rvps8"><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;BOLD As integer </span><span class="rvts19">'flag to enable bold font (on 1; off 0)</span></p>
+<p class="rvps8"><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Italic As Integer</span><span class="rvts19"> 'flag to enable italic font (on 1; off 0)</span></p>
+<p class="rvps8"><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Underline As Integer </span><span class="rvts19">'flag to enable the underlined font (on 1; off 0)</span></p>
+<p class="rvps8"><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;StrikeOut As Integer </span><span class="rvts19">'flag to enable strikethrough font (on 1; off 0)</span></p>
+<p class="rvps8"><span class="rvts18">&nbsp;End Type</span></p>
+<p class="rvps5"><span class="rvts21">color_BK</span><span class="rvts6"> - background color of the text, can be set using the BGR macro</span></p>
+<p class="rvps5"><span class="rvts21">color_T </span><span class="rvts6">- text color, can be set using the BGR macro&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Integer event</span><br/><span class="rvts18">Dim As window9.FontPrint f</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">f.Name_="Arial"</span><br/><span class="rvts18">f.size =22</span><br/><span class="rvts18">f.Italic=1</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(OpenWindow("",10,10,500,500))</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">EditorGadget(1,10,10,370,450)</span><br/><span class="rvts18">ButtonGadget(2,390,10,80,25,"Print")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If Event=EventClose Then End</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventGadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If EventNumber=2 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;TextPrinter(GetGadgetText(1),@f,,&amp;hff0000)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

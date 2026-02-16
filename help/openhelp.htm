@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>OpenHelp</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">OpenHelp</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> OpenHelp(ByRef sPathHelp As String, ByRef sTopic As String, byval iParam As Integer = FB_IGNORE) As HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">The function opens the help file and returns the handle of the help file window. &nbsp;Using this handle, you can monitor any user actions related to this window, for example, when the user resizes the window or simply closes it. &nbsp;A function can open a specific page or search by keyword. &nbsp; Using the iparam parameter, only one help file can be opened. &nbsp;What is the reason for this restriction, I do not know. &nbsp;After use, you must close the help file using CloseHelp</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">sPathHelp</span><span class="rvts6">&nbsp;- Help file path</span></p>
+<p class="rvps5"><span class="rvts21">sTopic</span><span class="rvts6">&nbsp;- It can be a specific page in the help file or a search keyword with certain options in the iparam parameter set</span></p>
+<p class="rvps5"><span class="rvts21">iParam&nbsp;</span><span class="rvts6">- If the parameter is not used, then the szKeyWord parameter must contain the internal path to the help file page. If the parameter is 1 or 2 or 3, then the szKeyWord parameter specifies the search keyword in the help file.</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp;The difference between these parameters:</span></p>
+<p class="rvps8"><span class="rvts6">1 - opens the help file with the default settings for the sidebar</span><br/><span class="rvts6">2 - opens the help file with the TOC sidebar</span><br/><span class="rvts6">3 - opens the help file with the keywords sidebar</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Var hwndHelp = OpenHelp("FB.chm","KeyPgPpdefine.html")</span></p>
+<p class="rvps5"><span class="rvts18">Do:Loop Until IsWindow(hwndHelp)=0</span><br/><span class="rvts18">CloseHelp()</span><br/><span class="rvts18">hwndHelp = OpenHelp("FB.chm","Print",2)</span></p>
+<p class="rvps5"><span class="rvts18">Do:Loop Until IsWindow(hwndHelp)=0</span><br/><span class="rvts18">CloseHelp()</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

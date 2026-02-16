@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>SetValueStrMap</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h3 class="rvps7"><span class="rvts0"><span class="rvts31">SetValueStrMap</span></span></h3>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> SetValueStrMap(p As Any Ptr , sKey As String , anyValue As USTRING)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Adds or changes an existing string value to a map (dictionary). String data is stored in a map (dictionary). The string data type depends on the version of the library (ASCII or UNICODE). It is undesirable to use SetValueMap and SetValueStrMap together in one map (dictionary).</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts32">p</span><span class="rvts6"> - map (dictionary) handle returned by the CreateMap function</span></p>
+<p class="rvps5"><span class="rvts32">sKey</span><span class="rvts6"> - the key with which the data is associated</span></p>
+<p class="rvps5"><span class="rvts32">anyValue</span><span class="rvts6"> - any string of type USTRING</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps2"><span class="rvts18">#include "window9.bi"</span><br/><span class="rvts18">dim p as any ptr = CreateMap()</span><br/><span class="rvts18">For i As Long = 1 To 3</span><br/><span class="rvts18">&nbsp; &nbsp; SetValueStrMap(p , "string" &amp; i , str(i))</span><br/><span class="rvts18">Next</span><br/><span class="rvts18">For i As Long = 1 To 3</span><br/><span class="rvts18">&nbsp; &nbsp; ? GetValueStrMap(p , "string" &amp; i)</span><br/><span class="rvts18">Next</span></p>
+<p class="rvps2"><span class="rvts18"></span><br/><span class="rvts19">' change value for key: string2</span><br/><span class="rvts18">SetValueStrMap(p , "string2" , str(100))</span><br/><span class="rvts18">? "Output after changes"</span><br/><span class="rvts18">For i As Long = 1 To 3</span><br/><span class="rvts18">&nbsp; &nbsp; ? GetValueStrMap(p , "string" &amp; i)</span><br/><span class="rvts18">Next</span><br/><span class="rvts18">DeleteMap(p , 1)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps12"><span class="rvts33">1</span><br/><span class="rvts33">2</span><br/><span class="rvts33">3</span><br/><span class="rvts33">Output after changes</span><br/><span class="rvts33">1</span><br/><span class="rvts33">100</span><br/><span class="rvts33">3</span></p>
+<p class="rvps12"><span class="rvts33"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

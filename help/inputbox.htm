@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>InputBox</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">InputBox</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> InputBox(ByRef Caption As String="", ByRef Message As String="Enter text:", ByRef DefaultString As String="", ByVal flag As Integer=0, ByVal flag2 As Integer=0, hParentWin as Hwnd = 0) As String</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Window (dialog) for receiving input from the user&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">Caption</span><span class="rvts6"> - the text in the caption of the window</span></p>
+<p class="rvps5"><span class="rvts21">Message</span><span class="rvts6"> - message text</span></p>
+<p class="rvps5"><span class="rvts21">DefaultString</span><span class="rvts6"> - the text in the default input box</span></p>
+<p class="rvps5"><span class="rvts21">flag</span><span class="rvts6"> - Windows only (see below)</span></p>
+<p class="rvps5"><span class="rvts21">flag2</span><span class="rvts6"> - if it is not equal to zero, then the default text (DefaultText) when entered by the user is automatically erased</span></p>
+<p class="rvps5"><span class="rvts21">hParentWin</span><span class="rvts6"> - Specify the parent window for the dialog&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">? InputBox("InputBox",,"Default Text")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Sleep(5000)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="310" height="130" alt="" style="vertical-align: text-bottom;" src="lib/libliblib10_32_14.jpeg"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts41">Flag parameter:</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts6">ES_AUTOHSCROLL - Automatically scrolls the text to the right by 10 characters when the user types a character at the end of the line. When the user presses the ENTER key, the control scrolls all the text back to set zero.</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts6">ES_AUTOVSCROLL - Automatically moves text up one page when the user presses the ENTER key on the last line.</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts6">ES_CENTER - Center text in a multiline text edit field.</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts6">ES_LEFT - Justify text on the left.</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts6">ES_LOWERCASE - Converts all characters to lower case as they are printed inside the text edit field.</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts6">ES_MULTILINE - Indicates a multi-line text editing window. &nbsp;The default value is a single-line text editing window. &nbsp;When the multiline edit field is in the dialog box, the default response to pressing the ENTER key should activate the default button. &nbsp;To use the ENTER key to translate a string, use the ES_WANTRETURN style. &nbsp;When a multiline edit window is not in a dialog box and the ES_AUTOVSCROLL style is defined, the edit box shows as many lines as possible and scrolls vertically when the user presses the ENTER key. &nbsp;If you do not define ES_AUTOVSCROLL, the editing window shows as many lines as possible and beeps if the user presses the ENTER key, but no more lines can be displayed in the window. &nbsp;If you define the ES_AUTOHSCROLL style, the multiline editing window automatically horizontally scrolls when the carriage passes over the right edge of the control. &nbsp;To start a new line, the user must press the ENTER key. &nbsp;If you do not define ES_AUTOHSCROLL, the control, when necessary, automatically transfers the word to the beginning of the next line without breaking it. &nbsp;A new line is also formed if the user presses the ENTER key. &nbsp;The window size determines the position of the word transition to the new line. &nbsp;If the window size changes, the position of the transition to a new line is changed, and the text is restored. &nbsp;A multiline text editing window may have scroll bars. &nbsp;The edit window with scroll bars processes its own messages from the scroll bar. &nbsp;Note that the edit window without scroll bars scrolls the text as described in the previous paragraphs and processes any scroll messages sent by the parent window.</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts6">ES_NOHIDESEL - Negates the default behavior for a text edit field. The default behavior hides the selection when the control loses the input focus and inverts the selection when the control panel accepts the input focus. If you specify ES_NOHIDESEL, the selected text is inverted, even if the control panel does not have focus.</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts6">ES_NUMBER - Allows you to enter only numbers in the edit field (NOTE: this only allows the input of characters 0 1 2 3 4 5 6 7 8 9 It does NOT allow the input of + - . characters.)</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts6">ES_OEMCONVERT - Converts text entered into the editing window. &nbsp;Text is converted from the Windows character set to the OEM character set, and then back to the Windows set. This ensures an appropriate character conversion when the CharToOem function is called from an application program to convert the Windows string in the editing window to OEM characters. This style is most useful for text editing windows that contain file names.</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts6">ES_PASSWORD - Displays an asterisk (*) instead of each character entered from the keyboard into the edit window. You can use the EM_SETPASSWORDCHAR message to replace the character that is displayed.</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts6">ES_READONLY - Prevents the user from entering or editing text in the edit window.</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts6">ES_RIGHT Aligns the text in the multiline edit window to the right.</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts6">ES_UPPERCASE - Converts all characters to uppercase characters when they are entered into the edit window.</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts6">ES_WANTRETURN — Determines that the service carriage return code is inserted when the user presses the ENTER key when entering text into a multiline text editing field in a dialog box. &nbsp;If you do not define this style by pressing the ENTER key, you will get the same effect as if you pressed the default command button of the dialog box. &nbsp;This style has no effect in a single-line edit window.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

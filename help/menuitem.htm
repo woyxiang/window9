@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>MenuItem</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">MenuItem</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> MenuItem OverLoad(ByVal number As Integer,ByVal menu As HMENU,Byref sName As String, ByVal flag As Integer=0 ) As Integer</span><br/><span class="rvts6"></span><br/><span class="rvts15">Function</span><span class="rvts6"> MenuItem OverLoad(ByVal number As Integer,ByVal menu As HMENU,ByVal iName As integer, ByVal flag As Integer=MF_BITMAP ) As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Allows you to create menu items. &nbsp;This is an overloaded function; in the Windows system it is possible to use both text lines with small icons and images without text lines; on a Linux system, only text strings with small icons.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">number</span><span class="rvts6">&nbsp;- Item number. &nbsp;The use of numbers from 2 to 65535 is recommended. &nbsp;The use of 0 is prohibited. Using 1 can cause some events to overlap.</span></p>
+<p class="rvps5"><span class="rvts21">menu</span><span class="rvts6">&nbsp;- menu handle created by the MenuTitle function</span></p>
+<p class="rvps5"><span class="rvts21">sName</span><span class="rvts6"> or </span><span class="rvts21">&nbsp;iName</span><span class="rvts6">&nbsp;-&nbsp;On Windows, text or bitmap handle. In linux, only text.</span></p>
+<p class="rvps5"><span class="rvts21">flag</span><span class="rvts6">&nbsp;- (</span><span class="rvts15">windows only</span><span class="rvts6">) flag can be:</span></p>
+<p class="rvps8"><span class="rvts6">MF_BITMAP - Uses a bitmap as a menu item. The lpNewItem parameter contains a bitmap descriptor.</span></p>
+<p class="rvps8"><span class="rvts6">MF_CHECKED - Puts a check mark next to a menu item. If the application provides check marks (see SetMenuItemBitmaps), this flag displays a bitmap on the screen next to the menu item.</span></p>
+<p class="rvps8"><span class="rvts6">MF_DISABLED - Disables the menu item so that it cannot be selected, but the checkbox does not color it gray.</span></p>
+<p class="rvps8"><span class="rvts6">MF_ENABLED - Enables a menu item so that it can be selected and restores it from an inaccessible state.</span></p>
+<p class="rvps8"><span class="rvts6">MF_GRAYED - Disables the menu item and turns it gray (makes it unavailable), so it cannot be selected.</span></p>
+<p class="rvps8"><span class="rvts6">MF_MENUBARBREAK - Performs the same function as the MF_MENUBREAK flag for the menu bar. For a pop-up menu, submenu, or context menu, the new column is separated from the old column by a vertical line.</span></p>
+<p class="rvps8"><span class="rvts6">MF_MENUBREAK - Puts an item in a new row (for a menu bar) or in a new column (for a pop-up menu, submenu, or context menu) without splitting the columns.</span></p>
+<p class="rvps8"><span class="rvts6">MF_OWNERDRAW - Specifies that the item is a "native" item (drawn by the user). Before a menu is displayed for the first time, the window that owns it receives a WM_MEASUREITEM message to retrieve the width and height of the menu item. The WM_DRAWITEM message is then sent to the window procedure of the owner window whenever the appearance of a menu item needs to be modified.</span></p>
+<p class="rvps8"><span class="rvts6">MF_POPUP - Specifies that a menu item opens a pop-up menu or submenu. The uIDNewItem parameter defines the handle of a pop-up menu or submenu. This flag is used to add a menu name to the menu bar, or a menu item that opens a submenu of a pop-up menu, submenu or context menu.</span><br/><span class="rvts6">MF_SEPARATOR - Draws a horizontal dividing line. This flag is used only in the pop-up menu, submenu or context menu. A row cannot be inaccessible, locked, or highlighted. The lpNewItem and uIDNewItem parameters are ignored.</span></p>
+<p class="rvps8"><span class="rvts6">MF_STRING - Specifies that the menu item is a text string; the lpNewItem parameter points to a line.</span></p>
+<p class="rvps8"><span class="rvts6">MF_UNCHECKED - Removes the check mark next to the item (default value). If the application provides bitmaps (icons) of a checkmark (see SetMenuItemBitmaps), this flag shows the unchecked checkmark next to the menu item on the screen.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As HMENU menu,MenName,MenName1</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">OpenWindow("",10,10,400,400)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">menu=Create_Menu()</span><br/><span class="rvts18">MenName=MenuTitle(menu,"File")</span><br/><span class="rvts18">MenName1=MenuTitle(menu,"Help")</span><br/><span class="rvts18">MenuItem(1001,MenName,"1 Menu")</span><br/><span class="rvts18">MenuBar(MenName)</span><br/><span class="rvts18">MenuItem(1002,MenName,"2 Menu")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var event=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventMenu then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Select case EventNumber</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 1001</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; MessBox("","1 Menu")</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 1002</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; MessBox("","2 Menu")</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End Select</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="190" height="113" alt="" style="vertical-align: text-bottom;" src="lib/libliblib14311432.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

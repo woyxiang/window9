@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>Printer</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header_content"></a><span class="rvts0"><span class="rvts11">Printer</span></span></h1>
+<h1 class="rvps4"><a name="topic_content"></a><span class="rvts0"><span class="rvts11">Print review</span></span></h1>
+<p class="rvps5"><span class="rvts6">The functions of this section will help to output information to the printer. Since a large part of the libraries have the ability to print, in order to avoid overlapping, I decided to put the functions in the window9 namespace. Only two functions (HWNDPrinter and TextPrinter) are global and self-sufficient, access to the rest through the name window9</span><br/><span class="rvts6"></span><br/><span class="rvts15">HWNDPrinter</span><span class="rvts6"> - prints the client part of the window.</span><br/><span class="rvts6"></span><br/><span class="rvts15">TextPrinter</span><span class="rvts6"> - prints any amount of text, while formatting it so that the text is placed on many pages if necessary. Standard text formatting suffers and is adjusted according to the print page. The function can display in a selectable font, the background color of the text, and the color of the text itself. It was planned mainly for voluminous text that does not need special formatting.</span><br/><span class="rvts6"></span><br/><span class="rvts6">For printing, you can use the namespace functions, as well as the drawing functions without Alpha transparency options.</span><br/><span class="rvts6"></span><br/><span class="rvts6">List of supported drawing functions:</span><br/><span class="rvts6"></span><br/><span class="rvts6">Lineraw</span><br/><span class="rvts6">Pixdraw</span><br/><span class="rvts6">Boxdraw</span><br/><span class="rvts6">Roundboxoxraw</span><br/><span class="rvts6">Rounddraw</span><br/><span class="rvts6">Circledraw</span><br/><span class="rvts6">Fontontraw</span><br/><span class="rvts6">Textdraw</span><br/><span class="rvts6">Polylinedraw</span><br/><span class="rvts6">Focusraw</span><br/><span class="rvts6"></span><br/><span class="rvts6">If you need to use the drawing functions, you need to adjust the sizes due to the large difference in the sizes of the drawing and printing contexts. To do this, multiply the dimensions by the percentage that is in the structure of the SinglePoint type parameter of the StartPrinter function. The StartPrinter function not only prepares printing and displays a standard dialog, but also returns HDC prints (in the Windows), as well as fills the two available structure fields (x and y).</span><br/><span class="rvts6"></span><br/><span class="rvts41">For example:</span></p>
+<p class="rvps8"><span class="rvts18">#include "window9.bi"</span></p>
+<p class="rvps8"><span class="rvts18"></span><br/><span class="rvts18">Dim Po As window9.SinglePoint</span></p>
+<p class="rvps8"><span class="rvts18"></span><br/><span class="rvts18">window9.StartPrinter(@po)</span><br/><span class="rvts18">window9.PageStart()</span><br/><span class="rvts18">BoxDraw(10*po.x,10*po.y,100*po.x,100*po.y,,&amp;hff00ff)</span><br/><span class="rvts18">window9.PageEnd()</span><br/><span class="rvts18">window9.StopPrinter()</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6">The code above prints a pink rectangle, and you can probably see that each coordinate is multiplied by a percentage.</span><br/><span class="rvts6"></span><br/><span class="rvts6">The TextDraw function can output text to any place without restrictions on the use of fonts. It is not affected by the indentation function of the text. The text can be displayed at any angle when setting the font.</span><br/><span class="rvts6"></span><br/><span class="rvts41">Example:</span></p>
+<p class="rvps8"><span class="rvts18">#include "window9.bi"</span></p>
+<p class="rvps8"><span class="rvts18"></span><br/><span class="rvts18">Dim Po As window9.SinglePoint</span></p>
+<p class="rvps8"><span class="rvts18"></span><br/><span class="rvts18">window9.StartPrinter(@po)</span><br/><span class="rvts18">window9.PageStart()</span><br/><span class="rvts18">FontDraw(LoadFont("arial",22*po.x,45))&nbsp;</span><br/><span class="rvts18">TextDraw(100*po.x,100*po.y,"FreeBasic",-1,&amp;hFF0000)</span><br/><span class="rvts18">window9.PageEnd()</span><br/><span class="rvts18">window9.StopPrinter()</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6">As you probably noticed, the font size is also adjusted.</span><br/><span class="rvts6"></span><br/><span class="rvts41">Namespace Functions:</span><br/><span class="rvts6"></span><br/><span class="rvts6">StartPrinter - displays the document parameters dialog, prepares printing, returns context and percentage ratio of HDC sizes</span><br/><span class="rvts6">StopPrinter - finishes printing a document, frees up resources</span><br/><span class="rvts6">FramePage - displays the page parameters dialog, sets the preliminary coordinates of the indents, and also receives them.</span><br/><span class="rvts6">PrintText - displays the text in the desired rectangle. Cannot display text at an angle.</span><br/><span class="rvts6">PrintImage - prints a bitmap (figure)</span><br/><span class="rvts6">ColorPrinter - sets the background color of the text and the color of the text itself</span><br/><span class="rvts6">FontPrinter - sets the desired font</span><br/><span class="rvts6">GetRealSize - fills the input parameters of the function with the dimensions of the print area, not including indents (the area within indents)</span><br/><span class="rvts6">GetCountLine - returns the number of possible text lines in the print area of ​​the current page, may vary due to the font</span><br/><span class="rvts6">GetFullSize - fills the input parameters of the function with the dimensions of the print area, including indentation (the entire area)</span><br/><span class="rvts6">GetLenString - Gets the line length in pixels, can be used to control text within the print area.</span><br/><span class="rvts6">PageStart - starts printing a new page of a document</span><br/><span class="rvts6">PageEnd - ends page printing</span><br/><span class="rvts6">GetCountDoc - gets the number of copies of documents</span><br/><span class="rvts6">DocumentStart (only windows) - start a new document</span><br/><span class="rvts6">DocumentEnd (only windows) - finish a document</span><br/><span class="rvts6"></span><br/><span class="rvts6"></span><br/><span class="rvts6">The StartPrinter function is required upon initialization. It should begin the printing procedure.</span><br/><span class="rvts6"></span><br/><span class="rvts6">Namespace functions are used with real sizes; they do not need to adjust the sizes percentage.</span><br/><span class="rvts6"></span><br/><span class="rvts41">Example:</span></p>
+<p class="rvps8"><span class="rvts18">#include "window9.bi"</span></p>
+<p class="rvps8"><span class="rvts18"></span><br/><span class="rvts18">Dim font As FontPrint</span></p>
+<p class="rvps8"><span class="rvts18"></span><br/><span class="rvts18">font.Name_="Arial"</span><br/><span class="rvts18">font.size=22</span><br/><span class="rvts18">font.Italic=1</span></p>
+<p class="rvps8"><span class="rvts18"></span><br/><span class="rvts18">window9.StartPrinter()</span><br/><span class="rvts18">window9.PageStart()</span><br/><span class="rvts18">window9.FontPrinter(@font)</span><br/><span class="rvts18">window9.PrintText("FreeBasic programming language",100,100,300,200,DT_WORDBREAK )</span><br/><span class="rvts18">window9.PageEnd()</span><br/><span class="rvts18">window9.StopPrinter()</span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

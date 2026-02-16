@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>EditorGadget</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">EditorGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> EditorGadget(ByVal gadget As Long, ByVal x As Long, ByVal y As Long, ByVal w As Long,ByVal h As Long, ByRef text As String="", ByVal style As Long=0 ,ByVal tag as long = 0) As HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Text Gadget (editor).</span></p>
+<p class="rvps5"><span class="rvts6">Set the text in the gadget using function SetGadgetText</span></p>
+<p class="rvps5"><span class="rvts6">Get the text from the gadget using function GetGadgetText</span></p>
+<p class="rvps5"><span class="rvts6">Set the color in the gadget using function SetGadgetColor</span></p>
+<p class="rvps5"><span class="rvts6">Get the color from the gadget using function GetGadgetColor</span></p>
+<p class="rvps5"><span class="rvts6">Install the font in the gadget using function SetGadgetFont</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- ID &nbsp;Number (any natural number greater than zero, can be 1, 2, 3, 4, etc.)</span></p>
+<p class="rvps5"><span class="rvts21">x,y,w,h</span><span class="rvts6">&nbsp;- Location and Dimensions</span></p>
+<p class="rvps5"><span class="rvts21">text&nbsp;</span><span class="rvts6">- Any text</span></p>
+<p class="rvps5"><span class="rvts21">style</span><span class="rvts6">&nbsp;- Style can be:</span><br/><span class="rvts6"></span><br/><span class="rvts12">For Windows and Linux:</span></p>
+<p class="rvps8"><span class="rvts6">ES_CENTER - Aligns text in a multiline text edit box in the centre.</span><br/><span class="rvts6">ES_LEFT - Aligns the text to the left.</span><br/><span class="rvts6">ES_RIGHT - Aligns the text in the multiline editing window to the right.</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts12">Windows Only:</span></p>
+<p class="rvps8"><span class="rvts6">ES_AUTOHSCROLL - Automatically scrolls text to the right by 10 characters when the user prints the character at the end of the stitch. When the user presses the ENTER key, the control scrolls all the text back to set the zero.</span></p>
+<p class="rvps8"><span class="rvts6">ES_AUTOVSCROLL - Automatically moves the text up one page when the user presses the ENTER key on the last line.</span></p>
+<p class="rvps8"><span class="rvts6">ES_LOWERCASE - Converts all characters to lowercase because they are printed inside the text edit field.</span></p>
+<p class="rvps8"><span class="rvts6">ES_MULTILINE - Denotes a multi-string text editing window. &nbsp;The default Value is a single-line text editing window. &nbsp;When the Multi-string edit box is in a dialog box, the default response to the ENTER key must be activated by the default button. &nbsp;To use the ENTER key to translate a string, use the ES_WANTRETURN style. &nbsp;When the Multi-string edit box is not in the dialog box and the ES_AUTOVSCROLL style is defined, the edit box shows as many lines as possible and scrolls vertically when the user presses ENTER. &nbsp;If You do not define ES_AUTOVSCROLL, the edit window shows as many lines as possible and beeps if the user presses ENTER, but no more lines can be displayed in the window. &nbsp;If You define the ES_AUTOHSCROLL style, the multi-string editing window automatically scrolls horizontally when the carriage passes behind the right edge of the control. &nbsp;To start a new line, the user must press ENTER. &nbsp;If You do not define ES_AUTOHSCROLL, the control, when necessary, automatically moves without breaking the word to the beginning of the next line. &nbsp;A New line is generated when the user presses ENTER. &nbsp;The window size determines the position of the word's transition to a new line. &nbsp;If the size of the window changes, the position of the new line changes and the text is restored. &nbsp; Multi-String text editing window can have scrolling rulers. &nbsp;The editing Window with scroll bars processes their own messages from the scroll bar. &nbsp;Notice that the edit box without the scroll bars scrolls the text as described in the previous paragraphs and processes any scrolling messages sent by the parent window.</span></p>
+<p class="rvps8"><span class="rvts6">ES_NOHIDESEL - Denies the default behavior for the text editing field. &nbsp;The default behavior hides the selection when the control loses its input focus and inverates the selection when the Control Panel accepts input focus. &nbsp;If You define ES_NOHIDESEL, the selected text is inverted even if the control Panel does not have focus.</span></p>
+<p class="rvps8"><span class="rvts6">ES_NUMBER - Allows you to enter only numbers in the range 0 - 9 in the edit field (it does not allow decimal points, commas, negative or positive signs).</span></p>
+<p class="rvps8"><span class="rvts6">ES_OEMCONVERT - Converts text entered into an edit window. &nbsp;The Text is converted from the Windows character set to the OEM character set and then back to the Windows set. &nbsp;This guarantees a corresponding symbolic conversion when the CharToOem function is called from the application to convert the Windows string in the edit window to OEM characters. &nbsp;This style is most useful for text editing windows that contain file names.</span></p>
+<p class="rvps8"><span class="rvts6">ES_PASSWORD - Displays an asterisk (*) instead of each character entered from the keyboard in the edit window. &nbsp;You can use the EM_SETPASSWORDCHAR message to replace the symbol that is displayed.</span></p>
+<p class="rvps8"><span class="rvts6">ES_READONLY - Does not allow the user to enter or edit text in the edit window.</span></p>
+<p class="rvps8"><span class="rvts6">ES_UPPERCASE - Converts all characters into uppercase characters when they are entered in the edit window.</span></p>
+<p class="rvps8"><span class="rvts6">ES_WANTRETURN - Specifies that the carriage return Service code is inserted when the user presses ENTER when entering text in a multiline text edit field in the dialog box. &nbsp;If You do not define this style by pressing ENTER, you get the same effect as if you clicked the default command button of the dialog box. &nbsp;This style has no effect in a one-line editing window.</span></p>
+<p class="rvps5"><span class="rvts21">tag</span><span class="rvts6">&nbsp;- Only for Linux. Highlighting selected text, can be:</span></p>
+<p class="rvps8"><span class="rvts6">0 - by default, while the tag for highlighting the text selection will be created automatically with the colors bg "# 8EAD6F", fg "#FFFFFF"</span></p>
+<p class="rvps8"><span class="rvts6">1 - you need to create the tag yourself before using the SetSelectTextEditorGadget function, but after using the EditorGadget function. The name should be "gui_tag_bg_fg". Example of creation:&nbsp;</span></p>
+<p class="rvps8"><span class="rvts6">dim as GtkTextBuffer ptr buffer</span></p>
+<p class="rvps8"><span class="rvts6">buffer = gtk_text_view_get_buffer( GTK_TEXT_VIEW( gadgetid(NUMBER_GADGET) ))</span></p>
+<p class="rvps8"><span class="rvts6">gtk_text_buffer_create_tag(buffer, "gui_tag_bg_fg","background", "#444444", "foreground", "#FFFFFF", NULL)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As integer event</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">OpenWindow("1",300,10,400,400)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">EditorGadget(1,10,10,300,300, "Editor")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="400" height="400" alt="" style="vertical-align: text-bottom;" src="lib/libliblib13_02_34.jpeg"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

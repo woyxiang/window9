@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>SetStatusBarField</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">SetStatusBarField</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">sub</span><span class="rvts6"> SetStatusBarField(ByVal gadget As Long ,ByVal NField As long, ByVal Width As Long, ByRef Text As String)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Installs, or more precisely, divides StatusBarGadget into scopes. &nbsp;In the future, you can change the size and text of the same function.</span></p>
+<p class="rvps5"><span class="rvts6">Note for Windows: If you need to download icons in StatusBar, you can read more information here </span><a class="rvts24" href="http://msdn.microsoft.com/en-us/library/bb760726(v=VS.85).aspx">сайте</a></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- Gadget number</span></p>
+<p class="rvps5"><span class="rvts21">NField</span><span class="rvts6">&nbsp;- Number of the separating area. The first should start with 0, and the rest should follow in order 1, 2, 3, etc.</span></p>
+<p class="rvps5"><span class="rvts21">Width</span><span class="rvts6">&nbsp;- Width of the area, starting from the left edge of the window's client area. &nbsp;If it is -1, then to the right of the client area of the window.</span></p>
+<p class="rvps5"><span class="rvts21">Text&nbsp;</span><span class="rvts6">- Any text for the area</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim As HWND hwnd</span></p>
+<p class="rvps5"><span class="rvts18">hwnd=OpenWindow("Test",10,10,500,500)</span><br/><span class="rvts18">StatusBarGadget(1,"StatusBarGadget")</span><br/><span class="rvts18">SetStatusBarField(1,0,100,"one")</span><br/><span class="rvts18">SetStatusBarField(1,1,200,"two")</span><br/><span class="rvts18">SetStatusBarField(1,2,-1,"three")</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If Event=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="499" height="81" alt="" style="vertical-align: text-bottom;" src="lib/libliblib1338.png"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

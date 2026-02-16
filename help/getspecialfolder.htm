@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>GetSpecialFolder</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">GetSpecialFolder</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">function</span><span class="rvts6"> GetSpecialFolder(ByVal folderFlag As integer) As String</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Returns a special folder. &nbsp;Which one depends on folderFlag</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">folderFlag</span><span class="rvts6">&nbsp;- flag can be:</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_FLAG_CREATE - This CSIDL can be combined with other CSIDLs so that a directory is created if it is missing.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_ADMINTOOLS - Directory "administrative tools" for a specific user.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_ALTSTARTUP - The directory responsible for the "Startup" at non-localized start.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_APPDATA - C: \ Documents and Settings \ username \ Application Data.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_BITBUCKET - A virtual directory containing objects in a user basket (Recycle Bin).</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_COMMON_ADMINTOOLS - "administrative tools" for all computer users.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_COMMON_ALTSTARTUP - Non-localized startup (Startup) for all users. Available only in the Windows NT family.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_COMMON_APPDATA - C: \ Documents and Settings \ All Users \ Application Data.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_COMMON_DESKTOPDIRECTORY - Desktop for all users C: \ Documents and Settings \ All Users \ Desktop. Available on Windows NT systems only.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_COMMON_DOCUMENTS - Documents for all users C: \ Documents and Settings \ All Users \ Documents. Available on Windows NT and Windows 95, 98 with installed Shfolder.dll.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_COMMON_FAVORITES - Favorites for all users. Available only in the Windows NT family.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_COMMON_PROGRAMS - Directory for the Start-&gt; Programs menu for all users C: \ Documents and Settings \ All Users \ Start Menu \ Programs. Available only in the Windows NT family.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_COMMON_STARTMENU - Start menu directory C: \ Documents and Settings \ All Users \ Start Menu. Available only in the Windows NT family.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_COMMON_STARTUP - C: \ Documents and Settings \ All Users \ Start Menu \ Programs \ Startup. Available only in the Windows NT family.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_COMMON_TEMPLATES - C: \ Documents and Settings \ All Users \ Templates. Available only in the Windows NT family.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_CONTROLS - A virtual directory containing icons for Control Panel applications.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_COOKIES - C: \ Documents and Settings \ username \ Cookies.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_DESKTOP - The virtual folder of the Windows desktop.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_DESKTOPDIRECTORY - A directory that physically stores file objects for the desktop (not to be confused with the desktop directory itself). Usually C: \ Documents and Settings \ username \ Desktop.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_DRIVES - The virtual directory "My Computer", which contains everything about the local computer: storage devices, printers and Control Panel. The directory may also contain mapped network drives.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_FAVORITES - Favorites for a specific user C: \ Documents and Settings \ username \ Favorites.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_FONTS - A virtual directory containing fonts. Usually C: \ WINNT \ Fonts.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_HISTORY - The physical directory in which Internet history is stored.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_INTERNET - A virtual directory for the Internet.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_INTERNET_CACHE - C: \ Documents and Settings \ username \ Temporary Internet Files.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_LOCAL_APPDATA - C: \ Documents and Settings \ username \ Local Settings \ Application Data.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_MYMUSIC - C: \ Documents and Settings \ User \ My Documents \ My Music.</span></p>
+<p class="rvps8"><span class="rvts6">SIDL_MYPICTURES - C: \ Documents and Settings \ username \ My Documents \ My Pictures.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_NETHOOD - C: \ Documents and Settings \ username \ NetHood. This is not the same as CSIDL_NETWORK.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_NETWORK - Network Neighborhood - virtual folder.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_PERSONAL - C: \ Documents and Settings \ username \ My Documents. To access this virtual directory, use the technology described in File System Management.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_PRINTERS - A virtual directory with printers installed.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_PRINTHOOD - A directory that contains links to objects that may exist in the Printers virtual folder. Usually C: \ Documents and Settings \ username \ PrintHood.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_PROFILE - Directory with user profile.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_PROGRAM_FILES - C: \ Program Files.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_PROGRAM_FILES_COMMON - C: \ Program Files \ Common. Available only on Windows NT, Windows 2000, and Windows XP. Not available on Windows Millennium Edition (Windows Me).</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_PROGRAMS - C: \ Documents and Settings \ username \ Start Menu \ Programs.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_RECENT - Directory containing frequently used documents C: \ Documents and Settings \ username \ Recent. To create a shortcut in this directory, you can use the SHAddToRecentDocs function.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_SENDTO - C: \ Documents and Settings \ username \ SendTo.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_STARTMENU - C: \ Documents and Settings \ username \ Start Menu.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_STARTUP - C: \ Documents and Settings \ username \ Start Menu \ Programs \ Startup.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_SYSTEM - C: \ WINNT \ SYSTEM32.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_TEMPLATES - Directory with document templates.</span></p>
+<p class="rvps8"><span class="rvts6">CSIDL_WINDOWS - Directory specified in the environment variables% windir% or% SYSTEMROOT%. Usually C: \ WINNT.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">For a As Byte=0 To 62</span><br/><span class="rvts18">&nbsp;? GetSpecialFolder(a)</span><br/><span class="rvts18">Next</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Sleep</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>TextGadget</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">TextGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> TextGadget(ByVal gadget As Long, ByVal x As Long, ByVal y As Long, ByVal w As Long, ByVal h As Long, ByRef text As String="", ByVal style As Long=SS_NOTIFY) As HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">A Gadget that displays text.</span></p>
+<p class="rvps5"><span class="rvts6">Set the text in the gadget using function SetGadgetText</span></p>
+<p class="rvps5"><span class="rvts6">Get the text from the gadget using function GetGadgetText</span></p>
+<p class="rvps5"><span class="rvts6">Set the color in the gadget using function SetGadgetColor</span></p>
+<p class="rvps5"><span class="rvts6">Get the color from the gadget using function GetGadgetColor</span></p>
+<p class="rvps5"><span class="rvts6">Install the font in the gadget using function SetGadgetFont</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- ID &nbsp;Number (any natural number greater than zero, can be 1, 2, 3, 4, etc.)</span></p>
+<p class="rvps5"><span class="rvts21">x,y,w,h</span><span class="rvts6">&nbsp;- Location and Dimensions</span></p>
+<p class="rvps5"><span class="rvts21">text&nbsp;</span><span class="rvts6">- Any text in the gadget</span></p>
+<p class="rvps5"><span class="rvts21">style</span><span class="rvts6">&nbsp;- Style can be:</span><br/><span class="rvts6"></span><br/><span class="rvts12">For Windows and Linux:</span></p>
+<p class="rvps8"><span class="rvts6">SS_LEFT - Defines A simple rectangle and aligns to the left edge of the text placed in the rectangle. The Text is formatted before it is displayed. Words that extend beyond the end of the line are automatically moved to the beginning of the next line aligned on the left edge.</span></p>
+<p class="rvps8"><span class="rvts6">SS_CENTER - Defines A simple rectangle and aligns the text of the error code in the rectangle to the center. The Text is formatted before it is displayed on the screen. Words that extend beyond the end of the line are automatically moved to the beginning of the next centered row.</span></p>
+<p class="rvps8"><span class="rvts6">SS_RIGHT - Defines A simple rectangle and aligns the right edge of the text placed in the rectangle. The Text is formatted before it is displayed on the screen. Words that extend beyond the end of the line are automatically moved to the beginning of the next line aligned with the right edge.</span></p>
+<p class="rvps8"><span class="rvts6">SS_NOTIFY - Sends STN_CLICKED and STN_DBLCLK notification messages to the parent window when the user clicks or double-clicks the control. In Linux Double click for this gadget does not work.</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6"></span><br/><span class="rvts12">Windows Only:</span></p>
+<p class="rvps8"><span class="rvts6">SS_BITMAP &nbsp;- Specifies that a bitmap should be displayed in a static control. The error code text is the name of a bitmap (not a file name) defined in a different place in the resource file. The style ignores the nWidth and nHeight parameters; the control automatically sets its own dimensions to fit the bitmap.</span></p>
+<p class="rvps8"><span class="rvts6">SS_BLACKFRAME - Defines a window with a frame using the same color as the frame of the main window. This color is black by default in the Windows color system.</span></p>
+<p class="rvps8"><span class="rvts6">SS_BLACKRECT - Defines a rectangle filled with the current window border color. By default, this color is black in the Windows color system.</span></p>
+<p class="rvps8"><span class="rvts6">SS_CENTERIMAGE - Specifies that the midpoint of a static control with the SS_BITMAP or SS_ICON style should remain fixed when the control changes. The four sides are adjusted to fit the new bitmap or icon. If the static control has the SS_BITMAP style and the bitmap is smaller than the control's working area, the working area is filled with the pixel color of the upper left corner of the bitmap. If the static control has the SS_ICON style, the icon appears, but does not color the work area.</span></p>
+<p class="rvps8"><span class="rvts6">SS_GRAYFRAME - Specifies the field of the window with the frame displayed in the same color as the screen background (desktop). By default, this color is gray in the Windows color system.</span></p>
+<p class="rvps8"><span class="rvts6">SS_GRAYRECT - Defines a rectangle filled with the current screen background color. By default, this color is gray in the Windows color system.</span></p>
+<p class="rvps8"><span class="rvts6">SS_ICON - Specifies the icon displayed in the dialog box. This text is the name of the icon (not the file name) defined elsewhere in the resource file. The style ignores the nWidth and nHeight parameters; the pictogram automatically sets its value.</span></p>
+<p class="rvps8"><span class="rvts6">SS_LEFTNOWORDWRAP - Defines a simple rectangle and left justification of the text placed in the rectangle. Tablets are expanding, but words are not transferred. Text that extends beyond the end of the line is clipped.</span></p>
+<p class="rvps8"><span class="rvts6">SS_METAPICT - Specifies that the image of the metafile should be displayed in a static control. This text is the name of the metafile image (not the file name) defined elsewhere in the resource file. A static metafile control has a fixed size; The metafile image is scaled to accommodate the work area of ​​the static control.</span></p>
+<p class="rvps8"><span class="rvts6">SS_NOPREFIX - Prevents the interpretation of any ampersand (&amp;) in the control text as an accelerator prefix character. They are displayed with the ampersand removed and the underlined character in the line following it. This style of static control can be included with any of the defined static controls. An application program can combine SS_NOPREFIX with other styles using the bitwise operator OR = OR (|). This can be useful when file names or other lines that may contain an ampersant (&amp;) should appear in the static dialog box control.</span></p>
+<p class="rvps8"><span class="rvts6">SS_RIGHTIMAGE - Specifies that the bottom right corner of a static control with the SS_BITMAP or SS_ICON style should remain fixed when the control changes. Only the top and left sides are adjusted to place a new bitmap or icon.</span></p>
+<p class="rvps8"><span class="rvts6">SS_SIMPLE - Defines a simple rectangle and displays a single line of text aligned to the left of the rectangle. The text string cannot be shortened or changed in any way. The parent control panel window or dialog box should not process the WM_CTLCOLORSTATIC message.</span></p>
+<p class="rvps8"><span class="rvts6">SS_WHITEFRAME - Specifies the field of the window with the frame displayed in the same color as the background of the window. By default, in the Windows color system, this color is white.</span></p>
+<p class="rvps8"><span class="rvts6">SS_WHITERECT - Defines a rectangle filled with the current background color of the window. By default, in the Windows color system, this color is white.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim As integer event</span></p>
+<p class="rvps5"><span class="rvts18">OpenWindow("1",300,10,150,100)</span><br/><span class="rvts18">TextGadget(1,10,10,80,30,"Hello World")</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="168" height="139" alt="" style="vertical-align: text-bottom;" src="lib/libliblib10_24_2223.jpeg"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

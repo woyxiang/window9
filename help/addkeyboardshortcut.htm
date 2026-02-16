@@ -1,0 +1,1609 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>AddKeyboardShortcut</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">AddKeyboardShortcut</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">function</span><span class="rvts6"> AddKeyboardShortcut(Hwnd as HWND , Syskey as integer , Shortcut as integer , IDevent as integer) as any ptr</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Allows you to set hotkeys for a given window.</span><br/><span class="rvts6">The same function can be used to change hotkeys: &nbsp;To do this, simply specify other keys at the same event.</span><br/><span class="rvts6">It can also disable the desired hot key: &nbsp;To do this, simply indicate NULL instead of the keys at the same event. &nbsp;If the function succeeds, the return value is a pointer to the created table of accelerator keys; otherwise, it is NULL. &nbsp; Linux, the return value is: GtkAccelGroup ptr</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">Hwnd</span><span class="rvts6">&nbsp;- Window handle for which hotkeys are set</span></p>
+<p class="rvps5"><span class="rvts21">Syskey</span><span class="rvts6">&nbsp;- System keys can be: FSHIFT, FALT, FCONTROL. &nbsp;You can also use FVIRTKEY if you need to use keys without combinations (shift, ctrl, alt)</span></p>
+<p class="rvps5"><span class="rvts21">Shortcut</span><span class="rvts6">&nbsp;- Any key (below list) . In linux, not all of the suggested keys can be used. &nbsp;For example, you cannot use the arrow keys, TAB, and some others (see the </span><a class="rvts24" href="https://ssl.microsofttranslator.com/bv.aspx?ref=TVert&from=&to=en&a=keys.bi">keys.bi</a><span class="rvts6">&nbsp;header). &nbsp;This is due to GTK limitations for accel_group. &nbsp;However, you can try to catch inaccessible keys using the eventkey message.</span></p>
+<p class="rvps5"><span class="rvts21">IDevent</span><span class="rvts6">&nbsp;- event number. &nbsp;The use of numbers from 2 to 65535 is recommended. &nbsp;The use of 0 is prohibited. &nbsp;Using 1 can cause some events to overlap.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Integer event</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var hwnd=OpenWindow("",10,10,200,200):CenterWindow(hwnd)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">AddKeyboardShortcut(hwnd,FCONTROL,VK_Q,1001) 'CTRL+Q</span><br/><span class="rvts18">AddKeyboardShortcut(hwnd,FCONTROL,VK_W,1002) 'CTRL+W</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventMenu Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Select case EventNumber</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 1001</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; MessBox("","1 Menu")</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 1002</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; MessBox("","2 Menu")</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End Select</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="199" height="200" alt="" style="vertical-align: text-bottom;" src="lib/libliblib1365.png"></p>
+<p class="rvps5"><span class="rvts6">&nbsp;</span></p>
+<h1 class="rvps4"><span class="rvts0"><span class="rvts42">KEYBOARD SCANCODES:&nbsp;</span></span></h1>
+<div class="rvps2">
+<table border="2" cellpadding="2" cellspacing="0" style="border-color: #0069b3; border-style: solid; border-spacing: 0px;">
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts41">WinApi Constant</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps2"><a name="tw-target-text"></a><span class="rvts65">Hex value</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts41">Keyboard or Mouse Equivalent</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_LBUTTON</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">01</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Left mouse button</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_RBUTTON</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">02</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Right mouse button</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_CANCEL</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">03</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Control-break processing</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_MBUTTON</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">04</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Middle mouse button</span><br/><span class="rvts6">(three-button mouse)</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">-</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">05-07</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Undefined</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_BACK</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">08</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">BACKSPACE key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_TAB</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">09</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">TAB key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">-</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">0A-0B</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Undefined</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_CLEAR</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">0C</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">CLEAR key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_RETURN</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">0D</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">ENTER key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">-</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">0E-0F</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Undefined</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_SHIFT</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">10</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">SHIFT key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_CONTROL</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">11</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">CTRL key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_MENU</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">12</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">ALT key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_PAUSE</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">13</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">PAUSE key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_CAPITAL</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">14</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">CAPS LOCK key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">-</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">15-19</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Зарезервировано для систем Kanji</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">-</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">1A</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Undefined</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_ESCAPE</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">1B</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">ESC key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">-</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">1C-1F</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Зарезервировано для систем Kanji</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_SPACE</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">20</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">SPACEBAR</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_PRIOR</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">21</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">PAGE UP key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_NEXT</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">22</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">PAGE DOWN key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_END</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">23</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">END key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_HOME</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">24</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">HOME key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_LEFT</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">25</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">LEFT ARROW key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_UP</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">26</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">UP ARROW key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_RIGHT</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">27</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">RIGHT ARROW key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_DOWN</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">28</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">DOW NARROW key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_SELECT</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">29</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">SELECT key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">-</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">2A</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Original equipment</span><br/><span class="rvts6">manufacturer (OEM) specific</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_EXECUTE</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">2B</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">EXECUTE key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_SNAPSHOT</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">2C</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">PRINT SCREEN key</span><br/><span class="rvts6">for Windows3.0 and later</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_INSERT</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">2D</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">INS key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_DELETE</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">2E</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">DEL key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_HELP</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">2F</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">HELP key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_0</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">30</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">0 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_1</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">31</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">1 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_2</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">32</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">2 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_3</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">33</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">3 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_4</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">34</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">4 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_5</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">35</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">5 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_6</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">36</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">6 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_7</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">37</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">7 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_8</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">38</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">8 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_9</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">39</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">9 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">-</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">3A-40</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Undefined</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_A</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">41</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">A key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_B</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">42</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">B key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_C</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">43</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">C key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_D</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">44</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">D key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_E</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">45</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">E key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">46</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_G</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">47</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">G key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_H</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">48</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">H key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_I</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">49</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">I key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_J</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">4A</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">J key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_K</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">4B</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">K key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_L</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">4C</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">L key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_M</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">4D</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">M key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_N</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">4E</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">N key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_O</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">4F</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">O key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_P</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">50</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">P key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_Q</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">51</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Q key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_R</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">52</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">R key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_S</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">53</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">S key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_T</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">54</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">T key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_U</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">55</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">U key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_V</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">56</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">V key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_W</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">57</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">W key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_X</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">58</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">X key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_Y</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">59</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Y key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_Z</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">5A</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Z key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_LWIN</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">5B</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Left Windows key</span><br/><span class="rvts6">(Microsoft Natural Keyboard)</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_RWIN</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">5C</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Right Windows key</span><br/><span class="rvts6">(Microsoft Natural Keyboard)</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_APPS</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">5D</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Applications key</span><br/><span class="rvts6">(Microsoft Natural Keyboard)</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">-</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">5E-5F</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Undefined</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_NUMPAD0</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">60</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Numeric keypad 0 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_NUMPAD1</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">61</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Numeric keypad 1 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_NUMPAD2</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">62</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Numeric keypad 2 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_NUMPAD3</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">63</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Numeric keypad 3 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_NUMPAD4</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">64</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Numeric keypad 4 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_NUMPAD5</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">65</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Numeric keypad 5 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_NUMPAD6</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">66</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Numeric keypad 6 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_NUMPAD7</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">67</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Numeric keypad 7 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_NUMPAD8</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">68</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Numeric keypad 8 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_NUMPAD9</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">69</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Numeric keypad 9 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_MULTIPLY</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">6A</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Multiply key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_ADD</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">6B</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Add key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_SEPARATOR</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">6C</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Separator key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_SUBTRACT</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">6D</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Subtract key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_DECIMAL</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">6E</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Decimal key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_DIVIDE</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">6F</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Divide key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F1</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">70</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F1 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F2</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">71</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F2 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F3</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">72</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F3 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F4</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">73</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F4 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F5</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">74</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F5 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F6</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">75</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F6 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F7</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">76</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F7 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F8</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">77</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F8 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F9</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">78</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F9 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F10</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">79</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F10 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F11</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">7A</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F11 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F12</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">7B</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F12 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F13</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">7C</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F13 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F14</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">7D</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F14 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F15</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">7E</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F15 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F16</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">7F</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F16 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F17</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">80H</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F17 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F18</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">81H</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F18 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F19</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">82H</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F19 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F20</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">83H</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F20 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F21</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">84H</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F21 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F22</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">85H</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F22 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F23</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">86H</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F23 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_F24</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">87H</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F24 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">-</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">88-8F</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Unassigned</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_NUMLOCK</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">90</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">NUMLOCK key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_SCROLL</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">91</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">SCROLL LOCK key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">-</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">92-B9</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Unassigned</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">-</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">BA-C0</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">OEM specific</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">-</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">C1-DA</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Unassigned</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">-</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">DB-E4</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">OEM specific</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">-</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">E5</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Unassigned</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">-</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">E6</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">OEM specific</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">-</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">E7-E8</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Unassigned</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">-</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">E9-F5</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">OEM specific</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_ATTN</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F6</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Attn key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_CRSEL</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F7</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">CrSel key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_EXSEL</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F8</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">ExSel key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_EREOF</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">F9</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Erase EOF key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_PLAY</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">FA</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Play key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_ZOOM</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">FB</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Zoom key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_NONAME</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">FC</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Зарезервировано на будущее</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_PA1</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">FD</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">PA1 key</span></p>
+  </td>
+ </tr>
+ <tr valign="top">
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">VK_OEM_CLEAR</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">FE</span></p>
+  </td>
+  <td valign="middle" style="border-color : #ffffff #a0a0a0 #a0a0a0 #ffffff; border-style: solid; padding: 2px;">
+   <p class="rvps5"><span class="rvts6">Clear key</span></p>
+  </td>
+ </tr>
+</table>
+</div>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

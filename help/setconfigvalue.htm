@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>SetConfigValue</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h3 class="rvps7"><span class="rvts0"><span class="rvts31">SetConfigValue</span></span></h3>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> SetConfigValue(p As Any Ptr , sGroup As USTRING , sKey As USTRING , sValue As USTRING)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Adds or changes data (string) to the store. The data depends on the version of the library (ASCII or UNICODE).</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts32">p</span><span class="rvts6"> - storage handle created with ConfigCreate</span></p>
+<p class="rvps5"><span class="rvts32">sGroup</span><span class="rvts6"> - configuration group</span></p>
+<p class="rvps5"><span class="rvts32">sKey</span><span class="rvts6"> - key in sGroup configuration</span></p>
+<p class="rvps5"><span class="rvts32">sValue</span><span class="rvts6"> - any string of type USTRING</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps2"><span class="rvts18">#include "window9.bi"</span><br/><span class="rvts18">Dim As Any Ptr p = ConfigCreate()</span><br/><span class="rvts18">SetConfigValue(p , "Group1" , "Key1" , "data1")</span><br/><span class="rvts18">SetConfigValue(p , "Group1" , "Key2" , "data2")</span><br/><span class="rvts18">? GetConfigValue(p , "Group1" , "Key1")</span><br/><span class="rvts18">? GetConfigValue(p , "Group1" , "Key2")</span><br/><span class="rvts18">ConfigDelete(p)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps12"><span class="rvts33">data1</span><br/><span class="rvts33">data2</span></p>
+<p class="rvps12"><span class="rvts33"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

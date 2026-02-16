@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>CurveDrawA</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">CurveDrawA</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> CurveDrawA(ByVal Points As Any ptr,ByVal countPoints As Integer,ByVal RoundPoints As Single=0.5,ByVal ColorPen As integer=&amp;hff000000,ByVal flagcolorBK As Integer=1,ByVal ColorBk As integer=&amp;hff000000,ByVal brushPen as Any Ptr=0,byval brushBk as Any Ptr=0,ByVal widthPen As Single=1,ByVal Closed As Integer=0,ByVal fillmode As Integer=0)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Used to draw canonical splines</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">Points&nbsp;- PointF</span><span class="rvts6"> - type array with dots</span></p>
+<p class="rvps5"><span class="rvts21">countPoints</span><span class="rvts6">&nbsp;- number of points</span></p>
+<p class="rvps5"><span class="rvts21">RoundPoints</span><span class="rvts6">&nbsp;- force rounding points</span></p>
+<p class="rvps5"><span class="rvts21">ColorPen</span><span class="rvts6">&nbsp;- The color of the spline frame</span></p>
+<p class="rvps5"><span class="rvts21">flagcolorBK</span><span class="rvts6">&nbsp;- The flag responsible for filling the color may be,</span></p>
+<p class="rvps8"><span class="rvts6">0 - Don't fill in with color</span><br/><span class="rvts6">1 - fill in the color in ColorBk</span><br/><span class="rvts6">2 - fill in with the brush brush.</span></p>
+<p class="rvps5"><span class="rvts21">ColorBk</span><span class="rvts6">&nbsp;- The color of filling the spline</span></p>
+<p class="rvps5"><span class="rvts21">brushPen</span><span class="rvts6">&nbsp;- brush to fill the spline frame (can be created by CreateBrushA (gradient or texture) function). &nbsp;If &nbsp;0, ColorPen is used</span></p>
+<p class="rvps5"><span class="rvts21">brushBk</span><span class="rvts6">&nbsp;- brush to fill the spline (can be created by CreateBrushA (gradient or texture))</span></p>
+<p class="rvps5"><span class="rvts21">widthPen</span><span class="rvts6">&nbsp;- The width of the spline frame.</span></p>
+<p class="rvps5"><span class="rvts21">Closed</span><span class="rvts6">&nbsp;- Could be:</span></p>
+<p class="rvps8"><span class="rvts6">0 - don't connect the first and last point</span><br/><span class="rvts6">1 - connect the first and last point</span></p>
+<p class="rvps5"><span class="rvts21">fillmode</span><span class="rvts6">&nbsp;- Inland areas (more) mode, you may be...</span></p>
+<p class="rvps8"><span class="rvts6">FillModeAlternate= 0</span><br/><span class="rvts6">FillModeWinding=1</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts19">' (shows fillModeAlternate mode as well as two Closed modes)</span><br/><span class="rvts19">' (demonstrates FillModeAlternate mode as well as two Closed modes)</span><br/><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Any Ptr Gpbitmap=Create_ImageA(750,270)</span><br/><span class="rvts18">Dim As Hbitmap bmp</span><br/><span class="rvts18">Dim As HWND hw</span><br/><span class="rvts18">Dim As PointF Points(4)</span><br/><span class="rvts18">Dim As Single dAngle</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">For u &nbsp;As single=0.5 To 1.5 Step 1.0</span><br/><span class="rvts18">&nbsp; &nbsp;for i As Integer=0 to 4</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; dAngle = (i * 0.8 - 0.5) * 3.1415926535</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; points(i).x=(200 *(u + 0.48 * Cos(dAngle)))</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; points(i).y=(200 *(0.50 + 0.48 * Sin(dAngle)))</span><br/><span class="rvts18">&nbsp; &nbsp;Next</span><br/><span class="rvts18">&nbsp; &nbsp;ImageStartDrawA(Gpbitmap)</span><br/><span class="rvts18">&nbsp; &nbsp;ModeDrawA(4)</span><br/><span class="rvts18">&nbsp; &nbsp;CurveDrawA(@Points(0),5,0.5,&amp;hff0000ff,1,&amp;hFF0000FF,,,,Int(u),0)</span><br/><span class="rvts18">&nbsp; &nbsp;StopDrawA</span><br/><span class="rvts18">Next</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hw=OpenWindow("GDI+",100,100,420,230)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(hw)</span><br/><span class="rvts18">bmp=CreateHBitmapFromGpBitmap(GpBitmap,&amp;hf0f0F0)</span><br/><span class="rvts18">WindowBackgroundImage(hw,Bmp)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do:Loop Until WaitEvent()= eventclose</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Free_ImageA(Gpbitmap):Free_Image(bmp)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="402" height="191" alt="" style="vertical-align: text-bottom;" src="lib/libliblib21.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

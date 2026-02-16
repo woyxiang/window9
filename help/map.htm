@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>Map</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h3 class="rvps7"><span class="rvts0"><span class="rvts31">Map (dictionary)</span></span></h3>
+<p class="rvps5"><span class="rvts6">An associative container that works like a dictionary (key, data). The keys are ordered, that is, they lie in a sorted form. It has a similar interface with a hash table and the difference can only be in the speed of work. With some data, a hash table may be faster (most often), but sometimes a map is faster. If desired, you can get all the keys in sorted form (using the tree traversal method), as in the example below:</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps2"><span class="rvts18">#include "window9.bi"</span></p>
+<p class="rvps2"><span class="rvts18"></span><br/><span class="rvts18">Type MAPSTRUCT</span><br/><span class="rvts18">&nbsp; &nbsp; As Zstring Ptr nKey</span><br/><span class="rvts18">&nbsp; &nbsp; As Any Ptr nData</span><br/><span class="rvts18">&nbsp; &nbsp; As MAPSTRUCT Ptr pLeft</span><br/><span class="rvts18">&nbsp; &nbsp; As MAPSTRUCT Ptr pRight</span><br/><span class="rvts18">&nbsp; &nbsp; As Byte bHeight</span><br/><span class="rvts18">End Type</span></p>
+<p class="rvps2"><span class="rvts18"></span><br/><span class="rvts18">Type MAPMAINSTRUCT</span><br/><span class="rvts18">&nbsp; &nbsp; As MAPSTRUCT Ptr pRoot</span><br/><span class="rvts18">&nbsp; &nbsp; As Byte bFlagDelete</span><br/><span class="rvts18">&nbsp; &nbsp; As Long iSizeMap</span><br/><span class="rvts18">end type</span></p>
+<p class="rvps2"><span class="rvts18"></span><br/><span class="rvts18">Sub InOrder(pRoot As MAPSTRUCT Ptr) &nbsp;</span><br/><span class="rvts18">&nbsp; &nbsp; If pRoot &lt;&gt; 0 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; inOrder(pRoot-&gt;pLeft)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; if pRoot-&gt;nData then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Print *pRoot-&gt;nKey , pRoot-&gt;nData</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; endif</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; inOrder(pRoot-&gt;pRight)</span><br/><span class="rvts18">&nbsp; &nbsp; Endif</span><br/><span class="rvts18">End Sub</span></p>
+<p class="rvps2"><span class="rvts18"></span><br/><span class="rvts18">dim p as MAPMAINSTRUCT ptr = CreateMap()</span><br/><span class="rvts18">SetValueMap(p , "555" , cast(any ptr , cint(5)))</span><br/><span class="rvts18">SetValueMap(p , "111" , cast(any ptr , cint(1)))</span><br/><span class="rvts18">SetValueMap(p , "333" , cast(any ptr , cint(3)))</span><br/><span class="rvts18">InOrder(p-&gt;pRoot)</span><br/><span class="rvts18">DeleteMap(p)</span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

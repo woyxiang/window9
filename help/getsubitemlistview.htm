@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>GetSubItemListView</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">GetSubItemListView</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> GetSubItemListView() As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Returns the index of the column (starting from 0) when clicking on any item in the list. &nbsp;You should check in the mouse click events. &nbsp;(EventMBDown, EventRBDown, EventLBDown)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts6">None</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var hwnd=OpenWindow("Hello",10,10,400,380)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">#Ifdef __FB_WIN32__</span><br/><span class="rvts18">&nbsp; Var Style=LVS_EX_FULLROWSELECT</span><br/><span class="rvts18">#Else</span><br/><span class="rvts18">&nbsp; Var Style=0</span><br/><span class="rvts18">#EndIf</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ListViewGadget(1,10,10,310,300,Style)</span><br/><span class="rvts18">AddListViewColumn(1, "1 Column",0,0,100)</span><br/><span class="rvts18">AddListViewColumn(1, "2 Column",1,1,100)</span><br/><span class="rvts18">AddListViewColumn(1, "3 Column",2,2,110)</span><br/><span class="rvts18">For aa As Integer=0 To 15</span><br/><span class="rvts18">&nbsp; &nbsp;AddListViewItem(1,"item №"+Str(aa),0,aa,0)</span><br/><span class="rvts18">&nbsp; &nbsp;AddListViewItem(1,"item №"+Str(aa+18),0,aa,1)</span><br/><span class="rvts18">&nbsp; &nbsp;AddListViewItem(1,"item №"+Str(aa+36),0,aa,2)</span><br/><span class="rvts18">Next</span><br/><span class="rvts18">TextGadget(2,350,20,30,30)</span><br/><span class="rvts18">SetGadgetColor(2,255,&amp;hff0000,3)</span><br/><span class="rvts18">SetGadgetfont(2,LoadFont("",22))</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If Event=EventClose Then End</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventLBDown Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If EventNumberListView=1 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;SetGadgetText(2,Str( GetSubItemListView()))</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

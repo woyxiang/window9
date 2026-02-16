@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>BezierDrawA</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">BezierDrawA</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> BezierDrawA(ByVal x0 As single,ByVal y0 As single,ByVal x1 As single,ByVal y1 As single,ByVal x2 As single,ByVal y2 As single,ByVal x3 As single,ByVal y3 As single,ByVal ColorPen As integer=&amp;hff000000,ByVal brushPen as Any Ptr=0,ByVal widthPen As Single=1)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Used for drawing&nbsp;</span><a class="rvts24" href="http://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%B2%D0%B0%D1%8F_%D0%91%D0%B5%D0%B7%D1%8C%D0%B5">Bezier</a></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">x0, y0, x1, y1, x2, y2, x3, y3</span><span class="rvts6"> - coordinates of 4 bezier points</span></p>
+<p class="rvps5"><span class="rvts21">ColorPen</span><span class="rvts6"> - bezier line color</span></p>
+<p class="rvps5"><span class="rvts21">brushPen</span><span class="rvts6"> - A bezier fill brush (can be created with the CreateBrushA function (gradient or texture)). If the parameter is 0, then ColorPen is used</span></p>
+<p class="rvps5"><span class="rvts21">widthPen</span><span class="rvts6"> - the width of the bezier line&nbsp;</span></p>
+<p class="rvps5"><span class="rvts21">sweepAngle</span><span class="rvts6"> - Angle of the end of drawing. It is counted from startAngle counterclockwise.</span></p>
+<p class="rvps5"><span class="rvts21">ColorPen</span><span class="rvts6"> - the color for filling the line of the ellipse segment</span></p>
+<p class="rvps5"><span class="rvts21">brushPen</span><span class="rvts6"> - a brush for filling the line of the ellipse segment. Can be created using CreateBrushA</span></p>
+<p class="rvps5"><span class="rvts21">widthPen</span><span class="rvts6"> - the line width of the ellipse segment&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example 1</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Any Ptr Gpbitmap=Create_ImageA(260,270)</span><br/><span class="rvts18">Dim As Hbitmap bmp</span><br/><span class="rvts18">Dim As HWND hw</span><br/><span class="rvts18">Dim As Any ptr brush</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">brush=CreateBrushA(1,1,120,90,&amp;h80000000,&amp;hF0FFF0f0)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ImageStartDrawA(Gpbitmap,1,&amp;hffff0000)</span><br/><span class="rvts18">&nbsp; &nbsp;ModeDrawA(ANTIALIAS_GOOD) &nbsp; &nbsp;'</span><span class="rvts19">QualityModeHigh</span><br/><span class="rvts18">&nbsp; &nbsp;BezierDrawA(127,60,-56,60,254,210,74,200,&amp;hFF0FFFF0,,10)</span><br/><span class="rvts18">&nbsp; &nbsp;BezierDrawA(127,60,300,60,0,210,180,200,,brush,10)</span><br/><span class="rvts18">StopDrawA</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hw=OpenWindow("GDI+",100,100,260,270)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(hw)</span><br/><span class="rvts18">bmp=CreateHBitmapFromGpBitmap(GpBitmap,&amp;hf0f0F0)</span><br/><span class="rvts18">imagegadget(1, 0,0,300,300, bmp)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do:Loop Until WaitEvent()= eventclose</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">FreeBrushA(brush):Free_ImageA(Gpbitmap):Free_Image(bmp)</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><img width="177" height="180" alt="" style="vertical-align: text-bottom;" src="lib/libliblib14.png"></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example 2</span></span></h3>
+<p class="rvps5"><span class="rvts6">#Include "window9.bi"</span><br/><span class="rvts6">Dim As Any Ptr Gpbitmap=Create_ImageA(300,300)</span><br/><span class="rvts6">Dim As Hbitmap bmp</span><br/><span class="rvts6">Dim As HWND hw</span><br/><span class="rvts6">ImageStartDrawA(Gpbitmap)</span><br/><span class="rvts6">ModeDrawA(ANTIALIAS_GOOD)'QualityModeHigh</span><br/><span class="rvts6">BezierDrawA(66,10,85,81,19,129,7,199,,,15)</span><br/><span class="rvts6">BezierDrawA(61,6,104,20,155,32,70,52,,,15)</span><br/><span class="rvts6">BezierDrawA(118,32,141,-20,152,19,160,50,,,15)</span><br/><span class="rvts6">BezierDrawA(155,53,167,28,309,60,290,295,,,15)</span><br/><span class="rvts6">BezierDrawA(295,289,113,287,143,289,91,289,,,15)</span><br/><span class="rvts6">BezierDrawA(98,286,100,237,157,239,168,106,,,15)</span><br/><span class="rvts6">BezierDrawA(152,161,141,159,95,182,71,235,,,15)</span><br/><span class="rvts6">BezierDrawA(74,231,67,237,42,229,60,210,,,15)</span><br/><span class="rvts6">BezierDrawA(55,197,40,245,15,211,9,196,,,15)</span><br/><span class="rvts6">BezierDrawA(96,88,51,101,82,129,99,89,,,15)</span><br/><span class="rvts6">roundDrawA(33,186,7,11)</span><br/><span class="rvts6">StopDrawA</span><br/><span class="rvts6">hw=OpenWindow("GDI+",100,100,315,338)</span><br/><span class="rvts6">CenterWindow(hw)</span><br/><span class="rvts6">bmp=CreateHBitmapFromGpBitmap(GpBitmap,&amp;hf0f0F0)</span><br/><span class="rvts6">ImageGadget(1, 0,0,300,300, bmp)</span><br/><span class="rvts6">Do:Loop Until WaitEvent()= eventclose</span><br/><span class="rvts6">Free_ImageA(Gpbitmap):Free_Image(bmp)</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><img width="302" height="298" alt="" style="vertical-align: text-bottom;" src="lib/libliblib15.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

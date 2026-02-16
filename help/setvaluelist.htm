@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>SetValueList</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h3 class="rvps7"><span class="rvts0"><span class="rvts31">SetValueList</span></span></h3>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> SetValueList(p As Any Ptr , iIndex As Long , anyValue As Any Ptr)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Sets a new value (pointer to data) for an existing list item at a specified index. The pointer data is controlled by the programmer. Instead of a pointer, you can store integers (Long , Integer), but for this you will need to cast using the CAST operator (see example). If the list is used for string data (data was added using AddStrList or InsertItemStrList), then it is better to use the SetValueStrList function.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts32">p</span><span class="rvts6"> - list handle returned by the CreateList function</span></p>
+<p class="rvps5"><span class="rvts32">iIndex</span><span class="rvts6"> - index of the element whose data should be changed. Indexes start from zero.</span></p>
+<p class="rvps5"><span class="rvts32">anyValue</span><span class="rvts6"> - any pointer to any data</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps2"><span class="rvts18">#include "window9.bi"</span><br/><span class="rvts18">Dim As Any Ptr p = CreateList()</span><br/><span class="rvts18">AddList(p , cast(any Ptr , cint(1)))</span><br/><span class="rvts18">AddList(p , cast(any Ptr , cint(2)))</span><br/><span class="rvts18">for i as Long = 0 to GetSizeList(p)-1</span><br/><span class="rvts18">&nbsp; &nbsp; ? cint(GetValueList(p , i))</span><br/><span class="rvts18">Next</span><br/><span class="rvts18">? "Changed 1 element"</span><br/><span class="rvts18">SetValueList(p , 1 , cast(any Ptr , cint(100)))</span><br/><span class="rvts18">for i as Long = 0 to GetSizeList(p)-1</span><br/><span class="rvts18">&nbsp; &nbsp; ? cint(GetValueList(p , i))</span><br/><span class="rvts18">Next</span><br/><span class="rvts18">DeleteList(p)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps12"><span class="rvts33">1</span><br/><span class="rvts33">2</span><br/><span class="rvts33">Changed 1 element</span><br/><span class="rvts33">1</span><br/><span class="rvts33">100</span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>SpinGadget</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">SpinGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> SpinGadget(ByVal gadget As Long, ByVal x As Long, ByVal y As Long, ByVal w As long, ByVal h As Long, ByVal maxvalue As integer, ByVal minvalue As Integer, ByVal curvalue As Integer, ByVal style As Integer=UDS_SETBUDDYINT Or UDS_ALIGNRIGHT, ByVal style2 As Integer=0) As HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">A gadget that is most commonly used to change numeric values by using buttons and visually displaying values in a text box.</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6">Set the text in the gadget using function SetGadgetText</span></p>
+<p class="rvps5"><span class="rvts6">Get the text from the gadget using function GetGadgetText</span></p>
+<p class="rvps5"><span class="rvts6">Set the color in the gadget using function SetGadgetColor (in Linux with the subsystem GTK3 changes the color of the text and the color of its selection by mouse)</span></p>
+<p class="rvps5"><span class="rvts6">Get the color from the gadget using function GetGadgetColor (in Linux with the subsystem GTK3 changes the color of the text and the color of its selection by mouse)</span></p>
+<p class="rvps5"><span class="rvts6">Install the font in the gadget using function SetGadgetFont</span></p>
+<p class="rvps5"><span class="rvts6">To get the range number you using function GetGadgetState</span></p>
+<p class="rvps5"><span class="rvts6">You can set the range number by SetGadgetState function</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- ID &nbsp;Number (any natural number greater than zero, can be 1, 2, 3, 4, etc.)</span></p>
+<p class="rvps5"><span class="rvts21">x,y,w,h</span><span class="rvts6">&nbsp;- Gadget Location and sizes</span></p>
+<p class="rvps5"><span class="rvts21">maxvalue</span><span class="rvts6">&nbsp;- Maximum range value</span></p>
+<p class="rvps5"><span class="rvts21">minvalue</span><span class="rvts6">&nbsp;- Minimum range value</span></p>
+<p class="rvps5"><span class="rvts21">curvalue&nbsp;</span><span class="rvts6">- Current value in range</span></p>
+<p class="rvps5"><span class="rvts21">style</span><span class="rvts6">&nbsp;- Style can be:</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp;&nbsp;&nbsp;</span><span class="rvts15">For Windows and Linux:</span></p>
+<p class="rvps8"><span class="rvts6">&nbsp;&nbsp;&nbsp;UDS_WRAP - through scrolling - when the maximum is reached, we start from scratch again</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">&nbsp;&nbsp;&nbsp;</span><span class="rvts15"> Windows only:</span></p>
+<p class="rvps22"><span class="rvts6">UDS_ALIGNLEFT - alignment to the left of the parent window</span></p>
+<p class="rvps8"><span class="rvts6">&nbsp; &nbsp; UDS_ALIGNRIGHT - to the right of the parent window</span></p>
+<p class="rvps8"><span class="rvts6">&nbsp; &nbsp; UDS_ARROWKEYS - controlled by keyboard arrows</span></p>
+<p class="rvps8"><span class="rvts6">&nbsp; &nbsp; UDS_AUTOBUDDY - the parent window is automatically selected</span></p>
+<p class="rvps8"><span class="rvts6">&nbsp; &nbsp; UDS_HORZ - horizontal layout</span></p>
+<p class="rvps8"><span class="rvts6">&nbsp; &nbsp; UDS_NOTHOUSANDS - commas are not allowed to separate triads</span></p>
+<p class="rvps8"><span class="rvts6">&nbsp; &nbsp; UDS_SETBUDDYINT - automatically changes the text in a friendly window</span></p>
+<p class="rvps5"><span class="rvts21">style2</span><span class="rvts6">&nbsp;- Additional style can be:</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">&nbsp;&nbsp;&nbsp; </span><span class="rvts15">For Windows and Linux:</span></p>
+<p class="rvps8"><span class="rvts6">&nbsp;&nbsp;&nbsp; ES_NUMBER - allows you to enter only numbers in the edit field</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts6">&nbsp;&nbsp; </span><span class="rvts15">&nbsp;Windows only:</span></p>
+<p class="rvps8"><span class="rvts6">&nbsp; &nbsp; ES_CENTER - aligns the text in the center of a multi-line text editing field.</span></p>
+<p class="rvps8"><span class="rvts6">&nbsp; &nbsp; ES_LEFT - text alignment on the left.</span></p>
+<p class="rvps8"><span class="rvts6">&nbsp; &nbsp; ES_LOWERCASE - converts all characters to lower case as they are typed inside the text edit field.</span></p>
+<p class="rvps23"><span class="rvts6">&nbsp; &nbsp; ES_OEMCONVERT - converts text entered into the editing window. &nbsp;Text is converted from the Windows character set to the OEM character set, and then back to the Windows set. This ensures an appropriate character conversion when the CharToOem function is called from an application program to convert the Windows string in the editing window to OEM characters. &nbsp;This style is most useful for text editing windows that contain file names.</span></p>
+<p class="rvps8"><span class="rvts6">&nbsp; &nbsp; ES_READONLY - does not allow the user to enter or edit text in the editing window.</span></p>
+<p class="rvps8"><span class="rvts6">&nbsp; &nbsp; ES_RIGHT - right-justified text in a multi-line edit window.</span></p>
+<p class="rvps8"><span class="rvts6">&nbsp; &nbsp; ES_UPPERCASE - converts all characters to uppercase characters when they are entered into the edit window.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim As integer event</span></p>
+<p class="rvps5"><span class="rvts18">OpenWindow("1",300,10,180,100)</span><br/><span class="rvts18">SpinGadget(1,10,10,100,40,100,0,50)</span><br/><span class="rvts18">SetGadgetText(1,"50")</span><br/><span class="rvts18">SetGadgetColor(1,50000,0,1)</span><br/><span class="rvts18">SetGadgetFont(1,LoadFont("Arial",22))</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventClose Then End</span><br/><span class="rvts18">&nbsp; &nbsp;If event=eventgadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If EventNumber=1 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;? GetGadgetState(1)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="180" height="100" alt="" style="vertical-align: text-bottom;" src="lib/libliblib10_23_012.jpeg"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

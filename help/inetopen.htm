@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>InetOpen</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">InetOpen</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> InetOpen(ByRef szUserAgent As String = "FB", byval iType As Integer = INTERNET_OPEN_TYPE_DIRECT, ByRef szProxyName As String = "", ByRef szProxyBypass As String="", byval iFlags As Integer = 0) As HINTERNET</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Initializes the use of Internet functions. Returns a handle if successful. This handle is used by some other Internet functions (for example OpenUrl). If an error occurs, returns 0</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">szUserAgent</span><span class="rvts6">&nbsp;- a string of characters that is passed to the server and identifies the software that sent the request.</span></p>
+<p class="rvps5"><span class="rvts21">iType&nbsp;</span><span class="rvts6">- sets the necessary access parameters. It takes the following values:</span></p>
+<p class="rvps8"><span class="rvts6">INTERNET_OPEN_TYPE_DIRECT - Handles all host names locally.</span><br/><span class="rvts6">INTERNET_OPEN_TYPE_PRECONFIG - Takes installation from the registry.</span><br/><span class="rvts6">INTERNET_OPEN_TYPE_PRECONFIG_WITH_NO_AUTOPROXY - Takes installations from the registry and prevents Jscript or Internet Setup (INS) files from starting.</span><br/><span class="rvts6">INTERNET_OPEN_TYPE_PROXY - use of a proxy server. In case of failure, uses INTERNET_OPEN_TYPE_DIRECT.</span></p>
+<p class="rvps5"><span class="rvts21">szProxyName</span><span class="rvts6">&nbsp;- proxy server address. Ignored only if iType is different from INTERNET_OPEN_TYPE_PROXY</span></p>
+<p class="rvps5"><span class="rvts21">szProxyBypass</span><span class="rvts6">&nbsp;- a list of names or IP addresses to connect to bypassing the proxy server. Patterns allowed in the list. Just like the previous parameter, it cannot contain an empty string. If iType is different from INTERNET_OPEN_TYPE_PROXY, then the values are ignored and the parameter can be set to null</span></p>
+<p class="rvps5"><span class="rvts21">iFlags</span><span class="rvts6">&nbsp;- sets parameters that affect the behavior of Internet functions. You can use a combination of the following permitted values:</span></p>
+<p class="rvps8"><span class="rvts6">INTERNET_FLAG_ASYNC - Executes only asynchronous requests</span><br/><span class="rvts6">INTERNET_FLAG_FROM_CACHE - Does not make network requests. All objects are returned from the cache. If the object cannot be taken from the cache, then returns ERROR_FILE_NOT_FOUND</span><br/><span class="rvts6">INTERNET_FLAG_OFFLINE - ONLY INTERNET_FLAG_FROM_CACHE</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As HINTERNET hOpen,hUrl</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hOpen = InetOpen</span><br/><span class="rvts18">hUrl = OpenUrl(hOpen,"http://users.freebasic-portal.de/freebasicru/user-files/Window9L.zip")</span><br/><span class="rvts18">MessBox("Internet" , "Archive size = " &amp; GetContentSize(hUrl) &amp; " bytes")</span><br/><span class="rvts18">InetFreeHandle(hOpen)</span><br/><span class="rvts18">InetFreeHandle(hUrl)</span></p>
+<p class="rvps5"><span class="rvts18"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

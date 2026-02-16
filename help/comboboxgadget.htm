@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>ComboBoxGadget</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">ComboBoxGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> ComboBoxGadget(ByVal gadget As Long, ByVal x As Long, ByVal y As Long, ByVal w As Long, ByVal h As Long, ByVal Style As Long=CBS_DROPDOWNLIST Or WS_VSCROLL) As HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Combo list. &nbsp;</span></p>
+<p class="rvps5"><span class="rvts6">You can change the Color and font only in Windows. &nbsp;</span></p>
+<p class="rvps5"><span class="rvts6">You can set the color in the gadget by SetGadgetColor function. &nbsp;</span></p>
+<p class="rvps5"><span class="rvts6">You can get the color from the gadget with the GetGadgetColor function. &nbsp;</span></p>
+<p class="rvps5"><span class="rvts6">You can Set the font in the gadget by SetGadgetFont function.</span></p>
+<p class="rvps5"><span class="rvts6">When You use multiple ComboBoxGadget in a program, the line text color for all gadgets is shared.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- ID &nbsp;Number (any natural number greater than zero, can be 1, 2, 3, 4, etc.)</span></p>
+<p class="rvps5"><span class="rvts21">x&nbsp;</span><span class="rvts6">- X-coordinate of gadget location</span></p>
+<p class="rvps5"><span class="rvts21">y</span><span class="rvts6">&nbsp;- y-coordinate of gadget location</span></p>
+<p class="rvps5"><span class="rvts21">w</span><span class="rvts6">&nbsp;- Gadget width</span></p>
+<p class="rvps5"><span class="rvts21">h</span><span class="rvts6">&nbsp;- For windows, this is the height of the drop-down list, the height of the gadget unchanged. For Linux This is the height of the gadget, the height of the drop-down list is calculated automatically.</span></p>
+<p class="rvps5"><span class="rvts21">Style</span><span class="rvts6">&nbsp;- Style is for Windows only, described below:</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">#Ifdef __FB_WIN32__</span><br/><span class="rvts18">&nbsp; Dim h As Long = 80</span><br/><span class="rvts18">#Else</span><br/><span class="rvts18">&nbsp; Dim h As Long = 30</span><br/><span class="rvts18">#EndIf</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">OpenWindow("",10,10,300,100)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ComboBoxGadget(1,10,10,100,h)</span><br/><span class="rvts18">AddComboBoxItem(1,"Hello0",-1)</span><br/><span class="rvts18">AddComboBoxItem(1,"Hello1",-1)</span><br/><span class="rvts18">AddComboBoxItem(1,"Hello2",-1)</span><br/><span class="rvts18">TextGadget(2,150,10,100,20)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;var event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If event=eventclose Then End</span><br/><span class="rvts18">&nbsp; &nbsp;If event=eventgadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If eventnumber()=1 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;setgadgettext(2,GetComboBoxText(1,GetItemComboBox(1)))</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="300" height="118" alt="" style="vertical-align: text-bottom;" src="lib/libliblib12_24_06.jpeg"></p>
+<p class="rvps5"><span class="rvts12">Possible styles:</span></p>
+<p class="rvps5"><span class="rvts6">CBS_AUTOHSCROLL - Automatically scrolls the text in the text edit box to the right when the user enters a character at the end of the line from the keyboard. If this style is not set, only text that fits within the rectangular border of the box is accepted.</span></p>
+<p class="rvps5"><span class="rvts6">CBS_DISABLENOSCROLL - In a combo box, shows the vertical scroll bar locked when the window field contains not enough items to scroll. Without this style, the scroll bar is hidden if the combo box does not contain enough items.</span></p>
+<p class="rvps5"><span class="rvts6">CBS_DROPDOWN - Similar to CBS_SIMPLE, except that the combo box is not displayed until the user selects the icon next to the text edit box.</span></p>
+<p class="rvps5"><span class="rvts6">CBS_DROPDOWNLIST - Similar to CBS_DROPDOWN, except that the text edit box is replaced with a static text element that displays the current selection in a combo box.</span></p>
+<p class="rvps5"><span class="rvts6">CBS_HASSTRINGS Specifies that the owner-presented combo box contains items composed of strings. The combo box maintains memory and address for strings, so an application can use the CB_GETLBTEXT message to restore the text for a single item.</span></p>
+<p class="rvps5"><span class="rvts6">CBS_LOWERCASE Converts to lowercase any uppercase characters entered in the text edit box of the combo box.</span></p>
+<p class="rvps5"><span class="rvts6">CBS_NOINTEGRALHEIGHT - Specifies that the combo box size is the exact size determined by the application when it created the combo box. Typically, Windows will size the combo box so that it does not partially display items.</span></p>
+<p class="rvps5"><span class="rvts6">CBS_OEMCONVERT - Converts the text entered in the text edit box of the combo box. The text is converted from the Windows character set to the OEM character set and then back to the Windows character set. This ensures the appropriate character conversion when the application calls the CharToOem function to convert the Windows string in the combo box to OEM characters. This style is most useful for combo boxes that contain file names and only apply to combo boxes created with the CBS_SIMPLE or CBS_DROPDOWN style.</span></p>
+<p class="rvps5"><span class="rvts6">CBS_OWNERDRAWFIXED Specifies that the owner of the combo box is responsible for drawing its contents and that the items in the combo box are all equal in height. The owner window receives a WM_MEASUREITEM message when the combo box is created and a WM_DRAWITEM message when the combo box's appearance has changed.</span></p>
+<p class="rvps5"><span class="rvts6">CBS_OWNERDRAWVARIABLE Specifies that the owner of the combo box is responsible for drawing its contents and that the items in the combo box are variable in height. The owner window receives a WM_MEASUREITEM message for each combo box item when you create a combo box; the owner window receives a WM_DRAWITEM message when the appearance of the combo box has changed.</span></p>
+<p class="rvps5"><span class="rvts6">CBS_SIMPLE - Always display the combo box. The current selection in the combo box is displayed in the text edit box.</span></p>
+<p class="rvps5"><span class="rvts6">CBS_SORT - Automatically sorts the lines entered in the combo box.</span></p>
+<p class="rvps5"><span class="rvts6">CBS_UPPERCASE - Converts any lowercase characters to uppercase characters entered in the text edit box of the combo box.</span></p>
+<p class="rvps5"><span class="rvts6">You can also borrow some of the styles from the OpenWindow tab!&nbsp;</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

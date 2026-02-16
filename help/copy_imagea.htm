@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>Copy_ImageA</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">Copy_ImageA</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> Copy_ImageA(byval GpImage as Any Ptr) as Any Ptr</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Lets you copy a drawing from another drawing. To copy, you need to transfer the bitmap handle (in Windows GDI + Bitmap, in Linux PixBuf Bimap)&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">GpImage</span><span class="rvts6"> - bitmap handle (in Windows GDI + Bitmap, in Linux PixBuf Bimap), which could be obtained using Load_ImageA, Catch_ImageA, Create_ImageA&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows, Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var GpBitmap=Load_imageA("1.png")</span><br/><span class="rvts18">OpenWindow("",10,10,400,400)</span><br/><span class="rvts18">Var hbmp0=CreateHBitmapFromGpBitmap(GpBitmap)</span><br/><span class="rvts18">ImageGadget(1,10,10,100,100,hbmp0)</span><br/><span class="rvts18">Var DestGpBitmap=Copy_imageA(GpBitmap)</span><br/><span class="rvts18">Var hbmp1=CreateHBitmapFromGpBitmap(DestGpBitmap)</span><br/><span class="rvts18">ImageGadget(2,110,10,100,100,hbmp1)</span><br/><span class="rvts18">Free_Image(hbmp0):Free_Image(hbmp1)</span><br/><span class="rvts18">Free_ImageA(GpBitmap):Free_ImageA(DestGpBitmap)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;var ev=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If ev=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="200" height="135" alt="" style="vertical-align: text-bottom;" src="lib/libliblib4.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

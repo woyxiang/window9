@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>GetSizeStringFromFont</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps14"><span class="rvts0"><span class="rvts39">GetSizeStringFromFont</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps2"><span class="rvts15">Sub </span><span class="rvts6">GetSizeStringFromFont(sText As UString , font As Integer , Byref iW As Long , Byref iH As Long)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps2"><span class="rvts6">Returns the width and height of the text in the iW variables, iH for the specified font in the font parameter</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps2"><span class="rvts21">sText</span><span class="rvts6"> - </span><span class="rvts6">any string</span></p>
+<p class="rvps2"><span class="rvts21">font</span><span class="rvts6"> - </span><span class="rvts6">handle font</span></p>
+<p class="rvps2"><span class="rvts21">iW</span><span class="rvts6"> - </span><span class="rvts6">the width of the text will be written to this variable</span></p>
+<p class="rvps2"><span class="rvts21">iH</span><span class="rvts6"> - </span><span class="rvts6">the height of the text will be written to this variable</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps2"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps21"><span class="rvts49">#include "window9.bi"</span></p>
+<p class="rvps21"><span class="rvts49"><br/></span></p>
+<p class="rvps21"><span class="rvts49">Var hwnd=Openwindow("",10,10,400,150)</span></p>
+<p class="rvps21"><span class="rvts49">Var Event=0</span></p>
+<p class="rvps21"><span class="rvts49">dim as Integer font = Loadfont("Arial" , 36)</span></p>
+<p class="rvps21"><span class="rvts49">Setgadgetfont( , font)</span></p>
+<p class="rvps21"><span class="rvts49">Dim As Long iW , iH</span></p>
+<p class="rvps21"><span class="rvts49">dim as Ustring s = "This is a Button"</span></p>
+<p class="rvps21"><span class="rvts49">GetSizeStringFromFont(s , GetCurentDefaultFont() , iW , iH)</span></p>
+<p class="rvps21"><span class="rvts49">iW+=20 ' add to the indentation</span></p>
+<p class="rvps21"><span class="rvts49">iH+=10 ' add to the indentation</span></p>
+<p class="rvps21"><span class="rvts49">If iH &lt; 30 Then</span></p>
+<p class="rvps21"><span class="rvts49">&nbsp; &nbsp; iH = 30 ' for linux</span></p>
+<p class="rvps21"><span class="rvts49">Endif</span></p>
+<p class="rvps21"><span class="rvts49">Buttongadget(1, 10 , 10 , iW, iH , s)</span></p>
+<p class="rvps21"><span class="rvts49"><br/></span></p>
+<p class="rvps21"><span class="rvts49">Do</span></p>
+<p class="rvps21"><span class="rvts49">&nbsp; &nbsp; Event=Waitevent()</span></p>
+<p class="rvps21"><span class="rvts49">&nbsp; &nbsp; If Event=Eventclose Then End</span></p>
+<p class="rvps21"><span class="rvts49">Loop</span></p>
+<p class="rvps21"><span class="rvts49"><br/></span></p>
+<p class="rvps21"><span class="rvts49">freefont(font)</span></p>
+<p class="rvps21"><span class="rvts48"></span><span class="rvts69"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

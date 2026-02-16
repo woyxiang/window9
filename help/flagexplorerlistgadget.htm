@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>FlagExplorerListGadget</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">FlagExplorerListGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> FlagExplorerListGadget(byval gadget As Integer, byval iFlag As Integer = 3)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">The Procedure allows the use of certain types (files and/or folders) in ExplorerListGadget.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- Gadget number</span></p>
+<p class="rvps5"><span class="rvts21">iFlag</span><span class="rvts15">&nbsp;-&nbsp;Flag can be:</span></p>
+<p class="rvps8"><span class="rvts6">1 - Show only folders</span><br/><span class="rvts6">2 - Show only files</span><br/><span class="rvts6">3 - Show files and folders</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">CenterWindow(OpenWindow("",10,10,440,400))</span><br/><span class="rvts18">Dim OP As OptionsExplorerGadget</span><br/><span class="rvts18">OP.iStyle = WS_EX_CLIENTEDGE</span><br/><span class="rvts18">OP.szName = "File"</span><br/><span class="rvts18">OP.szSize = "Size"</span><br/><span class="rvts18">OP.szType = "File Type"</span><br/><span class="rvts18">OP.szModified = "Changed"</span><br/><span class="rvts18">ExplorerListGadget(1,10,10,,,"D:\",@OP)</span><br/><span class="rvts18">FlagExplorerListGadget(1,2) ' Output files only</span><br/><span class="rvts18">StringGadget(2,150,320,100,20,,ES_CENTER)</span><br/><span class="rvts18">TextGadget(3,10,320,140,20,"File Mask:")</span><br/><span class="rvts18">SetGadgetColor(2,&amp;hB5D7C6,&amp;hD70700,3)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var ev = WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If ev = eventgadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If EventNumber = 2 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Var path = GetExplorerListGadgetPath(1)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;SetExplorerListGadgetPath(1,path + "*" + GetGadgetText(2)+"*")</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;ElseIf ev= &nbsp;eventclose Then End</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="300" height="273" alt="" style="vertical-align: text-bottom;" src="lib/libliblibfelg.png"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

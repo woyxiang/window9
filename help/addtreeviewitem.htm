@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>AddTreeViewItem</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">AddTreeViewItem</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> AddTreeViewItem OverLoad(ByVal gadget As long, ByRef string_ As String, ByVal IDImage_0 As HBITMAP, ByVal IDImage_Selected As HBITMAP, ByVal pos_ As Integer, ByVal parent As Integer=0) As Integer</span><br/><span class="rvts6">&nbsp;</span><br/><span class="rvts15">Function</span><span class="rvts6"> AddTreeViewItem(ByVal gadget As Long, ByRef string_ As String,ByVal IDImage_0 As HICON,ByVal IDImage_Selected As HICON,ByVal pos_ As&nbsp;Integer,ByVal parent As Integer=0) As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Adds (inserts) an item to the TreeViewGadget. Linux uses no function overloading syntax (images are always of type HBITMAP). The function returns the handle of the new added or inserted item.&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6"> - gadget number</span></p>
+<p class="rvps5"><span class="rvts21">string_ </span><span class="rvts6">- item text</span></p>
+<p class="rvps5"><span class="rvts21">IDImage_0</span><span class="rvts6"> - bitmap handle or (icons in Windows) for an unselected item (in linux for an unopened item)</span></p>
+<p class="rvps5"><span class="rvts21">IDImage_Selected</span><span class="rvts6"> - bitmap handle or (icons in Windows) for the selected item (in linux for an expanded item)</span></p>
+<p class="rvps5"><span class="rvts21">pos_</span><span class="rvts6"> - handle of the item after which a new item should be inserted. Can be the result of the AddTreeViewGadget function or a constant: TVI_FIRST - to the beginning of the list, TVI_LAST - to the end of the list, TVI_SORT (only in Windows) - inserts alphabetically.</span></p>
+<p class="rvps5"><span class="rvts21">parent</span><span class="rvts6"> - the handle of the parent item, if the new item is a child. Or 0 if in the root directory.&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Integer event</span><br/><span class="rvts18">Dim As HWND hwnd,tree</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hwnd=OpenWindow("TreeView",10,10,180,200) : CenterWindow(hwnd)</span><br/><span class="rvts18">Var hbmp = load_Icon("1.ico")</span><br/><span class="rvts18">Var hbmp1 = load_Icon("2.ico")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">#Ifdef __FB_WIN32__</span><br/><span class="rvts18">&nbsp; Dim As Long iStyle = TVS_HASLINES or TVS_HASBUTTONS or TVS_LINESATROOT</span><br/><span class="rvts18">#Else</span><br/><span class="rvts18">&nbsp; Dim As Long iStyle = 0</span><br/><span class="rvts18">#EndIf</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">tree=TreeViewGadget(4,10,10,140,140, iStyle,,32)</span><br/><span class="rvts18">Var Pos_=AddTreeViewItem(4,"1",hbmp,hbmp1,TVI_FIRST)</span><br/><span class="rvts18">AddTreeViewItem(4,"1-1",hbmp,hbmp1,TVI_FIRST,Pos_)</span><br/><span class="rvts18">Pos_=AddTreeViewItem(4,"2",hbmp,hbmp1,Pos_)</span><br/><span class="rvts18">AddTreeViewItem(4,"2-1",hbmp,hbmp1,TVI_FIRST,Pos_)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=waitevent</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventClose Then end</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="180" height="200" alt="" style="vertical-align: text-bottom;" src="lib/libliblib10_26_2224.jpeg"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

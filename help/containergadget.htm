@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>ContainerGadget</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">ContainerGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> ContainerGadget(ByVal gadget As Long, ByVal x As Long,ByVal y As Long,ByVal w As Long, ByVal h As Long, ByVal parameter As Long=0) As HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">A Container for multiple gadgets. &nbsp;Convenient when you need to change the location of groups of gadgets or hide all at once in other situations. &nbsp;You can Set the color in the gadget by SetGadgetColor function. &nbsp;Get the color from the gadget can function GetGadgetColor</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- ID &nbsp;Number (any natural number greater than zero, can be 1, 2, 3, 4, etc.)</span></p>
+<p class="rvps5"><span class="rvts21">x,y,w,h</span><span class="rvts6">&nbsp;- Location and Dimensions</span></p>
+<p class="rvps5"><span class="rvts21">parameter&nbsp;</span><span class="rvts6">- Style, Windows only (see below)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim Shared &nbsp;As HWND ph</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ph=OpenWindow("",10,10,500,500)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ContainerGadget(4,100,0,300,300)</span><br/><span class="rvts18">ButtonGadget(1,10,10,100,20)</span><br/><span class="rvts18">ButtonGadget(2,10,40,100,30)</span><br/><span class="rvts18">ImageGadget(3,200,200,100,100,Load_image("E: \WINDOWS\system32\oobe\images\merlin.gif", &amp;hf0f0f0))</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">function tt() As Integer</span><br/><span class="rvts18">&nbsp; &nbsp;Static As Integer x,y</span><br/><span class="rvts18">&nbsp; &nbsp;x=Rnd*200</span><br/><span class="rvts18">&nbsp; &nbsp;y=Rnd*200</span><br/><span class="rvts18">&nbsp; &nbsp;Resizegadget(4,x,y)</span><br/><span class="rvts18">&nbsp; &nbsp;SetGadgetColor(4,x*Rnd*100000,0,1)</span><br/><span class="rvts18">&nbsp; &nbsp;Return 1</span><br/><span class="rvts18">End Function</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">SetTimer(ph,1,500,Cast(Any Ptr,@tt))</span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var ev=WindowEvent</span><br/><span class="rvts18">&nbsp; &nbsp;If ev=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="500" height="500" alt="" style="vertical-align: text-bottom;" src="lib/libliblib16_46_1718.jpeg"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6">Possible Styles:</span></p>
+<ul style="text-indent: 0px; padding: 0; margin: 0 0 0 48px; list-style-position: outside; list-style-type: disc;">
+ <li class="rvps2"><span class="rvts6">WS_EX_ACCEPTFILES - Specifies that a window created with this style accepts files using the "Drag and insert" information technology.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_APPWINDOW - Activates the top-level window on the taskbar when the window is minimized.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_CLIENTEDGE - Specifies that the window has a frame with a deep edge.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_CONTEXTHELP - Includes a question mark in the title bar of the window. &nbsp;When the user clicks on a question mark, the cursor changes to a question character with a pointer. &nbsp;If the user then clicks the Child window, the child receives the WM_HELP message. &nbsp;The Child window must pass a message to the parent window procedure, which should be called by the WinHelp function that uses the HELP_WM_HELP command. &nbsp;The Help Application shows a pop-up window that usually contains help for the child window. WS_EX_CONTEXTHELP cannot be used with WS_MAXIMIZEBOX or WS_MINIMIZEBOX styles.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_CONTROLPARENT - Allows the user to move among the child windows of the main window by using the TAB key.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_DLGMODALFRAME - Creates A window that has a double frame; Window can be created (optional) with a title bar that defines the WS_CAPTION style in the dwStyle parameter.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_LEFT - The Window has common properties &nbsp;"left edge alignment ". This is the default.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_LEFTSCROLLBAR - If the shell language is Hebrew, Arabic, or another language that adheres to a different reading order, the vertical scroll bar (if it appears) is to the left of the stage. For Other languages, this style is ignored and is not treated as an error.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_LTRREADING - The window text is displayed using the Left - Right reading order property. This is the default.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_MDICHILD - Creates an MDI child window.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_NOPARENTNOTIFY - Specifies that a child window created with this style does not send a WM_PARENTNOTIFY message to the parent window when it is created or destroyed.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_OVERLAPPEDWINDOW - Combines the WS_EX_CLIENTEDGE and WS_EX_WINDOWEDGE styles.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_PALETTEWINDOW - Combines the WS_EX_WINDOWEDGE, WS_EX_TOOLWINDOW, and WS_EX_TOPMOST styles.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_RIGHT - The Window has common right-aligned properties. &nbsp;It depends on the window class. &nbsp;This style has an effect only if the shell language is Hebrew, Arabic, or another language that supports a different order of alignment for reading; Otherwise, the style is ignored and is not treated as an error.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_RIGHTSCROLLBAR - The Vertical scroll bar (if it appears) to the right of the stage. &nbsp;This is the default.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_RTLREADING - If the shell language is Hebrew, Arabic, or another language that adheres to a different order of alignment for reading, the text in the window is displayed using the Read Order properties, Right-to-Left. &nbsp;For Other languages, the style is ignored and is not treated as an error.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_STATICEDGE - Creates a window with a 3d frame style that is intended to be used for elements that do not accept input from the user.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_TOOLWINDOW - Creates a tool window; That is, the window is supposed to be used as a floating tool panel. &nbsp;The tool Window has a title bar that is shorter than the normal title bar, and the caption of the window is displayed using a smaller font. &nbsp;The tool Window does not appear in the taskbar or in the dialog box that appears when the user presses ALT + TAB.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_TOPMOST - Specifies that a window created with this style should be placed above all, not the topmost windows, and must be above them, even when the window is deactivated. &nbsp;To Add or remove this style, use the SetWindowPos function.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_TRANSPARENT - Specifies that a window created with this style must be transparent. &nbsp;That is, any windows that appear from under the window do not shade them. &nbsp;A Window created with this style accepts WM_PAINT messages only after all the sister Windows under it have been modified.</span></li>
+ <li class="rvps2"><span class="rvts6">WS_EX_WINDOWEDGE - Specifies that the window has a frame with a convex edge. &nbsp;And under it were modified.</span></li>
+</ul>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

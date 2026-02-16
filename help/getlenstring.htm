@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>GetLenString</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">GetLenString</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> GetLenString(ByRef Str As String, ByRef X As Integer, ByRef Y As Integer)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Used to get the length of the string in pixels. &nbsp;The function is in the window9 namespace</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">Str</span><span class="rvts6">&nbsp;- Measured string</span></p>
+<p class="rvps5"><span class="rvts21">X,Y</span><span class="rvts6">&nbsp;- buffers to get line width and height</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps2"><span class="rvts18">#Include "window9.bi"</span><br/><span class="rvts18"></span><br/><span class="rvts18">Using window9</span><br/><span class="rvts18">Dim Po As SinglePoint</span><br/><span class="rvts18">Dim As String destST,tempST,SourceST="FreeBASIC is a self-hosting compiler which makes use of the GNU binutils programming tools as backends and can produce console, graphical/GUI executables, dynamic and static libraries."</span><br/><span class="rvts18">Dim As Integer X,X1,Y,Y1</span><br/><span class="rvts18">Dim font As FontPrint</span><br/><span class="rvts18"></span><br/><span class="rvts18">font.Name_="Arial"</span><br/><span class="rvts18">font.size=22</span><br/><span class="rvts18">font.Italic=1</span><br/><span class="rvts18">StartPrinter(@po)</span><br/><span class="rvts18">PageStart()</span><br/><span class="rvts18">FontPrinter(@font)</span><br/><span class="rvts18">GetRealSize(x1,y1)</span><br/><span class="rvts18"></span><br/><span class="rvts18">For a As Integer=0 To Len(SourceST)-1</span><br/><span class="rvts18">&nbsp;&nbsp; GetLenString(TempST+Chr(SourceST[a]),x,y)</span><br/><span class="rvts18">&nbsp;&nbsp; If x&gt;=x1 Then</span><br/><span class="rvts18">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; DestST=DestST+TempST+!"\n\r"</span><br/><span class="rvts18">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TempST=""</span><br/><span class="rvts18">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; a-=1</span><br/><span class="rvts18">&nbsp;&nbsp; Else</span><br/><span class="rvts18">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TempST+=Chr(SourceST[a])</span><br/><span class="rvts18">&nbsp;&nbsp; EndIf</span><br/><span class="rvts18">Next</span><br/><span class="rvts18"></span><br/><span class="rvts18">DestST+=TempST</span><br/><span class="rvts18">PrintText(DestST)</span><br/><span class="rvts18">PageEnd()</span><br/><span class="rvts18">StopPrinter()</span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

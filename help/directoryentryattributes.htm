@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>DirectoryEntryAttributes</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">DirectoryEntryAttributes</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> DirectoryEntryAttributes(ByVal HandleDirectory As integer) As UInteger</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Returns the type or attribute of a directory or file. To check any value you need to use the operator AND. &nbsp; Equality sign for this function, will give an incorrect result!</span></p>
+<p class="rvps5"><span class="rvts6">The return value may be:</span></p>
+<p class="rvps8"><span class="rvts6">FILE_ATTRIBUTE_ARCHIVE&nbsp; - File or directory - archive file or directory. Apps use this attribute to mark files to back up or move.</span></p>
+<p class="rvps8"><span class="rvts6">FILE'ATTRIBUTE'COMPRESSED&nbsp;- Windows only. File or directory - compressed. &nbsp;For the file, this means that all the data in the file is compressed. &nbsp;For the directory, this means that compression is the default for newly created files and sub-directories.</span></p>
+<p class="rvps8"><span class="rvts6">FILE_ATTRIBUTE_DIRECTORY&nbsp; -The handle identifies the directory.</span></p>
+<p class="rvps8"><span class="rvts6">FILE_ATTRIBUTE_ENCRYPTED&nbsp; - Windows only. File or directory - encrypted. &nbsp;For the file, this means that all the data in the file is encrypted. &nbsp;For the directory, this means that encryption is the default for newly created files and sub-directories.</span></p>
+<p class="rvps8"><span class="rvts6">FILE_ATTRIBUTE_HIDDEN&nbsp; - File or directory - hidden. They are not included in the regular list of directory files.</span></p>
+<p class="rvps8"><span class="rvts6">FILE_ATTRIBUTE_NORMAL&nbsp; - Windows only. The file or directory has no other established attributes. This attribute is only permissible if it is used as the only one.</span></p>
+<p class="rvps8"><span class="rvts6">FILE_ATTRIBUTE_OFFLINE&nbsp; - Windows only. File data is not immediately available. This attribute indicates that the file data has been physically moved to stay standalone. This attribute is used by Remote Storage programs, hierarchical memory management. Apps should not arbitrarily change this attribute.</span></p>
+<p class="rvps8"><span class="rvts6">FILE_ATTRIBUTE_READONLY&nbsp; - File or directory only for reading. Apps can read this file, but can't write it down or delete it. As for the directory, apps can't delete it.</span></p>
+<p class="rvps8"><span class="rvts6">FILE_ATTRIBUTE_REPARSE_POINT&nbsp; - Windows only. The file has a related mounting point.</span></p>
+<p class="rvps8"><span class="rvts6">FILE_ATTRIBUTE_SPARSE_FILE&nbsp;-&nbsp; Windows only. File - rarefied file.</span></p>
+<p class="rvps8"><span class="rvts6">FILE_ATTRIBUTE_SYSTEM&nbsp; - File ordirectory is part of the operating system or used exclusively by the operating system.</span></p>
+<p class="rvps8"><span class="rvts6">FILE_ATTRIBUTE_TEMPORARY&nbsp; - Windows only. The file is used for temporary storage. File systems try to keep all the data in memory for faster access instead of dumping the data back onto a large-capacity storage device. A temporary file must be deleted by the app as soon as it is no longer needed.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">HandleDirectory</span><span class="rvts6">&nbsp;- Handle Search</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">#Ifdef __FB_WIN32__</span><br/><span class="rvts18">&nbsp; Dim As String Directory = "C:\"</span><br/><span class="rvts18">#Else</span><br/><span class="rvts18">&nbsp; Dim As String Directory = "/"</span><br/><span class="rvts18">#EndIf</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var Dir_=ExamineDirectory(Directory, "*.*")</span><br/><span class="rvts18">Var a=0</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;If DirectoryEntryAttributes(Dir_) And FILE_ATTRIBUTE_DIRECTORY &nbsp;Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Print DirectoryEntryName(Dir_)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; a+=1</span><br/><span class="rvts18">&nbsp; &nbsp;endif</span><br/><span class="rvts18">Loop While NextDirectoryEntry(Dir_)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">?</span><br/><span class="rvts18">? "Dirs ="; a</span><br/><span class="rvts18">FinishDirectory(Dir_)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Sleep</span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>DeleteDir</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">DeleteDir</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> DeleteDir(ByRef DeleteDirName As String,ByVal flag As Integer=0)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Removes a directory or file (To remove in Windows NT and older versions, use the RemoveDir function)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">DeleteDirName</span><span class="rvts6">&nbsp;- The name of the deleted directory or file</span></p>
+<p class="rvps5"><span class="rvts21">flag</span><span class="rvts6">&nbsp;- Windows only, can be:</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts6">FOF_ALLOWUNDO - Used to remove to cart</span></p>
+<p class="rvps8"><span class="rvts6">FOF_CONFIRMMOUSE - Not implemented.</span></p>
+<p class="rvps8"><span class="rvts6">FOF_FILESONLY - If the pFrom field is set to *. *, Then the operation will be performed only with files.</span></p>
+<p class="rvps8"><span class="rvts6">FOF_MULTIDESTFILES - Indicates that for each source file in the pFrom field its own directory is specified - the addressee.</span></p>
+<p class="rvps8"><span class="rvts6">FOF_NOCONFIRMATION - Answers "yes to all" to all requests during the operation.</span></p>
+<p class="rvps8"><span class="rvts6">FOF_NOCONFIRMMKDIR - Does not confirm the creation of a new directory if the operation requires it to be created.</span></p>
+<p class="rvps8"><span class="rvts6">FOF_RENAMEONCOLLISION - In case if a file with the given name already exists, a file is created with the name "Copy #N of ..."</span></p>
+<p class="rvps8"><span class="rvts6">FOF_SILENT - Do not show the dialog with progress indicator.</span></p>
+<p class="rvps8"><span class="rvts6">FOF_SIMPLEPROGRESS - Show a dialog with progress indicator, but do not show file names.</span></p>
+<p class="rvps8"><span class="rvts6">FOF_WANTMAPPINGHANDLE - Contributes the hNameMappings element. The handle must be released by the SHFreeNameMappings function.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example 1</span></span></h3>
+<p class="rvps5"><span class="rvts18">#include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">DeleteDir("C:\33\*.*") 'Deletes only files</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example 2</span></span></h3>
+<p class="rvps5"><span class="rvts18">#include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Const FOF_ALLOWUNDO=64</span></p>
+<p class="rvps5"><span class="rvts18">DeleteDir("C:\33",FOF_ALLOWUNDO) 'Removes the entire directory to trash</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

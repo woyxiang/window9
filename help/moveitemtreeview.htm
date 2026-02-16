@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>MoveItemTreeView</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">MoveItemTreeView</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> MoveItemTreeView(ByVal gadget As long,ByVal itembegin As Integer, ByVal itemend As Integer, ByVal Parent As Integer) As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Moves the item. &nbsp;If it is specified in the last parameter of the item handle, then this point, even if not a parent, becomes it for the moving item. &nbsp;If the last parameter is 0, then the move goes to the position after the point specified in the third parameter.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- Gadget number</span></p>
+<p class="rvps5"><span class="rvts21">itembegin</span><span class="rvts6">&nbsp;- Moving Item handle</span></p>
+<p class="rvps5"><span class="rvts21">itemend</span><span class="rvts6">&nbsp;- The item, after which the moving item will be inserted</span></p>
+<p class="rvps5"><span class="rvts21">Parent</span><span class="rvts6">&nbsp;- Handle of the parent point for the moving item</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim As Integer event</span><br/><span class="rvts18">Dim As HWND hwnd,tree</span></p>
+<p class="rvps5"><span class="rvts18">#Ifdef __FB_WIN32__</span><br/><span class="rvts18">&nbsp; Var style = TVS_HASLINES or TVS_HASBUTTONS or TVS_LINESATROOT</span><br/><span class="rvts18">#Else</span><br/><span class="rvts18">&nbsp; Var style = 0</span><br/><span class="rvts18">#EndIf</span></p>
+<p class="rvps5"><span class="rvts18">hwnd=OpenWindow("TreeView",10,10,180,200) : CenterWindow(hwnd)</span></p>
+<p class="rvps5"><span class="rvts18">Dim As HBITMAP hbmp = Load_image("1.png")</span><br/><span class="rvts18">Dim As HBITMAP hbmp1 = Load_image("1.png")</span></p>
+<p class="rvps5"><span class="rvts18">tree=TreeViewGadget(1,10,10,140,140,style,,32)</span><br/><span class="rvts18">Var Pos_=AddTreeViewItem(1,"1",hbmp,hbmp1,TVI_FIRST)</span><br/><span class="rvts18">AddTreeViewItem(1,"1-1",hbmp,hbmp1,TVI_FIRST,Pos_)</span><br/><span class="rvts18">Pos_=AddTreeViewItem(1,"2",hbmp,hbmp1,Pos_)</span><br/><span class="rvts18">AddTreeViewItem(1,"2-1",hbmp,hbmp1,TVI_FIRST,Pos_)</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=waitevent</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventClose Then End</span><br/><span class="rvts18">&nbsp; &nbsp;If event=eventRBDOWN Then &nbsp; ' Right Mouse Click</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If EventNumberTreeView=1 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;MoveItemTreeView(1,GetItemTreeView(1),TVI_FIRST ,0)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

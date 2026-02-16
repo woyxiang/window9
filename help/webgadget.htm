@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>WebGadget</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">WebGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> WebGadget(ByVal gadget As Long, ByVal x As Long, ByVal y As Long, byval w As Long, byval h As Long, byref URL As String=" ", ByVal Style As Integer=0, ByVal ExStyle As Integer=0) As Integer Ptr</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Creates a gadget - browser. It can be used to view HTML pages, animated gif images, etc. The function returns a pointer to an object that is used by serving functions: WebgadgetNavigate, WebGadgetState, etc. &nbsp;If you need to get the handle of a browser window, use the GadgetID function&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget </span><span class="rvts6">- identifier &nbsp;number (any natural number greater than zero, can be 1,2,3,4, etc.)</span></p>
+<p class="rvps5"><span class="rvts21">x, y, w, h</span><span class="rvts6"> - location and size of the gadget</span></p>
+<p class="rvps5"><span class="rvts21">URL</span><span class="rvts6"> - start link</span></p>
+<p class="rvps5"><span class="rvts21">Style</span><span class="rvts15"> - (windows only) style, can be:</span></p>
+<p class="rvps8"><span class="rvts6">WS_MAXIMIZE Creates a window that is initially maximized.</span></p>
+<p class="rvps8"><span class="rvts6">WS_MINIMIZE Creates a window that is initially minimized. The same style as WS_ICONIC.</span></p>
+<p class="rvps8"><span class="rvts6">WS_OVERLAPPEDWINDOW - Creates an overlapping window with styles WS_OVERLAPPED, WS_CAPTION, WS_SYSMENU, WS_THICKFRAME, WS_MINIMIZEBOX, and WS_MAXIMIZEBOX. The same as the WS_TILEDWINDOW style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_POPUP - Creates a pop-up window. This style cannot be used with the WS_CHILD style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_VISIBLE Creates a window that is initially visible.</span></p>
+<p class="rvps8"><span class="rvts6">WS_BORDER Creates a window that has a thin borderline.</span></p>
+<p class="rvps8"><span class="rvts6">WS_CAPTION - Creates a window that has a title bar (includes the WS_BORDER style).</span></p>
+<p class="rvps8"><span class="rvts6">WS_CHILD - Creates a child window. This style cannot be used with the WS_POPUP style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_CHILDWINDOW - Same as WS_CHILD style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_CLIPCHILDREN Excludes the area occupied by child windows when drawing occurs inside the parent window. This style is used when creating the parent window.</span></p>
+<p class="rvps8"><span class="rvts6">WS_CLIPSIBLINGS - Docks child windows relative to each other, that is, when an individual child window receives a WM_PAINT message, the WS_CLIPSIBLINGS style anchors all other overlapping child windows outside the area of ​​the child window to be modified. If the WS_CLIPSIBLINGS style is not defined and the child windows are overlapped, it is possible that when drawing inside the client window's client area, the internal client area of ​​the adjacent child window will be displayed.</span></p>
+<p class="rvps8"><span class="rvts6">WS_DISABLED Creates a window that is initially locked. A locked window cannot accept user input.</span></p>
+<p class="rvps8"><span class="rvts6">WS_DLGFRAME Creates a window that has a border style commonly used with dialog boxes. A window with this style cannot have a title bar.</span></p>
+<p class="rvps8"><span class="rvts6">WS_GROUP - Identifies the first control in a group of controls. A group consists of this first control and all defined controls after it, up to the next control with the WS_GROUP style. The first control in each group is usually in the WS_TABSTOP style so that the user can navigate from group to group. The user can subsequently transfer keyboard focus from one group of controls to the next group of controls using the arrow keys.</span></p>
+<p class="rvps8"><span class="rvts6">WS_HSCROLL Creates a window that has a horizontal scroll bar.</span></p>
+<p class="rvps8"><span class="rvts6">WS_ICONIC - Creates a window that is initially minimized. The same style as WS_MINIMIZE.</span></p>
+<p class="rvps8"><span class="rvts6">WS_MAXIMIZEBOX Creates a window that has a Maximize button. Cannot be combined with the WS_EX_CONTEXTHELP style. In addition, the WS_SYSMENU style must be defined.</span></p>
+<p class="rvps8"><span class="rvts6">WS_MINIMIZEBOX Creates a window that has a Minimize button. Cannot be combined with the WS_EX_CONTEXTHELP style. In addition, the WS_SYSMENU style must be defined.</span></p>
+<p class="rvps8"><span class="rvts6">WS_OVERLAPPED - Creates an overlapping window. An overlapping window has a title bar and a border. The same style as WS_TILED.</span></p>
+<p class="rvps8"><span class="rvts6">WS_POPUPWINDOW - Creates a pop-up window with the styles WS_BORDER, WS_POPUP, and WS_SYSMENU. The WS_CAPTION and WS_POPUPWINDOW styles must be combined to make the window menu visible.</span></p>
+<p class="rvps8"><span class="rvts6">WS_SIZEBOX Creates a window that has a sizing window frame. The same as the WS_THICKFRAME style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_SYSMENU Creates a window that has a window menu (window-menu) in its title bar. In addition, the WS_CAPTION style must be defined.</span></p>
+<p class="rvps8"><span class="rvts6">WS_TABSTOP - Identifies the control that can receive keyboard focus when the user presses the TAB key. Pressing the tab keys transfers the keyboard focus to the next control with the WS_TABSTOP style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_THICKFRAME - Creates a window that has a set window frame size. The same as the WS_SIZEBOX style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_TILED - Creates an overlapping window. An overlapping window has a title bar and a border. Same as WS_ OVERLAPPED style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_TILEDWINDOW - Creates an overlay window with styles WS_OVERLAPPED, WS_CAPTION, WS_SYSMENU, WS_THICKFRAME, WS_MINIMIZEBOX, and WS_MAXIMIZEBOX. Same as WS_ OVERLAPPEDWINDOW style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_VSCROLL Creates a window that has a vertical scroll bar.&nbsp;</span></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts21">xStyle</span><span class="rvts15"> - (windows only) extended style, can be:</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_ACCEPTFILES - Specifies that a window created with this style accepts files using drag and drop information technology.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_APPWINDOW - Activates the top-level window to the taskbar when the window is minimized.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_CLIENTEDGE Specifies that the window has a sunken border.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_CONTEXTHELP Includes a question mark in the title bar of a window. When the user clicks the question mark, the cursor changes to a question mark with a pointer. If the user then clicks the child window, the child receives a WM_HELP message. The child window must pass a message to the parent window procedure, which must be called by the WinHelp function using the HELP_WM_HELP command. The Help application displays a pop-up window that usually contains help for the child window. WS_EX_CONTEXTHELP cannot be used with the WS_MAXIMIZEBOX or WS_MINIMIZEBOX styles.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_CONTROLPARENT - Allows the user to navigate among the child windows of the main window using the Tab key.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_DLGMODALFRAME - Creates a window that has a double border; the window can optionally be created with a title bar that specifies the WS_CAPTION style in the dwStyle parameter.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_LEFT The window has the commonly used left-justify properties. This is the default.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_LEFTSCROLLBAR - If the shell language is Hebrew, Arabic, or another language that adheres to a different reading order, the vertical scroll bar (if it appears) is to the left of the Stage. For other languages, this style is ignored and is not treated as an error.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_LTRREADING - Window text is displayed using the Left - Right reading order property. This is the default.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_MDICHILD - Creates an MDI child window.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_NOPARENTNOTIFY - Specifies that a child window created with this style does not send a WM_PARENTNOTIFY message to the parent window when it is created or destroyed.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_OVERLAPPEDWINDOW - Combines the WS_EX_CLIENTEDGE and WS_EX_WINDOWEDGE styles.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_PALETTEWINDOW - Combines the WS_EX_WINDOWEDGE, WS_EX_TOOLWINDOW, and WS_EX_TOPMOST styles.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_RIGHT The window has the commonly used right-justified properties. It depends on the class of the window. This style has an effect only if the shell language is Hebrew, Arabic, or another language that supports a different alignment order for reading; otherwise, the style is ignored and not treated as an error.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_RIGHTSCROLLBAR - Vertical scroll bar (if it appears) - to the right of the stage. This is the default.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_RTLREADING - If the shell language is Hebrew, Arabic, or another language that adheres to a different reading alignment order, the text in the window is displayed using the Right - Left reading order properties. For other languages, the style is ignored and is not treated as an error.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_STATICEDGE - Creates a window with a 3D border style, intended to be used for elements that do not accept user input.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_TOOLWINDOW - Creates a tool window; that is, the window is supposed to be used as a floating toolbar. The workbench has a title bar that is shorter than the normal title bar, and the window title is displayed using a smaller font. The workbench does not appear in the taskbar or in the dialog box that appears when the user presses ALT + TAB.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_TOPMOST - Specifies that a window created with this style should be positioned above all non-topmost windows and should be above them, even when the window is deactivated. To add or remove this style, use the SetWindowPos function.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_TRANSPARENT - Specifies that the window created with this style should be transparent. That is, any windows that appear from under the window are not obscured by it. A window created with this style accepts WM_PAINT messages only after all siblings below it have been modified.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_WINDOWEDGE Specifies that the window has a raised border.&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim Shared As Integer event</span><br/><span class="rvts18">Dim Shared As Any Ptr bra</span><br/><span class="rvts18">Dim Shared As HWND hwnd&nbsp;</span><br/><span class="rvts18">Dim Shared As String URL</span></p>
+<p class="rvps5"><span class="rvts18">#Ifdef __FB_WIN32__</span><br/><span class="rvts18">&nbsp; Var style = WS_VSCROLL Or WS_HSCROLL</span><br/><span class="rvts18">&nbsp; Var ExStyle = WS_EX_CLIENTEDGE</span><br/><span class="rvts18">#Else</span><br/><span class="rvts18">&nbsp; Var style = 0</span><br/><span class="rvts18">&nbsp; Var ExStyle = 0</span><br/><span class="rvts18">#EndIf</span></p>
+<p class="rvps5"><span class="rvts18">hwnd=OpenWindow("WebGadget",10,10,800,600) : CenterWindow(hwnd)</span></p>
+<p class="rvps5"><span class="rvts18">bra=WebGadget(1,10,50,760,500,"http://www.mneniya.ucoz.ru/",style,ExStyle)</span><br/><span class="rvts18">StringGadget(2,160,10,540,25,"http://www.mneniya.ucoz.ru/")</span><br/><span class="rvts18">SetGadgetFont(2,LoadFont("Arial",12,,1))</span><br/><span class="rvts18">ButtonGadget(3,10,10,50,20,"Prev")</span><br/><span class="rvts18">ButtonGadget(4,70,10,50,20,"Next")</span><br/><span class="rvts18">ButtonGadget(5,720,10,50,20,"Go")</span></p>
+<p class="rvps5"><span class="rvts18">function navigate() As Integer</span><br/><span class="rvts18">&nbsp; &nbsp;If WebGadgetState(bra)&lt;&gt;0 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If URL&lt;&gt;WebGadgetGetURL(bra) Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;URL=WebGadgetGetURL(bra)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;setgadgettext(2,URL)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;Return TRUE</span><br/><span class="rvts18">End Function</span></p>
+<p class="rvps5"><span class="rvts18">SetTimer(hwnd,1,100, Cast(Any Ptr,@navigate))</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If Event=EventClose Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End</span><br/><span class="rvts18">&nbsp; &nbsp;ElseIf &nbsp;Event=EventGadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Select Case EventNumber</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 3</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; WebGadgetGoBack(bra)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 4</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; WebGadgetGoForward(bra)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Case 5</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; dim as Ustring sz = GetGadgetText(2)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; #ifdef UNICODE</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;WebGadgetNavigate(bra,**sz)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; #else</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;WebGadgetNavigate(bra,sz)&nbsp;</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; #EndIf</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; End Select</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="418" height="331" alt="" style="vertical-align: text-bottom;" src="lib/libliblib10_25_4243.jpeg"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

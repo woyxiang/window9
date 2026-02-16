@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>MDIGadget</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">MDIGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> MDIGadget(ByRef sName As String, ByVal x As Integer, ByVal y As Integer,ByVal w As Integer, ByVal h As Integer, ByVal Style As Integer=WS_OVERLAPPEDWINDOW) As HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Creates an MDI window</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">sName</span><span class="rvts15">&nbsp;</span><span class="rvts6">- MDI Window Header</span></p>
+<p class="rvps5"><span class="rvts21">x,y,w,h</span><span class="rvts6">&nbsp;- Location and window sizes</span></p>
+<p class="rvps5"><span class="rvts21">Style</span><span class="rvts6">&nbsp;- MDI window Style; Possible:</span></p>
+<p class="rvps8"><span class="rvts6">WS_BORDER - Creates a window that has a thin frame line.</span></p>
+<p class="rvps8"><span class="rvts6">WS_CAPTION - Creates A window that has a title bar (includes the WS_BORDER style).</span></p>
+<p class="rvps8"><span class="rvts6">WS_CHILD - Creates a child window. &nbsp;This style cannot be used with the WS_POPUP style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_CHILDWINDOW - Same as WS_CHILD style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_CLIPCHILDREN - Excludes the area occupied by child windows when drawing occurs inside the parent window. &nbsp;This style is used when you create a parent window.</span></p>
+<p class="rvps8"><span class="rvts6">WS_CLIPSIBLINGS - Pins the child windows relative to each other, that is, when a separate child window accepts the WM_PAINT message, the WS_CLIPSIBLINGS style anchors all other overlapping child windows outside the child window area to be modified. &nbsp;If the WS_CLIPSIBLINGS style is not defined and the child windows overlap, it is possible that when the child window is drawn inside the stage, the internal workspace of the adjacent child window will be displayed.</span></p>
+<p class="rvps8"><span class="rvts6">WS_DISABLED - Creates a window that was initially locked. &nbsp;A locked window cannot accept input from the user.</span></p>
+<p class="rvps8"><span class="rvts6">WS_DLGFRAME - Creates a window that has a frame style that is typically used with dialog boxes. &nbsp;A window with this style cannot have a title bar.</span></p>
+<p class="rvps8"><span class="rvts6">WS_GROUP - Defines the first control in a group of controls. &nbsp;The group consists of this first control and all the defined controls after it, until the next control with the WS_GROUP style. The first control in each group typically has a WS_TABSTOP style so that the user can move from group to group. &nbsp;The User can then transfer keyboard focus from one group of controls to the next group of controls using the arrow keys.</span></p>
+<p class="rvps8"><span class="rvts6">WS_HSCROLL - Creates a window that has a horizontal scroll bar.</span></p>
+<p class="rvps8"><span class="rvts6">WS_ICONIC - Creates a window that is initially collapsed. &nbsp;Same style as WS_MINIMIZE.</span></p>
+<p class="rvps8"><span class="rvts6">WS_MAXIMIZE - Creates a window that is initially deployed.</span></p>
+<p class="rvps8"><span class="rvts6">WS_MAXIMIZEBOX - Creates a window that has the expand button (Maximize). &nbsp;Cannot be merged with the WS_EX_CONTEXTHELP style. &nbsp;In addition, the WS_SYSMENU style must be defined.</span></p>
+<p class="rvps8"><span class="rvts6">WS_MINIMIZE - Creates a window that is initially collapsed. Same style as WS_ICONIC.</span></p>
+<p class="rvps8"><span class="rvts6">WS_MINIMIZEBOX - Creates A window that has a Minimize button. &nbsp;Cannot be merged with the WS_EX_CONTEXTHELP style. &nbsp;In addition, the WS_SYSMENU style must be defined.</span></p>
+<p class="rvps8"><span class="rvts6">WS_OVERLAPPED - Creates an overlapping window. &nbsp;The overlapping window has a title bar and a frame. &nbsp;Same style as WS_TILED.</span></p>
+<p class="rvps8"><span class="rvts6">WS_OVERLAPPEDWINDOW - Creates an overlapping window with styles WS_OVERLAPPED, WS_CAPTION, WS_SYSMENU, WS_THICKFRAME, WS_MINIMIZEBOX, and WS_MAXIMIZEBOX. &nbsp;Same as WS_TILEDWINDOW style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_POPUP - Creates a pop-up window. &nbsp;This style cannot be used with the WS_CHILD style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_POPUPWINDOW - Creates a pop-up window with Styles WS_BORDER, WS_POPUP and WS_SYSMENU. &nbsp;The WS_CAPTION and WS_POPUPWINDOW styles must be merged to make the Window menu (window) visible.</span></p>
+<p class="rvps8"><span class="rvts6">WS_SIZEBOX - Creates A window that has a window frame size setting. &nbsp;Same as WS_THICKFRAME style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_SYSMENU - Creates a window that has a Window menu (Window-menu) in its title bar. In addition, the WS_CAPTION style must be defined.</span></p>
+<p class="rvps8"><span class="rvts6">WS_TABSTOP - Defines a control that can take keyboard focus when the user presses the TAB key (TAB). &nbsp;Pressing the TAB key passes the keyboard focus to the next control with the WS_TABSTOP style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_THICKFRAME - Creates a window that has a window frame size setting. &nbsp;Same as WS_SIZEBOX style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_TILED - Creates an overlapping window. &nbsp;The overlapping window has a title bar and a frame. &nbsp;Same as WS_ OVERLAPPED style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_TILEDWINDOW - Creates an overlapping window with styles WS_OVERLAPPED, WS_CAPTION, WS_SYSMENU, WS_THICKFRAME, WS_MINIMIZEBOX, and WS_MAXIMIZEBOX. &nbsp;Same as WS_ OVERLAPPEDWINDOW style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_VISIBLE - Creates a window that is initially visible.</span></p>
+<p class="rvps8"><span class="rvts6">WS_VSCROLL - Creates a window that has a vertical scroll bar.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example (with a list of Windows in the menu)</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim As HWND mdi1,mdi2</span><br/><span class="rvts18">Dim As HMENU hMessages,MenName</span><br/><span class="rvts18">Dim As Integer event</span></p>
+<p class="rvps5"><span class="rvts18">OpenWindow("",10,10,400,400)</span></p>
+<p class="rvps5"><span class="rvts18">hMessages=Create_Menu()</span><br/><span class="rvts18">MenName=MenuTitle(hMessages,"MDI")</span><br/><span class="rvts18">ClientMDIGadget(MenName,100)</span><br/><span class="rvts18">mdi1=MDIGadget("MDI1",10,10,200,200):WindowColor(mdi1,&amp;h6405A3)</span><br/><span class="rvts18">mdi2=MDIGadget("MDI2",100,10,200,200):WindowColor(mdi2,&amp;h498721)</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="399" height="295" alt="" style="vertical-align: text-bottom;" src="lib/libliblib13251326.png"></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example (without a list of Windows)</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim As HWND mdi1,mdi2</span><br/><span class="rvts18">Dim As HMENU hMessages,MenName</span><br/><span class="rvts18">Dim As Integer event</span></p>
+<p class="rvps5"><span class="rvts18">OpenWindow("",10,10,400,400)</span></p>
+<p class="rvps5"><span class="rvts18">hMessages=Create_Menu()</span><br/><span class="rvts18">MenName=MenuTitle(hMessages,"MDI")</span><br/><span class="rvts18">ClientMDIGadget(0,0)</span><br/><span class="rvts18">mdi1=MDIGadget("MDI1",10,10,200,200):WindowColor(mdi1,&amp;h6405A3)</span><br/><span class="rvts18">mdi2=MDIGadget("MDI2",100,10,200,200):WindowColor(mdi2,&amp;h498721)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="401" height="269" alt="" style="vertical-align: text-bottom;" src="lib/libliblib13261327.png"></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example (MDI with gadget)</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim As HWND mdi1,mdi2,clientmdi</span><br/><span class="rvts18">Dim As HMENU hMessages,MenName</span><br/><span class="rvts18">Dim As Integer event</span></p>
+<p class="rvps5"><span class="rvts18">OpenWindow("",10,10,400,400)</span></p>
+<p class="rvps5"><span class="rvts18">hMessages=Create_Menu()</span><br/><span class="rvts18">MenName=MenuTitle(hMessages,"MDI")</span><br/><span class="rvts18">clientmdi=ClientMDIGadget(0,0)</span><br/><span class="rvts18">mdi1=MDIGadget("MDI1",10,10,200,200):WindowColor(mdi1,&amp;h6405A3)</span><br/><span class="rvts18">UseGadgetList(mdi1)</span><br/><span class="rvts18">ButtonGadget(1,10,10,100,30,"Button")</span><br/><span class="rvts18">UseGadgetList(clientmdi)</span><br/><span class="rvts18">mdi2=MDIGadget("MDI2",100,10,200,200):WindowColor(mdi2,&amp;h498721)</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventClose Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If EventHwnd=mdi1 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Close_Window(mdi1)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; ElseIf EventHwnd=mdi2 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Close_Window(mdi2)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; Else</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;end</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;If event=eventgadget Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If EventNumber=1 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;end</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="361" height="185" alt="" style="vertical-align: text-bottom;" src="lib/libliblib13271328.png"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

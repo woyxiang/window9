@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>AddPanelGadgetItem</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">AddPanelGadgetItem</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> AddPanelGadgetItem(ByVal gadget As Long, ByVal Item As Long, ByRef text As String, ByVal ImageID As HBITMAP=0, ByVal flag As Long=0) As HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Describe</span></span></h3>
+<p class="rvps5"><span class="rvts6">Allows you to add tabs to the PanelGadget. &nbsp;Function returns the handle of the tab window. &nbsp;You should understand that each tab has its own window, where you can install gadgets, make visible or invisible, set color or background image, etc. &nbsp;Initially, after all the tabs are installed, the windows of these tabs are invisible until the first click on them. &nbsp;If you want to display a specific tab programmatically, you need to call a specific tab with the PanelGadgetSetCursel function and set the visibility of the tab window to HideWindow with the parameter 0. &nbsp;When clicking on tabs, the Windows are displayed automatically. On the Windows function returns the handle of the tab window. &nbsp;On Linux returns the handle of the LayoutContainer widget</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- Gadget number</span></p>
+<p class="rvps5"><span class="rvts21">Item</span><span class="rvts6">&nbsp;- Insert tab location</span></p>
+<p class="rvps5"><span class="rvts21">text</span><span class="rvts6">&nbsp;- tab name (any string)</span></p>
+<p class="rvps5"><span class="rvts21">ImageID</span><span class="rvts6">&nbsp;- Handle Bitmapa (can be obtained using Load_image)</span></p>
+<p class="rvps5"><span class="rvts15">flag</span><span class="rvts6">&nbsp;- Can be:</span></p>
+<p class="rvps8"><span class="rvts6">1 - Specifies that this window will be the parent immediately after the function is working.</span></p>
+<p class="rvps8"><span class="rvts6">0 - Specifies that this window will not be the parent immediately after the function is working.</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp;You will be able to place gadgets on it at any time, using the UseGadgetList function</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#include once "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim As Integer event</span><br/><span class="rvts18">Dim As HWND hwnd</span><br/><span class="rvts18">Dim pan(20) As HWND</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">hwnd=OpenWindow("PanelGadget",10,10,500,500) : CenterWindow(hwnd)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">PanelGadget(1,0,0)</span><br/><span class="rvts18">For a As Integer=0 To 20</span><br/><span class="rvts18">&nbsp; &nbsp;Var b=Str(a)</span><br/><span class="rvts18">&nbsp; &nbsp;pan(a)=AddPanelGadgetItem(1,a,b)</span><br/><span class="rvts18">&nbsp; &nbsp;WindowColor(pan(a), int(Rnd*100000))</span><br/><span class="rvts18">Next</span><br/><span class="rvts18">HideWindow(pan(0),0)</span><br/><span class="rvts18">UseGadgetList(pan(0))</span><br/><span class="rvts18">EditorGadget(3,0,0,300,300,"Hello")</span><br/><span class="rvts18">UseGadgetList(pan(1))</span><br/><span class="rvts18">ButtonGadget(4,320,50,100,30,"1 button")</span><br/><span class="rvts18">UseGadgetList(pan(2))</span><br/><span class="rvts18">ButtonGadget(5,320,100,100,30,"2 button")</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=WaitEvent</span><br/><span class="rvts18">Loop Until event=EventClose</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="502" height="374" alt="" style="vertical-align: text-bottom;" src="lib/libliblib13291330.png"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>PrintText</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">PrintText</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Sub</span><span class="rvts6"> PrintText(ByRef text As String, byval Left As Integer=0, byval Top As Integer=0, byval Right As Integer=0, byval Bottom As Integer=0, byval flag As Integer=0)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Prints text in the selected rectangle. &nbsp;If before using the PrintText function, the FontPrint function was not called, then the font is selected by default (perhaps because of this, Russian characters can be printed in cracks). &nbsp;The function is in the window9 namespace.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">text</span><span class="rvts6">&nbsp;- any text</span></p>
+<p class="rvps5"><span class="rvts21">Left , Top , Right , Bottom</span><span class="rvts6">&nbsp;- the coordinates of the rectangle in pixels to display the text. &nbsp;If Left and\ or Top are not used, then they are equal to zero. &nbsp;If Right and\or Bottom are not used, then the width and height of the print area are equal.</span></p>
+<p class="rvps5"><span class="rvts21">flag</span><span class="rvts6">&nbsp;- Defines a method for formatting text. &nbsp;This can be any combination of the following values (combined by a bitwise OR operator):</span></p>
+<p class="rvps8"><span class="rvts60">Windows and Linux:</span><br/><span class="rvts6">DT_LEFT - Align text to the left.</span><br/><span class="rvts6">DT_NOCLIP - Displays without clipping. &nbsp;DrawText is slightly faster when DT_NOCLIP is used.</span><br/><span class="rvts6">DT_RIGHT - Aligns the text to the right.</span><br/><span class="rvts6">DT_WORDBREAK - Transferring no accommodating lines within the specified rectangle</span><br/><span class="rvts6">DT_SINGLELINE - Specifies a single row only. &nbsp;Carriage returns and line feeds do not break a line.</span><br/><span class="rvts6">DT_CENTER - Center the text horizontally.</span><br/><span class="rvts15"></span><br/><span class="rvts60">Only Windows:</span><br/><span class="rvts6">DT_BOTTOM - Defines the text aligned to the bottom. &nbsp;This value must be combined with DT_SINGLELINE.</span><br/><span class="rvts6">DT_END_ELLIPSIS or DT_PATH_ELLIPSIS - Replaces part of a given line with ellipses, if necessary, so that the result is in a specific rectangle. &nbsp;This line does not change if the DT_MODIFYSTRING flag is not defined. You can specify DT_END_ELLIPSIS to replace the characters at the end of the line, or DT_PATH_ELLIPSIS to replace the characters in the middle of the line. &nbsp;If the line contains a backslash (\), the characters DT_PATH_ELLIPSIS retain as much text as possible after the last backslash.</span><br/><span class="rvts6">DT_EXPANDTABS - Expands tab characters. &nbsp;The default number of characters for tab stops is eight.</span><br/><span class="rvts6">DT_EXTERNALLEADING - Enables external font feed at line height. &nbsp;Usually, the outer feed is not included in the line height of the text.</span><br/><span class="rvts6">DT_MODIFYSTRING - Changes this line to match to the displayed text. &nbsp;This flag has no effect if DT_END_ELLIPSIS or the DT_PATH_ELLIPSIS flag is not defined. &nbsp;Please note that some combinations of uFormat flags may cause the passed string to change. &nbsp;Using DT_MODIFYSTRING with either DT_END_ELLIPSIS or DT_PATH_ELLIPSIS can cause the string to change, causing an exception to cancel CString.</span><br/><span class="rvts6">DT_NOPREFIX - Turns off prefix character processing. &nbsp;Typically, DrawText interprets the ampersand character (s) of the mnemonic scheme - the prefix character as a directive to underline the character that follows, and (&amp; &amp;) the mnemonic scheme - prefix characters with two ampersand characters as the directive to print a single ampersand character. &nbsp;By defining DT_NOPREFIX, this processing is turned off.</span><br/><span class="rvts6">DT_TABSTOP - Sets tabs. High byte nFormat - the number of characters for each tab stop. &nbsp;The default number of characters at the tab stop is eight.</span><br/><span class="rvts6">DT_TOP - Defines top-aligned text (single line only).</span><br/><span class="rvts6">DT_VCENTER - Defines vertically centered text (single line only).</span><br/><span class="rvts6"></span><br/><span class="rvts15">Remarks for Windows:</span><br/><span class="rvts6">If any of the flags does not work, read about the function </span><a class="rvts24" href="http://msdn.microsoft.com/en-us/library/dd162498(VS.85).aspx">DrawText</a><span class="rvts6">&nbsp;(Microsoft all.) . Translation taken from this site&nbsp;Maybe it's not correct..</span><br/><span class="rvts6"></span><br/><span class="rvts6">The text is formatted by expanding the tabs into appropriate spaces, aligning the text to the left, right, or center of the given rectangle, and breaking the text into lines that fit inside the given rectangle.</span><br/><span class="rvts6">If the DT_NOCLIP format is not used, DrawText cuts off the text so that the text does not appear outside the given rectangle. &nbsp;All formatting is accepted to have multiple lines if the DT_SINGLELINE format is not given.</span></p>
+<p class="rvps8"><span class="rvts6">If the selected font is too large for a particular rectangle, DrawText does not attempt to replace it with a smaller font.</span></p>
+<p class="rvps8"><span class="rvts6">If the DT_CALCRECT flag is specified, the rectangle specified by lpRect will be modified to reflect the width and height needed to display the text.</span></p>
+<p class="rvps8"><span class="rvts6">If the TA_UPDATECP text alignment flag has been set (see CDC :: SetTextAlign), DrawText will display the text starting at the current position to the left of this rectangle. &nbsp;DrawText will not wrap text when the TA_UPDATECP flag has been set (that is, the DT_WORDBREAK flag will have no effect).</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Using window9</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim Po As SinglePoint</span><br/><span class="rvts18">Dim font As FontPrint</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">font.Name_="Arial"</span><br/><span class="rvts18">font.size=22</span><br/><span class="rvts18">font.Italic=1</span><br/><span class="rvts18">Dim As Integer X=30,X1=15,Y=30,Y1=10</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">StartPrinter(@po)</span><br/><span class="rvts18">&nbsp; PageStart()</span><br/><span class="rvts18">&nbsp; FramePage(X,X1,Y,Y1)</span><br/><span class="rvts18">&nbsp; FontPrinter(@font)</span><br/><span class="rvts18">&nbsp; PrintText("FreeBasic very good programming language")</span><br/><span class="rvts18">&nbsp; PageEnd()</span><br/><span class="rvts18">StopPrinter()</span></p>
+<p class="rvps5"><span class="rvts18"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

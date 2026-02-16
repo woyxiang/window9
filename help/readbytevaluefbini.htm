@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>ReadByteValueFBini</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">ReadByteValueFBini</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> ReadByteValueFBini(ByRef sGroup As String, ByRef sKey As String) As byte</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">The feature gets byte-type value from the Settings file</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">sGroup</span><span class="rvts6">&nbsp;- heading (group)</span></p>
+<p class="rvps5"><span class="rvts21">sKey</span><span class="rvts6">&nbsp;- key</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">If CreateFBini("prefar.ini") &lt;&gt; Cast(Any Ptr, -1) Then</span><br/><span class="rvts18">&nbsp; &nbsp;Dim As String ss="hello"</span><br/><span class="rvts18">&nbsp; &nbsp;Dim As Byte ii=76</span><br/><span class="rvts18">&nbsp; &nbsp;WriteGroupFBini("Group1")</span><br/><span class="rvts18">&nbsp; &nbsp;WriteGroupFBini("Group2")</span><br/><span class="rvts18">&nbsp; &nbsp;WriteValueFBini("Group1","Key",ss)</span><br/><span class="rvts18">&nbsp; &nbsp;WriteValueFBini("Group2","Key",ii)</span><br/><span class="rvts18">&nbsp; &nbsp;CloseFBini()</span><br/><span class="rvts18">EndIf</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">If OpenFBini("prefar.ini",1) &lt;&gt; Cast(Any Ptr, -1) Then</span><br/><span class="rvts18">&nbsp; &nbsp;? ReadStringValueFBini("Group1","Key")</span><br/><span class="rvts18">&nbsp; &nbsp;? ReadByteValueFBini("Group2","Key")</span><br/><span class="rvts18">&nbsp; &nbsp;?</span><br/><span class="rvts18">&nbsp; &nbsp;dim as STRING sz = "Hello world"</span><br/><span class="rvts18">&nbsp; &nbsp;WriteValueFBini("Group1","Key",sz)</span><br/><span class="rvts18">&nbsp; &nbsp;WriteValueFBini("Group2","Key",Cast(Byte,90))</span><br/><span class="rvts18">&nbsp; &nbsp;? ReadStringValueFBini("Group1","Key")</span><br/><span class="rvts18">&nbsp; &nbsp;? ReadByteValueFBini("Group2","Key")</span><br/><span class="rvts18">&nbsp; &nbsp;CloseFBini()</span><br/><span class="rvts18">&nbsp; &nbsp;Sleep()</span><br/><span class="rvts18">EndIf</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><span class="rvts6">hello</span><br/><span class="rvts6">76</span><br/><span class="rvts6"></span><br/><span class="rvts6">Hello world</span><br/><span class="rvts6">90</span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

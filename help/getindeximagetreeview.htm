@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>GetIndexImageTreeView</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">GetIndexImageTreeView</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> GetIndexImageTreeView(ByVal gadget As Long, ByVal item As Integer,ByVal flag As Long=0) As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Returns an index (not a handle) of an image from the ImageList image list. &nbsp;All images for TreeViewGadget are stored in a special list of images under certain indices. &nbsp;So for the first created item TreeViewGadget the index of the unselected item will be 0, for the selected one already. &nbsp;For the second point of the unselected item, the index will be 2 for the selected item 3. &nbsp;And so on... That is, two indexes are reserved for each item. &nbsp;In Linux, this function does nothing, where images are not stored in image lists.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- Gadget number</span></p>
+<p class="rvps5"><span class="rvts21">item</span><span class="rvts6">&nbsp;- Item handle</span></p>
+<p class="rvps5"><span class="rvts21">flag&nbsp;</span><span class="rvts6">- The flag can be:</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; 0 - index of unselected item</span></p>
+<p class="rvps5"><span class="rvts6">&nbsp; 1 - index of selected item</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Dim As Integer event</span><br/><span class="rvts18">Dim As HWND hwnd,tree</span></p>
+<p class="rvps5"><span class="rvts18">hwnd=OpenWindow("TreeView",10,10,180,200) : CenterWindow(hwnd)</span></p>
+<p class="rvps5"><span class="rvts18">Dim As HBITMAP hbmp = Extract_Icon( "Shell32.DLL", 3 )'</span><br/><span class="rvts18">Dim As HBITMAP hbmp1 = Extract_icon( "Shell32.DLL", 45 )'</span></p>
+<p class="rvps5"><span class="rvts18">tree=TreeViewGadget(1,10,10,140,140, TVS_HASLINES or TVS_HASBUTTONS or &nbsp;TVS_LINESATROOT,WS_EX_CLIENTEDGE,32)</span><br/><span class="rvts18">Var Pos_=AddTreeViewItem(1,"1",hbmp,hbmp1,TVI_FIRST)</span><br/><span class="rvts18">AddTreeViewItem(1,"1-1",hbmp,hbmp1,TVI_FIRST,Pos_)</span><br/><span class="rvts18">Pos_=AddTreeViewItem(1,"2",hbmp,hbmp1,Pos_)</span><br/><span class="rvts18">AddTreeViewItem(1,"2-1",hbmp,hbmp1,TVI_FIRST,Pos_)</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event=waitevent</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventClose Then End</span><br/><span class="rvts18">&nbsp; &nbsp;If event=eventLBDOWN Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If EventNumberTreeView=1 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;? "image=" &amp; GetIndexImageTreeView(1,GetItemTreeView(1))</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;? "imageselect=" &amp; GetIndexImageTreeView(1,GetItemTreeView(1),1)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="273" height="220" alt="" style="vertical-align: text-bottom;" src="lib/libliblib1344.png"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

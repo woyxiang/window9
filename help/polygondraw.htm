@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>PolygonDraw</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">PolygonDraw</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> PolygonDraw(ByVal pPoint As POINT ptr,ByVal nCount As Long, byval FillColor as Long, ByVal BorderColor As Long=0,ByVal BorderWidth As Long=0,ByVal BorderStyle As Long=PS_SOLID) As Integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Used to draw polygons with an automatic connection between the start and end vertices</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">pPoint</span><span class="rvts6">&nbsp;- Address of an array of type Point with line coordinates</span></p>
+<p class="rvps5"><span class="rvts21">nCount</span><span class="rvts6">&nbsp;- Number of drawn lines</span></p>
+<p class="rvps5"><span class="rvts21">FillColor</span><span class="rvts6">&nbsp;- Polygon Fill Color</span></p>
+<p class="rvps5"><span class="rvts21">BorderColor</span><span class="rvts6">&nbsp;- Polygon Border Color</span></p>
+<p class="rvps5"><span class="rvts21">BorderWidth</span><span class="rvts6">&nbsp;- Border Pen Width</span></p>
+<p class="rvps5"><span class="rvts21">BorderStyle</span><span class="rvts6">&nbsp;- Border Style can be:</span></p>
+<p class="rvps8"><span class="rvts6">PS_SOLID - Solid border.</span></p>
+<p class="rvps8"><span class="rvts6">PS_DASH - Dashed border. This style is valid only when the width of the border pen is equal to or less than one, in device units (pixels).</span></p>
+<p class="rvps8"><span class="rvts6">PS_DOT - Dotted border. This style is valid only if the width of the border pen is equal to or less than one, in device units (pixels).</span></p>
+<p class="rvps8"><span class="rvts6">PS_DASHDOT - Style has alternating strokes and dots. This style is valid only when the width of the border pen is equal to or less than one, in device units (pixels).</span></p>
+<p class="rvps8"><span class="rvts6">PS_DASHDOTDOT - Style has alternating strokes and double dots. This style is valid only when the width of the border pen is equal to or less than one, in device units (pixels).</span></p>
+<p class="rvps8"><span class="rvts6">PS_NULL - border is not visible.</span></p>
+<p class="rvps8"><span class="rvts6">PS_INSIDEFRAME - (Windows only) Solid border. When This style is used in any GDI drawing function, the dimensions of the shape are compressed so that it and underlined completely in the bounding rectangle, taking into account the thickness of the pen</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">#Ifdef __FB_WIN32__</span><br/><span class="rvts18">&nbsp; Type FBPOINT As Point</span><br/><span class="rvts18">#Else</span><br/><span class="rvts18">&nbsp; Type FBPOINT As GDKPoint</span><br/><span class="rvts18">#EndIf</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var hwnd=OpenWindow("",100,100,190,300)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Dim pPoint(4) As FBPOINT = _</span><br/><span class="rvts18">{( 85, 50), _</span><br/><span class="rvts18">(150,100), _</span><br/><span class="rvts18">(150,150), _</span><br/><span class="rvts18">( 20,150), _</span><br/><span class="rvts18">( 20,100)}</span><br/><span class="rvts18">UpdateInfoXserver()</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">WindowStartDraw(hwnd)&nbsp;</span><br/><span class="rvts18">&nbsp; FillRectDraw(0,1,&amp;hf0f0f0)</span><br/><span class="rvts18">&nbsp; PolygonDraw(@pPoint(0),5,&amp;hD24EF3)</span><br/><span class="rvts18">&nbsp; FillRectDraw(90,130,&amp;hD24EF3)</span><br/><span class="rvts18">StopDraw&nbsp;</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do : Loop until WaitEvent= EventClose</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="190" height="300" alt="" style="vertical-align: text-bottom;" src="lib/libliblib08_20_05.jpeg"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

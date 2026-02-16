@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>OpenWindow</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps18"><span class="rvts0"><span class="rvts11">OpenWindow</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts17">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> OpenWindow(ByRef sName As String, ByVal x As Integer, ByVal y As Integer, ByVal w As Integer, ByVal h As Integer, ByVal Style As Integer=WS_OVERLAPPEDWINDOW or WS_VISIBLE, ByVal ExStyle As Integer=0, ByVal User_data_Sub as any ptr = 0 , Byval hParentHwnd as HWND = 0) As HWND</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts17">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Used to create a window.</span></p>
+<p class="rvps5"><span class="rvts6">When specifying styles WS_HSCROLL, WS_VSCROLL in Linux, automatic scrolling occurs (no extra code is needed). On Windows, the styles WS_HSCROLL, WS_VSCROLL only create scrollbars, but event handling must be done by the programmer. An example of how to interact with scrollbars in Windows is in the ScrollBarGadget tab of the help (4 example)&nbsp;</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">sName</span><span class="rvts6"> - the text in the title of the window</span></p>
+<p class="rvps5"><span class="rvts21">x, y, w, h</span><span class="rvts6"> - location and dimensions</span></p>
+<p class="rvps5"><span class="rvts21">Style</span><span class="rvts6"> - style, maybe:</span></p>
+<p class="rvps8"><span class="rvts15">For Linux and Windows:</span></p>
+<p class="rvps8"><span class="rvts6">WS_MAXIMIZE Creates a window that is initially maximized.</span></p>
+<p class="rvps8"><span class="rvts6">WS_MINIMIZE Creates a window that is initially minimized. The same style as WS_ICONIC.</span></p>
+<p class="rvps8"><span class="rvts6">WS_OVERLAPPEDWINDOW - Creates an overlapping window with styles WS_OVERLAPPED, WS_CAPTION, WS_SYSMENU, WS_THICKFRAME, WS_MINIMIZEBOX, and WS_MAXIMIZEBOX. The same as the WS_TILEDWINDOW style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_POPUP - Creates a pop-up window. This style cannot be used with the WS_CHILD style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_VISIBLE Creates a window that is initially visible.</span></p>
+<p class="rvps8"><span class="rvts6">WS_HSCROLL Creates a window that has a horizontal scroll bar.</span></p>
+<p class="rvps28"><span class="rvts6">WS_VSCROLL Creates a window that has a vertical scroll bar.</span><br/><span class="rvts6"></span><br/><span class="rvts6">WS_TABSTOPENABLE - Switching the focus for gadgets Tab, SHIFT + Tab, Ctrl + Tab keys. In Linux, this option is always active. In windows in the window9.bi file it is possible to change the behavior for switching TabStop. If you uncomment the line '#define w9TabStopSortByGadget, then focus switching will be by gadget numbers. If the line is commented out, then the switching will be in the coordinates from top -&gt; right -&gt; down. For any action with the w9TabStopSortByGadget macro, the library must be rebuilt from the source files.</span></p>
+<p class="rvps8"><span class="rvts15">Windows only:</span></p>
+<p class="rvps8"><span class="rvts6">WS_BORDER Creates a window that has a thin borderline.</span></p>
+<p class="rvps8"><span class="rvts6">WS_CAPTION - Creates a window that has a title bar (includes the WS_BORDER style).</span></p>
+<p class="rvps8"><span class="rvts6">WS_CHILD - Creates a child window. This style cannot be used with the WS_POPUP style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_CHILDWINDOW - Same as WS_CHILD style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_CLIPCHILDREN Excludes the area occupied by child windows when drawing occurs inside the parent window. This style is used when creating the parent window.</span></p>
+<p class="rvps8"><span class="rvts6">WS_CLIPSIBLINGS - Docks child windows relative to each other, that is, when an individual child window receives a WM_PAINT message, the WS_CLIPSIBLINGS style anchors all other overlapping child windows outside the area of ​​the child window to be modified. If the WS_CLIPSIBLINGS style is not defined and the child windows are overlapped, it is possible that when drawing inside the client window's client area, the internal client area of ​​the adjacent child window will be displayed.</span></p>
+<p class="rvps8"><span class="rvts6">WS_DISABLED Creates a window that is initially locked. A locked window cannot accept user input.</span></p>
+<p class="rvps8"><span class="rvts6">WS_DLGFRAME Creates a window that has a border style commonly used with dialog boxes. A window with this style cannot have a title bar.</span></p>
+<p class="rvps8"><span class="rvts6">WS_GROUP - Identifies the first control in a group of controls. A group consists of this first control and all defined controls after it, up to the next control with the WS_GROUP style. The first control in each group is usually in the WS_TABSTOP style so that the user can navigate from group to group. The user can subsequently transfer keyboard focus from one group of controls to the next group of controls using the arrow keys.</span></p>
+<p class="rvps8"><span class="rvts6">WS_ICONIC - Creates a window that is initially minimized. The same style as WS_MINIMIZE.</span></p>
+<p class="rvps8"><span class="rvts6">WS_MAXIMIZEBOX Creates a window that has a Maximize button. Cannot be combined with the WS_EX_CONTEXTHELP style. In addition, the WS_SYSMENU style must be defined.</span></p>
+<p class="rvps8"><span class="rvts6">WS_MINIMIZEBOX Creates a window that has a Minimize button. Cannot be combined with the WS_EX_CONTEXTHELP style. In addition, the WS_SYSMENU style must be defined.</span></p>
+<p class="rvps8"><span class="rvts6">WS_OVERLAPPED - Creates an overlapping window. An overlapping window has a title bar and a border. The same style as WS_TILED.</span></p>
+<p class="rvps8"><span class="rvts6">WS_POPUPWINDOW - Creates a pop-up window with the styles WS_BORDER, WS_POPUP, and WS_SYSMENU. The WS_CAPTION and WS_POPUPWINDOW styles must be combined to make the window menu visible.</span></p>
+<p class="rvps8"><span class="rvts6">WS_SIZEBOX Creates a window that has a sizing window frame. The same as the WS_THICKFRAME style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_SYSMENU Creates a window that has a window menu (window-menu) in its title bar. In addition, the WS_CAPTION style must be defined.</span></p>
+<p class="rvps8"><span class="rvts6">WS_TABSTOP - Identifies a control that can receive keyboard focus when the user presses the TAB key. Pressing the tab keys transfers the keyboard focus to the next control with the WS_TABSTOP style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_THICKFRAME - Creates a window that has a set window frame size. The same as the WS_SIZEBOX style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_TILED - Creates an overlapping window. An overlapping window has a title bar and a border. Same as WS_ OVERLAPPED style.</span></p>
+<p class="rvps8"><span class="rvts6">WS_TILEDWINDOW - Creates an overlay window with styles WS_OVERLAPPED, WS_CAPTION, WS_SYSMENU, WS_THICKFRAME, WS_MINIMIZEBOX, and WS_MAXIMIZEBOX. Same as WS_ OVERLAPPEDWINDOW style.&nbsp;</span></p>
+<p class="rvps8"><span class="rvts15">ExStyle - (Windows only) extended style, can be:</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_ACCEPTFILES - Specifies that a window created with this style accepts files using drag and drop information technology.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_APPWINDOW - Activates the top-level window to the taskbar when the window is minimized.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_CLIENTEDGE Specifies that the window has a sunken border.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_CONTEXTHELP Includes a question mark in the title bar of a window. When the user clicks the question mark, the cursor changes to a question mark with a pointer. If the user then clicks the child window, the child receives a WM_HELP message. The child window must pass a message to the parent window procedure, which must be called by the WinHelp function using the HELP_WM_HELP command. The Help application displays a pop-up window that usually contains help for the child window. WS_EX_CONTEXTHELP cannot be used with the WS_MAXIMIZEBOX or WS_MINIMIZEBOX styles.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_CONTROLPARENT - Allows the user to navigate among the child windows of the main window using the Tab key.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_DLGMODALFRAME - Creates a window that has a double border; the window can optionally be created with a title bar that specifies the WS_CAPTION style in the dwStyle parameter.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_LEFT The window has the commonly used left-justify properties. This is the default.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_LEFTSCROLLBAR - If the shell language is Hebrew, Arabic, or another language that adheres to a different reading order, the vertical scroll bar (if it appears) is to the left of the Stage. For other languages, this style is ignored and is not treated as an error.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_LTRREADING - Window text is displayed using the Left - Right reading order property. This is the default.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_MDICHILD - Creates an MDI child window.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_NOPARENTNOTIFY - Specifies that a child window created with this style does not send a WM_PARENTNOTIFY message to the parent window when it is created or destroyed.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_OVERLAPPEDWINDOW - Combines the WS_EX_CLIENTEDGE and WS_EX_WINDOWEDGE styles.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_PALETTEWINDOW - Combines the WS_EX_WINDOWEDGE, WS_EX_TOOLWINDOW, and WS_EX_TOPMOST styles.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_RIGHT The window has the commonly used right-justified properties. It depends on the class of the window. This style has an effect only if the shell language is Hebrew, Arabic, or another language that supports a different alignment order for reading; otherwise, the style is ignored and not treated as an error.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_RIGHTSCROLLBAR - Vertical scroll bar (if it appears) - to the right of the stage. This is the default.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_RTLREADING - If the shell language is Hebrew, Arabic, or another language that adheres to a different reading alignment order, the text in the window is displayed using the Right - Left reading order properties. For other languages, the style is ignored and is not treated as an error.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_STATICEDGE - Creates a window with a 3D border style, intended to be used for elements that do not accept user input.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_TOOLWINDOW - Creates a tool window; that is, the window is supposed to be used as a floating toolbar. The workbench has a title bar that is shorter than the normal title bar, and the window title is displayed using a smaller font. The workbench does not appear in the taskbar or in the dialog box that appears when the user presses ALT + TAB.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_TOPMOST - Specifies that a window created with this style should be positioned above all non-topmost windows and should be above them, even when the window is deactivated. To add or remove this style, use the SetWindowPos function.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_TRANSPARENT - Specifies that the window created with this style should be transparent. That is, any windows that appear from under the window are not obscured by it. A window created with this style accepts WM_PAINT messages only after all siblings below it have been modified.</span></p>
+<p class="rvps8"><span class="rvts6">WS_EX_WINDOWEDGE Specifies that the window has a raised border.</span></p>
+<p class="rvps8"><span class="rvts6">User_data_Sub - (Linux only) a pointer to a procedure that will be called after the window is created, but before its initialization. Callback Format Functions: sub UserSub cdecl (hwnd as Hwnd)</span></p>
+<p class="rvps8"><span class="rvts6">hParentHwnd - The handle of the parent window for which this window will become a child window. On a Windows system, when you specify this parameter, </span><span class="rvts15">ExStyle</span><span class="rvts6"> is automatically augmented with the WS_EX_CONTROLPARENT</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18">Var hwnd = OpenWindow("",10,10,100,100)</span></p>
+<p class="rvps5"><span class="rvts18">Var event=0</span></p>
+<p class="rvps5"><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;event = WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If Event=EventClose Then End</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="229" height="215" alt="" style="vertical-align: text-bottom;" src="lib/libliblib13611362.png"></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

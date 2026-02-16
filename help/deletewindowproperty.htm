@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>DeleteWindowProperty</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps14"><span class="rvts0"><span class="rvts68">DeleteWindowProperty</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps2"><span class="rvts6"><br/></span></p>
+<p class="rvps2"><span class="rvts15">Sub</span><span class="rvts6"> DeleteWindowProperty(hWin As HWND , sKey As UString)</span></p>
+<p class="rvps2"><span class="rvts6"><br/></span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps2"><span class="rvts6"><br/></span></p>
+<p class="rvps2"><span class="rvts6">Removes the specified property that was created by using SetWindowProperty</span></p>
+<p class="rvps2"><span class="rvts6"><br/></span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps2"><span class="rvts6"><br/></span></p>
+<p class="rvps2"><span class="rvts21">hWin</span><span class="rvts6"> - handle window</span></p>
+<p class="rvps2"><span class="rvts21">sKey</span><span class="rvts6"> - the key by which the property is identified</span></p>
+<p class="rvps2"><span class="rvts6"><br/></span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps2"><span class="rvts6"><br/></span></p>
+<p class="rvps2"><span class="rvts6">Windows , Linux</span></p>
+<p class="rvps2"><span class="rvts6"><br/></span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps13"><span class="rvts6"><br/></span></p>
+<p class="rvps13"><span class="rvts18">#include "window9.bi"</span></p>
+<p class="rvps13"><span class="rvts18"><br/></span></p>
+<p class="rvps13"><span class="rvts18">Var hwnd=Openwindow("",10,10,150,100)</span></p>
+<p class="rvps13"><span class="rvts18">Buttongadget(1, 10 , 10 , 50, 30 , "button")</span></p>
+<p class="rvps13"><span class="rvts18">Var Event=0</span></p>
+<p class="rvps13"><span class="rvts18">SetWindowProperty(hwnd , "win_width" , cast(any ptr ,150))</span></p>
+<p class="rvps13"><span class="rvts18">SetWindowProperty(gadgetid(1) , "gadget_width" , cast(any ptr ,50))</span></p>
+<p class="rvps13"><span class="rvts18">? GetWindowProperty(hwnd , "win_width") ' for main window</span></p>
+<p class="rvps13"><span class="rvts18">? GetWindowProperty(gadgetid(1) , "gadget_width") ' for gadget</span></p>
+<p class="rvps13"><span class="rvts18"><br/></span></p>
+<p class="rvps13"><span class="rvts18">Do</span></p>
+<p class="rvps13"><span class="rvts18">&nbsp; &nbsp; Event=Waitevent()</span></p>
+<p class="rvps13"><span class="rvts18">&nbsp; &nbsp; If Event=Eventclose Then</span></p>
+<p class="rvps13"><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; DeleteWindowProperty(hwnd , "win_width")</span></p>
+<p class="rvps13"><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; DeleteWindowProperty(gadgetid(1) , "gadget_width")</span></p>
+<p class="rvps13"><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; exit do</span></p>
+<p class="rvps13"><span class="rvts18">&nbsp; &nbsp; EndIf</span></p>
+<p class="rvps13"><span class="rvts18">Loop</span></p>
+<p class="rvps13"><span class="rvts6"><br/></span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps2"><span class="rvts6"><br/></span></p>
+<p class="rvps27"><span class="rvts6">150</span><br/><span class="rvts6">50</span></p>
+<p class="rvps2"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>splittergadgetmapgadget.htm</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><span class="rvts0"><span class="rvts45">SplitterGadgetMapGadget</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts47">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts44">Sub </span><span class="rvts43">SplitterGadgetMapGadget(iGadgetSplitter As Long , iGadget As Long , iParam As Long)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts47">Description</span></span></h3>
+<p class="rvps5"><span class="rvts43">The function allows you to install a child gadget in the SplitterGadget. This function works in tandem with the SplitterGadgetUnMapGadget function.</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts47">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">iGadgetSplitter </span><span class="rvts43">- splitterGadget id</span></p>
+<p class="rvps5"><span class="rvts21">iGadget</span><span class="rvts43"> - ID of the new gadget being placed</span></p>
+<p class="rvps5"><span class="rvts21">iParam</span><span class="rvts43"> - The sequence number of the gadget's location in SplitterGadget. If 1 , then placed on the left or top depending on the location of splitterGadget (horizontal or vertical). If 2 , then placed on the right or bottom depending on the location of splitterGadget (horizontal or vertical).</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts47">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts43">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts47">Example</span></span></h3>
+<p class="rvps2"><span class="rvts43"><br/></span></p>
+<p class="rvps2"><span class="rvts18">#include "window9.bi"</span><br/><span class="rvts18">Enum&nbsp;</span><br/><span class="rvts18">&nbsp; &nbsp; E_SPLITTER_GOR = 1</span><br/><span class="rvts18">&nbsp; &nbsp; E_EDIT1</span><br/><span class="rvts18">&nbsp; &nbsp; E_BUT</span><br/><span class="rvts18">End Enum</span><br/><span class="rvts18">dim as Long iOpenWindowStyle</span><br/><span class="rvts18">#ifdef __FB_WIN32__</span><br/><span class="rvts19">&nbsp; &nbsp; ' To reduce the flickering of gadgets on Windows you need a style of WS_CLIPCHILDREN!</span><br/><span class="rvts18">&nbsp; &nbsp; iOpenWindowStyle = WS_OVERLAPPEDWINDOW Or WS_VISIBLE Or WS_TABSTOPENABLE Or WS_CLIPCHILDREN</span><br/><span class="rvts18">&nbsp; &nbsp; Function windowproc(hwnd As HWND,msg As UINT,wParam As WPARAM,lParam As LPARAM) As Integer</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; If msg= WM_SIZE Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Resizegadget(E_SPLITTER_GOR , &nbsp;, &nbsp;, Windowclientwidth(hwnd) - 20, Windowclientheight(hwnd) - 50)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Endif</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Return 0</span><br/><span class="rvts18">&nbsp; &nbsp; End Function</span><br/><span class="rvts18">#else</span><br/><span class="rvts18">&nbsp; &nbsp; iOpenWindowStyle = WS_OVERLAPPEDWINDOW Or WS_VISIBLE Or WS_TABSTOPENABLE</span><br/><span class="rvts18">&nbsp; &nbsp; Sub resizeWindowSub2 Cdecl(Gwindow As GtkWidget Ptr, allocation As GdkRectangle Ptr, user_data As gpointer)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Dim As Long iW = allocation-&gt;Width-20 , iH = allocation-&gt;Height-50</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; If iW &lt; 0 Orelse iH &lt; 0 Then Exit Sub</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Resizegadget(E_SPLITTER_GOR , &nbsp;, &nbsp;, iW , iH)</span><br/><span class="rvts18">&nbsp; &nbsp; End Sub&nbsp;</span><br/><span class="rvts18">#EndIf</span><br/><span class="rvts18">Dim As Hwnd hwnd</span><br/><span class="rvts18">Dim As Integer Event , iPos = 290</span><br/><span class="rvts18">hwnd = Openwindow("1" , 300 , 10 , 655 , 630 , iOpenWindowStyle )</span><br/><span class="rvts18">SplitterGadget(E_SPLITTER_GOR , 10 , 10 , 635 , 580 , &nbsp;iPos , 1)</span><br/><span class="rvts18">Editorgadget(E_EDIT1 , 0 , 0 , 0 , 0 , "editor1")</span><br/><span class="rvts18">Buttongadget(E_BUT , 0 , 0 , 0 , 0 , "CLICK!!!")</span><br/><span class="rvts18">SplitterGadgetAddGadget(E_SPLITTER_GOR , E_EDIT1 , E_BUT)</span><br/><span class="rvts18">#ifdef __FB_WIN32__</span><br/><span class="rvts18">&nbsp; &nbsp; Setwindowcallback(Cint(@windowproc()),0)</span><br/><span class="rvts18">#else</span><br/><span class="rvts18">&nbsp; &nbsp; g_signal_connect(G_OBJECT(hwnd), "size-allocate", G_CALLBACK (@resizeWindowSub2), 0)</span><br/><span class="rvts19">&nbsp; &nbsp; ' crutch for GTK3</span><br/><span class="rvts18">&nbsp; &nbsp; Updateinfoxserver()</span><br/><span class="rvts18">&nbsp; &nbsp; Resizewindow(hwnd , &nbsp;, &nbsp;, 655 , 630)</span><br/><span class="rvts18">#endif</span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp; Event=Waitevent()</span><br/><span class="rvts18">&nbsp; &nbsp; Select Case Event&nbsp;</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; Case Eventclose</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Exit Do</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; case eventgadget</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if eventnumber = E_BUT then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; static iClick as Long</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if iClick = 0 then ' only allow this event once</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; SplitterGadgetUnMapGadget(E_SPLITTER_GOR , 2)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Usegadgetlist(Gadgetid(E_SPLITTER_GOR))</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Editorgadget(E_BUT , 0 , 0 , 0 , 0 , "editor2")</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; SplitterGadgetMapGadget(E_SPLITTER_GOR , E_BUT , 2)</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</span><span class="rvts19"> &nbsp; &nbsp;' crutch for GTK3</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Updateinfoxserver()</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; SetSplitterPos(E_SPLITTER_GOR , 291) &nbsp; &nbsp;</span><span class="rvts19">' set pos panned +1</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; iClick = 1</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; endif</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp; End Select</span><br/><span class="rvts18">Loop</span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

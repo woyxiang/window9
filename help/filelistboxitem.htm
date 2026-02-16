@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>FileListBoxItem</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">FileListBoxItem</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Windows:&nbsp;</span></p>
+<p class="rvps5"><span class="rvts15">sub</span><span class="rvts6"> FileListBoxItem(ByVal gadget As long, ByRef sDirPlusMask As String, ByVal iAttribut As long=DDL_READWRITE or DDL_READONLY Or DDL_HIDDEN or DDL_SYSTEM or DDL_DIRECTORY)</span><br/><span class="rvts6"></span><br/><span class="rvts15">Linux:&nbsp;</span></p>
+<p class="rvps5"><span class="rvts15">sub</span><span class="rvts6"> FileListBoxItem(gadget as Long, sDirPlusMask as string, iAttribut as Long = fbNormal or fbDirectory)</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">The Function allows you to enter files from the specified directory in ListBox, as well as for Windows can access all the available disks in the system</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts21">gadget</span><span class="rvts6">&nbsp;- Gadget number</span></p>
+<p class="rvps5"><span class="rvts21">sDirPlusMask</span><span class="rvts6">&nbsp;- File Path (s) + Mask for file</span></p>
+<p class="rvps5"><span class="rvts21">iAttribut&nbsp;</span><span class="rvts6">- File attributes to be recorded in ListBox:</span><br/><span class="rvts6"></span><br/><span class="rvts15">For Windows:</span></p>
+<p class="rvps8"><span class="rvts6"></span><br/><span class="rvts6">DDL_ARCHIVE - Includes archive files.</span></p>
+<p class="rvps8"><span class="rvts6">DDL_DIRECTORY - Includes subdirectories. The Subdirectories are enclosed in square brackets ([]).</span></p>
+<p class="rvps8"><span class="rvts6">DDL_DRIVES - Includes drives that are listed as [-X-], where X is the drive letter.</span></p>
+<p class="rvps8"><span class="rvts6">DDL_EXCLUSIVE - Includes only files with the specified attributes.</span></p>
+<p class="rvps8"><span class="rvts6">By default, file reads and writes are specified even if DDL_READWRITE is not specified.</span></p>
+<p class="rvps8"><span class="rvts6">DDL_HIDDEN - Includes hidden files.</span></p>
+<p class="rvps8"><span class="rvts6">DDL_READONLY - Includes files with read-only attribute.</span></p>
+<p class="rvps8"><span class="rvts6">DDL_READWRITE - Includes files for reading and writing without any additional attributes.</span></p>
+<p class="rvps8"><span class="rvts6">DDL_SYSTEM - Includes system files.</span></p>
+<p class="rvps5"><span class="rvts6"></span><br/><span class="rvts15">For Linux:</span><br/><span class="rvts6">(You can read more about all of these flags in the FreeBASIC help in the DIR function description)</span></p>
+<p class="rvps8"><span class="rvts6">FBREADONLY - read-only files</span></p>
+<p class="rvps8"><span class="rvts6">FBHIDDEN - Hidden files</span></p>
+<p class="rvps8"><span class="rvts6">FBSYSTEM - System files</span></p>
+<p class="rvps8"><span class="rvts6">FBDIRECTORY - Catalogues</span></p>
+<p class="rvps8"><span class="rvts6">FBARCHIVE - Files for backup</span></p>
+<p class="rvps8"><span class="rvts6">FBNORMAL - FBREADONLY or FBARCHIVE Flags Association</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">#Ifdef __FB_WIN32__</span><br/><span class="rvts18">&nbsp; Var s = "C:\*.*"</span><br/><span class="rvts18">#Else</span><br/><span class="rvts18">&nbsp; Var s = "/*.*"</span><br/><span class="rvts18">#EndIf</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">OpenWindow("",10,10,200,200)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ListBoxGadget(1,10,10,100,150)</span><br/><span class="rvts18">FileListBoxItem(1,s)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;var event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If event=eventclose Then End</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="200" height="200" alt="" style="vertical-align: text-bottom;" src="lib/libliblib19_00_27.jpeg"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+

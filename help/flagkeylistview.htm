@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+
+<html>
+	
+<head>
+	<title>FlagKeyListView</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="" />
+    <meta name="generator" content="HelpNDoc Professional Edition 8.0.0.187" />
+	
+	
+	
+	<link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+	<link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+	<!--[if lte IE 8]>
+		<link type="text/css" rel="stylesheet" media="all" href="css/ielte8.css" />
+	<![endif]-->
+
+	<style type="text/css">
+		#topic_header
+		{
+			background-color: #EFEFEF;
+		}
+	</style>
+
+	
+
+	<script type="text/javascript" src="js/chmRelative.js"></script>
+	
+	
+</head>
+
+<body>
+
+
+
+	
+	
+	<div id="topic_content">
+		
+<h1 class="rvps4"><a name="topic_header"></a><span class="rvts0"><span class="rvts11">FlagKeyListView</span></span></h1>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Syntax</span></span></h3>
+<p class="rvps5"><span class="rvts15">Function</span><span class="rvts6"> FlagKeyListView() As integer</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Description</span></span></h3>
+<p class="rvps5"><span class="rvts6">Returns a numeric value from 1 to 7, depending on which key combination (Ctrl, Shift, ALT) was pressed when the mouse clicked on items or columns ListViewGadget</span></p>
+<p class="rvps8"><span class="rvts6">1 - Alt</span><br/><span class="rvts6">2 - Ctrl</span><br/><span class="rvts6">3 - Alt+ctrl</span><br/><span class="rvts6">4 - Shift</span><br/><span class="rvts6">5 - Shift+Alt</span><br/><span class="rvts6">6 - Shift+Ctrl</span><br/><span class="rvts6">7 - Shift+Ctrl+Alt</span></p>
+<p class="rvps5"><span class="rvts6">If no key is pressed, returns 0</span></p>
+<p class="rvps5"><span class="rvts15">In Linux</span><span class="rvts6"> returns when you press SHIFT, CTRL, SHIFT + CTRL, CTRL + ALT the same numbers as in Windows (important: Only in English layout). &nbsp;In other cases, it is not possible to use a key (for example, in the case of ALT). &nbsp;Or, returns Linux-specific numbers (for example, when CAPS is pressed or in a different layout).</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Options</span></span></h3>
+<p class="rvps5"><span class="rvts6">None</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Platform</span></span></h3>
+<p class="rvps5"><span class="rvts6">Windows , Linux</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Example</span></span></h3>
+<p class="rvps5"><span class="rvts18">#Include "window9.bi"</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Var hwnd=OpenWindow("Hello",10,10,300,300)</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">ListViewGadget(1,10,10,210,200)</span><br/><span class="rvts18">AddListViewColumn(1, "1 Column",0,0,100)</span><br/><span class="rvts18">AddListViewColumn(1, "2 Column",1,1,100)</span><br/><span class="rvts18">AddListViewColumn(1, "3 Column",2,2,100)</span><br/><span class="rvts18">For aa As Integer=0 To 15</span><br/><span class="rvts18">&nbsp; &nbsp;AddListViewItem(1,"item №"+Str(aa),0,aa,0)</span><br/><span class="rvts18">&nbsp; &nbsp;AddListViewItem(1,"item №"+Str(aa+18),0,aa,1)</span><br/><span class="rvts18">&nbsp; &nbsp;AddListViewItem(1,"item №"+Str(aa+36),0,aa,2)</span><br/><span class="rvts18">Next</span></p>
+<p class="rvps5"><span class="rvts18"></span><br/><span class="rvts18">Do</span><br/><span class="rvts18">&nbsp; &nbsp;Var event=WaitEvent()</span><br/><span class="rvts18">&nbsp; &nbsp;If Event=EventClose Then End</span><br/><span class="rvts18">&nbsp; &nbsp;If event=EventLBDown Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; If EventNumberListView=1 Then</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;? GetItemListView</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;? FlagKeyListView</span><br/><span class="rvts18">&nbsp; &nbsp; &nbsp; EndIf</span><br/><span class="rvts18">&nbsp; &nbsp;EndIf</span><br/><span class="rvts18">Loop</span></p>
+<h3 class="rvps7"><span class="rvts0"><span class="rvts20">Result</span></span></h3>
+<p class="rvps5"><img width="366" height="342" alt="" style="vertical-align: text-bottom;" src="lib/libliblib1315.png"></p>
+<p class="rvps5"><span class="rvts6"><br/></span></p>
+<p class="rvps5"><span class="rvts6"></span><span class="rvts6"></span></p>
+
+	</div>
+	
+	
+		<div id="topic_footer">
+
+			<div id="topic_footer_content">
+				Copyright &copy; &lt;March 2022&gt; by &lt;Stanislav Budinov&gt;. All Rights Reserved.
+			</div>
+		</div>
+	
+
+	<div id="custom_footer"></div>
+
+	
+	
+
+	
+</body>
+	
+</html>
+
